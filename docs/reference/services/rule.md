@@ -1,4 +1,4 @@
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
 
 # rule.proto — Rule primitives shared by policy services
 

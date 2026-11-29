@@ -1,4 +1,4 @@
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
 
 # system.proto — System settings, health, dashboards, updates, and declarative apply
 

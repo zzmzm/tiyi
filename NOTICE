@@ -22,8 +22,8 @@ Reverse proxy / data plane
   - CertMagic / ACME libraries (caddyserver) ............. Apache License 2.0
 
 Web Application Firewall
-  - OWASP Coraza (github.com/corazawaf/coraza/v3) ........ Apache License 2.0
-  - coraza-caddy (github.com/corazawaf/coraza-caddy/v2) .. Apache License 2.0
+  - OWASP Coraza (github.com/corazawaf/coraza/v3), with
+    Tiyi audit metadata ................................ Apache License 2.0
   - OWASP CRS — Core Rule Set (coreruleset) .............. Apache License 2.0
 
 Storage / runtime
@@ -54,8 +54,9 @@ Management UI (embedded web assets)
 
 The authoritative and complete dependency lists, with exact versions, are the
 Go module files (go.mod / go.sum) and the web UI manifest
-(vue-vben-admin/apps/web-antd/package.json). Full license texts for the
-vendored upstreams are retained in their source trees under reference/.
+(vue-vben-admin/apps/web-antd/package.json). The Coraza and CRS license texts
+are retained in their source trees under third_party/coraza/ and
+internal/store/assets/coreruleset/.
 
 ================================================================================
 Geolocation data

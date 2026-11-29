@@ -2615,6 +2615,205 @@ Inherited flags:
       --token string          remote bearer access token (or TIYI_TOKEN)
 ```
 
+## tiyi crs exclusion-package
+
+Install CRS exclusion packages and bind them to policies
+
+```text
+tiyi crs exclusion-package [flags]
+```
+
+Flags:
+
+```text
+  -h, --help   help for exclusion-package
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package attach
+
+Enable an installed package, optionally for one path prefix
+
+```text
+tiyi crs exclusion-package attach <policy-id> <package> [flags]
+```
+
+Flags:
+
+```text
+  -h, --help                 help for attach
+      --id string            existing binding ID to update
+      --path-prefix string   URI prefix; empty applies to the whole policy
+      --sort-order int32     binding order
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package bindings
+
+List a policy's package bindings
+
+```text
+tiyi crs exclusion-package bindings <policy-id> [flags]
+```
+
+Flags:
+
+```text
+  -h, --help   help for bindings
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package detach
+
+Remove a package binding
+
+```text
+tiyi crs exclusion-package detach <binding-id> [flags]
+```
+
+Flags:
+
+```text
+  -h, --help   help for detach
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package get
+
+Inspect a package by slug or ID
+
+```text
+tiyi crs exclusion-package get <package> [flags]
+```
+
+Flags:
+
+```text
+  -h, --help   help for get
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package import
+
+Install from an upstream tag or local archive
+
+```text
+tiyi crs exclusion-package import <package> [flags]
+```
+
+Flags:
+
+```text
+      --archive string   local tar.gz or zip archive (up to 32 MiB)
+  -h, --help             help for import
+      --tag string       upstream release tag
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package list
+
+List installed and available packages
+
+```text
+tiyi crs exclusion-package list [flags]
+```
+
+Flags:
+
+```text
+  -h, --help   help for list
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
+## tiyi crs exclusion-package releases
+
+List upstream releases
+
+```text
+tiyi crs exclusion-package releases <package> [flags]
+```
+
+Flags:
+
+```text
+  -h, --help                 help for releases
+      --include-prerelease   include prereleases
+      --limit int32          maximum releases (default 10)
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
 ## tiyi crs get
 
 Get one imported CRS ruleset
@@ -5619,7 +5818,8 @@ Flags:
       --name string                       site display name
       --tls string                        TLS mode: none | managed-acme | uploaded (default
                                           "managed-acme")
-      --tls-cert-id string                uploaded certificate id when --tls uploaded
+      --tls-cert-id string                certificate id: required for uploaded; optional pin
+                                          for managed-acme
       --tls-http-behavior string          HTTP behavior for TLS sites: redirect | acme-only |
                                           serve-both (default "redirect")
       --tls-min-version string            minimum TLS version: 1.2 | 1.3
@@ -6047,7 +6247,8 @@ Flags:
       --name string                       site display name
       --revision int                      expected current revision
       --tls string                        TLS mode: none | managed-acme | uploaded
-      --tls-cert-id string                uploaded certificate id when --tls uploaded
+      --tls-cert-id string                certificate id: required for uploaded; optional pin
+                                          for managed-acme
       --tls-http-behavior string          HTTP behavior for TLS sites: redirect | acme-only |
                                           serve-both
       --tls-min-version string            minimum TLS version: 1.2 | 1.3

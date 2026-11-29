@@ -1,6 +1,6 @@
 # 太一 Tiyi
 
-> **v3.8.1 · 2026-11-12：** AI 调查与定时任务、自定义规则和日志查询改进。[发行说明](docs/zh/release-3.8.1.md)包含从 v3.8.0 更新步骤。
+> **v3.8.2 · 2026-11-29。** CRS 兼容性、可靠调查与运维修复。[发行说明](docs/zh/release-3.8.2.md)包含签名更新步骤。
 
 [English](README.md) · [中文](README.zh-CN.md) · [官网](https://www.tiyisec.com/zh/)
 
@@ -58,7 +58,7 @@ curl -fsSL https://www.tiyisec.com/install.sh | bash && sudo tiyi install --now
 | 部署、账号、节点、备份、恢复 | [生产部署](docs/zh/deployment.md) · [升级与迁移](docs/zh/upgrade-migration.md) |
 | 解决错误 | [排障](docs/zh/troubleshooting.md) |
 
-[中文文档中心](docs/zh/README.md) · [English docs](docs/en/README.md) · [v3.8.1 版本说明](docs/zh/release-3.8.1.md)。
+[中文文档中心](docs/zh/README.md) · [English docs](docs/en/README.md) · [v3.8.2 版本说明](docs/zh/release-3.8.2.md)。
 
 ## 能做什么
 

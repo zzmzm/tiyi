@@ -6,7 +6,7 @@ description: Operate an installed Tiyi WAF through its supported CLI, Web UI, an
 # Tiyi operator
 
 Help the user complete their task on an installed Tiyi environment. Respond in
-their language. This skill targets v3.8.1; first read `tiyi --version` and the
+their language. This skill targets v3.8.2; first read `tiyi --version` and the
 relevant command's `--help` when constructing commands for another release.
 
 ## Work from the user's task
@@ -170,7 +170,11 @@ bodies, subject to inspection settings and node capabilities. Preview, test, sav
 check node application and verify real requests. Draft narrow CRS exceptions from
 security events; CRS-only skips retain Tiyi custom-rule and IP enforcement.
 Log exports use the applied query. Expired history is unavailable, not zero events.
-See the operations guide and v3.8.1 release notes for complete workflows.
+Review v3.8.2 public research links under each answer. Refresh validates retained
+log ranges, and imported investigation times stay fixed where still available.
+For a new CRS package, verify its upstream signature, preview policy impact,
+and validate the node results and normal application traffic on a canary policy.
+See the operations guide and v3.8.2 release notes for the complete workflows.
 
 ## Tune, investigate, and operate
 
@@ -207,7 +211,9 @@ no central administration or new configuration. There is no built-in control-pla
 
 ## Back up, upgrade, and recover
 
-Read current-to-target release notes. v3.8.0 → v3.8.1 uses a backed-up signed update and startup migrations; do not purge v3.8.0 state. Upgrade remote Agents before publishing the new rule formats. Restore the matching pre-upgrade backup and binary for rollback. **v3.8.0 needs fresh state when upgrading
+Read current-to-target release notes. v3.8.1 → v3.8.2 uses the signed
+update and retains existing state and Agent enrollments. Check SIEM field
+mappings if you use OCSF. v3.8.0 → v3.8.1 uses a backed-up signed update and startup migrations; do not purge v3.8.0 state. Upgrade remote Agents before publishing the new rule formats. Restore the matching pre-upgrade backup and binary for rollback. **v3.8.0 needs fresh state when upgrading
 from v3.7.2 or earlier**, and every remote Agent must re-enroll. Do not reuse old
 database, identity, spool, metrics, or cached bundles.
 

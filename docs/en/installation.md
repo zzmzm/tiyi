@@ -37,6 +37,8 @@ sudo /usr/local/bin/tiyi doctor
 sudo /usr/local/bin/tiyi install --now
 ```
 
+For the current release, `tiyi --version` reports `v3.8.2`.
+
 Press `q` to leave less, or read with `cat`. To change ports, stop before the final command and write the [custom-port configuration](getting-started.md#custom-ports) first.
 `sudo tiyi install` without `--now` only creates the unit: it does not start or enable it. Use `install --now` for its first start so credentials appear in your terminal.
 

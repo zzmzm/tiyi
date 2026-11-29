@@ -1,8 +1,8 @@
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
 
 # RPC index
 
-Every RPC Tiyi serves: **354 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
+Every RPC Tiyi serves: **355 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
 
 `Auth` is the permission the server requires. `authenticated` means any valid session may call it; `public` means no token at all. A role holding `tiyi:superadmin` satisfies every check. See [the API guide](../en/api.md#authentication) for how tokens are obtained.
 
@@ -268,6 +268,7 @@ Every RPC Tiyi serves: **354 RPCs across 26 services**. Generated from the proto
 
 | RPC | Procedure | Kind | Auth |
 |---|---|---|---|
+| [`GetLogQueryBounds`](services/log.md#logservicegetlogquerybounds) | `/tiyi.v1.LogService/GetLogQueryBounds` | unary | (`log:read`) |
 | [`GetGlobalLogPolicy`](services/log.md#logservicegetgloballogpolicy) | `/tiyi.v1.LogService/GetGlobalLogPolicy` | unary | (`system:read`) |
 | [`UpdateGlobalLogPolicy`](services/log.md#logserviceupdategloballogpolicy) | `/tiyi.v1.LogService/UpdateGlobalLogPolicy` | unary | (`system:write`) |
 | [`GetSiteLogPolicy`](services/log.md#logservicegetsitelogpolicy) | `/tiyi.v1.LogService/GetSiteLogPolicy` | unary | (`site:read`) |

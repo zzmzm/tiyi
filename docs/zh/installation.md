@@ -37,6 +37,8 @@ sudo /usr/local/bin/tiyi doctor
 sudo /usr/local/bin/tiyi install --now
 ```
 
+当前发行版的 `tiyi --version` 输出包含 `v3.8.2`。
+
 `less` 按 `q` 退出，也可用 `cat` 阅读。希望修改端口时先停在最后一步之前，按[DIY 安装](getting-started.md#custom-ports)写入 YAML 再启动。
 `sudo tiyi install` 不带 `--now` 只创建 unit，不启动也不设为开机启动；首次启动仍执行 `install --now`，让密码显示在当前终端。
 

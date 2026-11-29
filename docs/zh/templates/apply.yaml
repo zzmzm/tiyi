@@ -13,7 +13,7 @@ metadata:
 spec:
   engineState: "on"          # on | detection_only | off
   blockingMode: anomaly    # anomaly | self_contained
-  crsRulesetRef: "4.25.1" # 已存在的 CRS ID 或版本
+  crsRulesetRef: "4.25.2" # 已存在的 CRS ID 或版本
   status: active           # draft | active | archived
 ---
 apiVersion: tiyi.io/v1

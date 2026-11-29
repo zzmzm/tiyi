@@ -1,4 +1,4 @@
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
 
 # log.proto — Observation v2: events, evidence, exports, log policy
 
@@ -10,6 +10,7 @@ Schema: `tiyi.v1` · `log.proto` · [English guide](../../en/api.md) · [中文�
 
 | RPC | Kind | Required permission |
 |---|---|---|
+| [`GetLogQueryBounds`](#logservicegetlogquerybounds) | unary | (`log:read`) |
 | [`GetGlobalLogPolicy`](#logservicegetgloballogpolicy) | unary | (`system:read`) |
 | [`UpdateGlobalLogPolicy`](#logserviceupdategloballogpolicy) | unary | (`system:write`) |
 | [`GetSiteLogPolicy`](#logservicegetsitelogpolicy) | unary | (`site:read`) |
@@ -34,6 +35,27 @@ Schema: `tiyi.v1` · `log.proto` · [English guide](../../en/api.md) · [中文�
 | [`DownloadRequestEvidenceBody`](#logservicedownloadrequestevidencebody) | server stream | (`log:read`) |
 
 ## RPCs
+
+### LogService.GetLogQueryBounds
+
+- **Procedure** `POST /tiyi.v1.LogService/GetLogQueryBounds`
+- **Kind** unary
+- **Auth** (`log:read`)
+
+**Request** — `tiyi.v1.GetLogQueryBoundsRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `kind` | `kind` | [`LogQueryKind`](#logquerykind) | singular | — |
+| `site_id` | `siteId` | `string` | singular | — |
+
+**Response** — `tiyi.v1.GetLogQueryBoundsResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `retained_from` | `retainedFrom` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `observed_at` | `observedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `metric_fine_retained_from` | `metricFineRetainedFrom` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
 ### LogService.GetGlobalLogPolicy
 
@@ -891,6 +913,15 @@ Present when requested security history crosses the current retention cutoff. Th
 | `LOG_PRESSURE_POLICY_PROTECT_TRAFFIC` | 1 | — |
 | `LOG_PRESSURE_POLICY_REPORT_ONLY` | 2 | — |
 
+### LogQueryKind
+
+| Value | Number | Description |
+|---|---|---|
+| `LOG_QUERY_KIND_UNSPECIFIED` | 0 | — |
+| `LOG_QUERY_KIND_ACCESS` | 1 | — |
+| `LOG_QUERY_KIND_SECURITY` | 2 | — |
+| `LOG_QUERY_KIND_ERROR` | 3 | — |
+
 ### LogStorageEstimateState
 
 | Value | Number | Description |
@@ -943,112 +974,10 @@ Present when requested security history crosses the current retention cutoff. Th
 | `SECURITY_SUMMARY_DIMENSION_RULE` | 6 | — |
 | `SECURITY_SUMMARY_DIMENSION_METHOD` | 7 | — |
 
-<a id="accessevent"></a>
-
-<a id="accesslogrankingdimension"></a>
-
-<a id="detailpolicyannotation"></a>
-
-<a id="detailretentiontier"></a>
-
-<a id="detailselection"></a>
-
-<a id="errorevent"></a>
-
-<a id="globallogpolicy"></a>
-
-<a id="logdetailmode"></a>
-
-<a id="logpolicy"></a>
-
-<a id="logpolicysource"></a>
-
-<a id="logpolicysources"></a>
-
-<a id="logpressurepolicy"></a>
-
-<a id="logqueryretention"></a>
-
-<a id="logservicedeletesitelogpolicyoverride"></a>
-
-<a id="logservicedownloadrequestevidencebody"></a>
-
-<a id="logserviceexportaccessevents"></a>
-
-<a id="logserviceexporterrorevents"></a>
-
-<a id="logserviceexportsecurityevents"></a>
-
-<a id="logservicegetaccessevent"></a>
-
-<a id="logservicegetaccesslogrankings"></a>
-
-<a id="logservicegetaccesslogsummary"></a>
-
-<a id="logservicegeterrorevent"></a>
-
-<a id="logservicegetgloballogpolicy"></a>
-
-<a id="logservicegetrequestevidenceheaders"></a>
-
-<a id="logservicegetrequestevidencemetadata"></a>
-
-<a id="logservicegetsecurityevent"></a>
-
-<a id="logservicegetsecuritylogsummary"></a>
-
-<a id="logservicegetsitelogpolicy"></a>
-
-<a id="logservicequeryaccessevents"></a>
-
-<a id="logservicequeryerrorevents"></a>
-
-<a id="logservicequerysecurityevents"></a>
-
-<a id="logservicestreamrequestevidencebody"></a>
-
-<a id="logservicetailsecurityevents"></a>
-
-<a id="logserviceupdategloballogpolicy"></a>
-
-<a id="logserviceupsertsitelogpolicyoverride"></a>
-
-<a id="logstorageestimatestate"></a>
-
-<a id="logstoragehealth"></a>
-
-<a id="logstoragehealthstatus"></a>
-
-<a id="logtopentry"></a>
-
-<a id="logtrendbucket"></a>
+## Additional message anchors
 
 <a id="queryaccesseventsrequest"></a>
 
 <a id="queryerroreventsrequest"></a>
 
 <a id="querysecurityeventsrequest"></a>
-
-<a id="requestevidencebodymode"></a>
-
-<a id="requestevidenceheader"></a>
-
-<a id="requestevidencemetadata"></a>
-
-<a id="requestevidencemode"></a>
-
-<a id="requestevidencesummary"></a>
-
-<a id="resolvedlogpolicy"></a>
-
-<a id="ruleexecution"></a>
-
-<a id="ruleexecutionnode"></a>
-
-<a id="securityevent"></a>
-
-<a id="securitymessage"></a>
-
-<a id="securitysummarydimension"></a>
-
-<a id="sitelogpolicyoverride"></a>

@@ -1,4 +1,4 @@
-<!-- v3.8.1 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
 
 # ai.proto — AI copilot and advisory proposals
 
@@ -963,6 +963,7 @@ StreamChat is the conversational Copilot ability: a free-talk, multi-turn assist
 | `client_ip_diagnosis_json` | `clientIpDiagnosisJson` | `string` | singular | Bounded server-computed projections, independent of model prose. Schemas are the ClientIPDiagnosis/ClientIPSimulation contracts; no raw headers. |
 | `client_ip_simulation_json` | `clientIpSimulationJson` | `string` | singular | — |
 | `ip_investigation_json` | `ipInvestigationJson` | `string` | singular | Server-computed saved decision, evidence and preview capabilities. |
+| `public_sources` | `publicSources` | [`AIPublicSource`](#aipublicsource) | repeated | Successful research sources from this turn; independent of model prose. |
 
 ### AIService.ApplyAIProposal
 
@@ -1145,6 +1146,7 @@ Metadata only. Redacted evidence is retained in bounded server memory for 30 min
 | `required_permissions` | `requiredPermissions` | `string` | repeated | — |
 | `source_id` | `sourceId` | `string` | singular | selected event, rule, asset or proposal; details only |
 | `feedback_available` | `feedbackAvailable` | `bool` | singular | completed server-captured answer only |
+| `public_sources` | `publicSources` | [`AIPublicSource`](#aipublicsource) | repeated | At most 16 retained research sources; URL-deduplicated. |
 
 ### AICustomRuleRevision
 
@@ -1189,6 +1191,19 @@ AIProposal is a typed, schema-validated change proposal. Applying one calls an e
 | `applied_audit_id` | `appliedAuditId` | `string` | singular | audit_event id once applied |
 | `created_at` | `createdAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `updated_at` | `updatedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+
+### AIPublicSource
+
+Public evidence returned by a successful server-side research tool. Search discoveries remain distinct from fetched pages and NVD records.
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `title` | `title` | `string` | singular | — |
+| `url` | `url` | `string` | singular | — |
+| `source_kind` | `sourceKind` | `string` | singular | — |
+| `retrieved_at` | `retrievedAt` | `string` | singular | — |
+| `published_at` | `publishedAt` | `string` | singular | — |
+| `modified_at` | `modifiedAt` | `string` | singular | — |
 
 ### AIReportArtifact
 
@@ -1437,169 +1452,3 @@ LogKind selects which detail-log stream a log subject refers to.
 | `LOG_KIND_SECURITY` | 1 | — |
 | `LOG_KIND_ACCESS` | 2 | — |
 | `LOG_KIND_ERROR` | 3 | — |
-
-<a id="aianalysiscontext"></a>
-
-<a id="aianalysisfeedback"></a>
-
-<a id="aianalysissource"></a>
-
-<a id="aichangeiplistconsumer"></a>
-
-<a id="aichangereviewsummary"></a>
-
-<a id="aiclientipdiagnosticrequest"></a>
-
-<a id="aiconversationcontext"></a>
-
-<a id="aicustomrulerevision"></a>
-
-<a id="aifieldcomparison"></a>
-
-<a id="aiipinvestigationquery"></a>
-
-<a id="aiproposal"></a>
-
-<a id="aiproposalkind"></a>
-
-<a id="aiproposalstatus"></a>
-
-<a id="aireportartifact"></a>
-
-<a id="aireportsection"></a>
-
-<a id="aireportsource"></a>
-
-<a id="aisecurityreport"></a>
-
-<a id="aisecurityreportcounters"></a>
-
-<a id="aisecurityreportexample"></a>
-
-<a id="aisecurityreportpoint"></a>
-
-<a id="aisecurityreportscope"></a>
-
-<a id="aiserviceapplyaiproposal"></a>
-
-<a id="aiservicecancelaischedulerun"></a>
-
-<a id="aiservicecompareaialertrule"></a>
-
-<a id="aiservicecontinueaischedulerun"></a>
-
-<a id="aiservicecreateaischedule"></a>
-
-<a id="aiservicedraftcustomrule"></a>
-
-<a id="aiservicegetaianalysisfeedback"></a>
-
-<a id="aiservicegetaiconversationcontext"></a>
-
-<a id="aiservicegetaiproposal"></a>
-
-<a id="aiservicegetaischedule"></a>
-
-<a id="aiservicegetaischedulecapabilities"></a>
-
-<a id="aiservicegetaischedulerun"></a>
-
-<a id="aiservicegetaistatus"></a>
-
-<a id="aiservicegetaituningreview"></a>
-
-<a id="aiservicelistaianalysisfeedback"></a>
-
-<a id="aiservicelistaiproposals"></a>
-
-<a id="aiservicelistaischeduleruns"></a>
-
-<a id="aiservicelistaischedules"></a>
-
-<a id="aiservicemanageaischedule"></a>
-
-<a id="aiserviceprepareaiipdisposition"></a>
-
-<a id="aiserviceprepareaischedule"></a>
-
-<a id="aiserviceprepareaisecurityreport"></a>
-
-<a id="aiserviceprepareaituning"></a>
-
-<a id="aiservicepreviewaischedulerun"></a>
-
-<a id="aiservicerejectaiproposal"></a>
-
-<a id="aiservicereplayaituning"></a>
-
-<a id="aiserviceretryaischeduleeffect"></a>
-
-<a id="aiserviceretryaischedulerun"></a>
-
-<a id="aiservicereviewaianalysisfeedback"></a>
-
-<a id="aiservicereviseaiproposal"></a>
-
-<a id="aiservicerunaischedulenow"></a>
-
-<a id="aiservicesetaiprovidersecret"></a>
-
-<a id="aiservicesetaischedulerunread"></a>
-
-<a id="aiservicesetaischedulestate"></a>
-
-<a id="aiservicestreamaituninganalysis"></a>
-
-<a id="aiservicestreamalertanalysis"></a>
-
-<a id="aiservicestreamalerttuninganalysis"></a>
-
-<a id="aiservicestreamanalysis"></a>
-
-<a id="aiservicestreamapicontractanalysis"></a>
-
-<a id="aiservicestreamchat"></a>
-
-<a id="aiservicestreamconfigurationreview"></a>
-
-<a id="aiservicestreamcrsupgradereview"></a>
-
-<a id="aiservicestreamoperationsanalysis"></a>
-
-<a id="aiservicestreamruleimpactanalysis"></a>
-
-<a id="aiservicestreamsecurityreportanalysis"></a>
-
-<a id="aiservicesubmitaianalysisfeedback"></a>
-
-<a id="aiservicetestaiproposal"></a>
-
-<a id="aiservicetranslatelogquery"></a>
-
-<a id="aiserviceupdateaischedule"></a>
-
-<a id="aituningcaseresult"></a>
-
-<a id="aituningdeployment"></a>
-
-<a id="aituningreport"></a>
-
-<a id="aituningrevision"></a>
-
-<a id="aituningsample"></a>
-
-<a id="aituningtrafficwindow"></a>
-
-<a id="aiviewscope"></a>
-
-<a id="chatturn"></a>
-
-<a id="logeventref"></a>
-
-<a id="logkind"></a>
-
-<a id="logtable"></a>
-
-<a id="logtablerow"></a>
-
-<a id="securityeventquery"></a>

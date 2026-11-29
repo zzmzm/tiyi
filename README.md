@@ -1,6 +1,6 @@
 # Tiyi
 
-> **v3.8.1 · 2026-11-12:** AI investigation and scheduled tasks, custom rules and clearer log queries. Read the [release notes](docs/en/release-3.8.1.md) for the v3.8.0 update path.
+> **v3.8.2 · 2026-11-29.** CRS compatibility, reliable investigations, and operator fixes. The [release notes](docs/en/release-3.8.2.md) include signed update steps.
 
 [English](README.md) · [中文](README.zh-CN.md) · [Website](https://www.tiyisec.com/)
 
@@ -58,7 +58,7 @@ then follow [practice and advanced use](docs/en/practice.md). The default downlo
 | Deploy, manage users/nodes, back up and restore | [Deployment](docs/en/deployment.md) · [Migration](docs/en/upgrade-migration.md) |
 | Resolve errors | [Troubleshooting](docs/en/troubleshooting.md) |
 
-[English documentation hub](docs/en/README.md) · [中文文档](docs/zh/README.md) · [v3.8.1 notes](docs/en/release-3.8.1.md).
+[English documentation hub](docs/en/README.md) · [中文文档](docs/zh/README.md) · [v3.8.2 notes](docs/en/release-3.8.2.md).
 
 ## Capabilities
 

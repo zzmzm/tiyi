@@ -408,3 +408,26 @@ Preview the executable rule, test representative allowed and denied requests, th
 Access, Security and Error Logs keep common filters visible; use Filters for one additional condition at a time. Edit a chip to change it or remove it explicitly. Relative presets apply immediately; custom dates and times apply only after confirmation. Calendar day ranges include the whole final day using the next local midnight as the exclusive end. Exports use the applied query, not unsaved edits.
 
 Read the displayed timezone and retention cutoff. An entirely expired range means history is unavailable, not that no events occurred. Widen or move the query into retained dates; an expired partition is skipped while genuine storage and validation errors remain visible. Missing samples do not establish complete traffic coverage.
+
+## v3.8.2 protection and investigation
+
+For a new CRS package, verify the upstream release signature, then run
+`tiyi crs ingest --archive <archive>`. Preview the candidate with
+`tiyi policy preview-impact <policy-id> --crs-ruleset-id <ruleset-id>`.
+Review plugins, site overlays and rule overrides. Activate on a canary policy
+and check node results and normal application traffic before wider rollout.
+For exclusion packages, use `tiyi crs exclusion-package list` and
+`tiyi crs exclusion-package --help`.
+
+Logs and Event Analysis validate the selected site's retention range before
+reading events or exporting. Refresh rechecks retention and preserves imported
+investigation times where they remain available. If a range is adjusted, use
+the displayed interval to correlate results with other systems.
+
+OCSF events use version 1.4.0 inside RFC 5424, with HTTP Activity for access
+events and Detection Finding for security events. Existing SIEM integrations
+should verify field mappings after the update. Raw Caddy and Coraza formats
+continue sending their native bytes.
+
+When optional public AI research is enabled, review the sources under the
+answer. A search result is labeled separately from a successfully read page.
