@@ -1,4 +1,4 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # policy.proto — WAF policies, rule overrides, custom rules, IP lists, rate limits, CRS
 
@@ -62,12 +62,14 @@ Schema: `tiyi.v1` · `policy.proto` · [English guide](../../en/api.md) · [中�
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
+| `description_request_id` | `descriptionRequestId` | `string` | singular | — |
 
 **Response** — `tiyi.v1.GetPolicyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy` | `policy` | [`Policy`](#policy) | singular | — |
+| `description_receipt` | `descriptionReceipt` | [`PolicyDescriptionReceipt`](#policydescriptionreceipt) | singular | — |
 
 ### PolicyService.CreatePolicy
 
@@ -120,12 +122,14 @@ Schema: `tiyi.v1` · `policy.proto` · [English guide](../../en/api.md) · [中�
 | `policy` | `policy` | [`Policy`](#policy) | singular | — |
 | `revision` | `revision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | Inspection saves accept crs_core or individual crs_core fields, http_policy, and arg_limits. The selected fields are compiled and persisted atomically as one version using a positive expected revision. An absent optional field named in the mask resets to inheritance. Metadata/plugins cannot be mixed into an inspection save; unselected fields are preserved. _comma-joined field paths, e.g. `"name,status"`._ |
+| `description_request_id` | `descriptionRequestId` | `string` | singular | A request UUID defers publication after a description-only save commits. |
 
 **Response** — `tiyi.v1.UpdatePolicyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy` | `policy` | [`Policy`](#policy) | singular | — |
+| `description_receipt` | `descriptionReceipt` | [`PolicyDescriptionReceipt`](#policydescriptionreceipt) | singular | — |
 
 ### PolicyService.UpdatePolicyLayer
 
@@ -472,6 +476,17 @@ Schema: `tiyi.v1` · `policy.proto` · [English guide](../../en/api.md) · [中�
 | `http_policy` | `httpPolicy` | [`HttpPolicy`](#httppolicy) | singular | — |
 | `arg_limits` | `argLimits` | [`ArgLimits`](#arglimits) | singular | — |
 | `plugins` | `plugins` | [`PolicyPlugin`](#policyplugin) | repeated | — |
+
+### PolicyDescriptionReceipt
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `request_id` | `requestId` | `string` | singular | — |
+| `policy_revision` | `policyRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
+| `status` | `status` | `string` | singular | — |
+| `targets_total` | `targetsTotal` | `int32` | singular | — |
+| `targets_applied` | `targetsApplied` | `int32` | singular | — |
+| `local_applied` | `localApplied` | `bool` | singular | — |
 
 ### PolicyPlugin
 

@@ -1,4 +1,4 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # alert.proto — Alerting: rules, channels, alerts, silences
 

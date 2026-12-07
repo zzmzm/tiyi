@@ -1,6 +1,8 @@
 # Upgrade and migrate Tiyi
 
-v3.8.1 → v3.8.2 uses the routine signed update. Back up, retain the existing state, restart and verify. See [v3.8.2 release notes](release-3.8.2.md).
+Back up the complete installation and matching binary, then follow the signed update guide. Retain the existing Controller state and Agent enrollments. Restart and verify service health, configuration publication, and normal site traffic.
+
+Controllers and Agents accept the previous configuration bundle format. The Controller uses it while any enrolled Agent has yet to advertise shared policy files. Upgrade the Agents and verify their application results. For a rollback after upgrading the Controller state or publishing the new bundle format, restore the matching pre-update Controller backup and, where applicable, Agent state. For v3.7.2 and earlier, follow the fresh-state migration. [Release notes](release-3.8.3.md)
 
 v3.8.0 → v3.8.1: back up, perform the routine signed update, restart and verify. Startup migrates v3.8.0 state; do not purge it. Upgrade remote Agents before publishing new custom-rule formats. See [v3.8.1 release notes](release-3.8.1.md).
 

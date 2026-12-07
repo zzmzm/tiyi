@@ -1,4 +1,4 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # agent.proto — Agents, groups, and the agent stream
 
@@ -628,6 +628,7 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 | `schema_irs` | `schemaIrs` | `string` | repeated | — |
 | `metric_payload_version` | `metricPayloadVersion` | `uint32` | singular | — |
 | `custom_rule_formats` | `customRuleFormats` | `string` | repeated | Exact qualified rule executors; absence supports legacy rules only. |
+| `shared_policy_files` | `sharedPolicyFiles` | `bool` | singular | Accepts config bundles with a shared, content-addressed policy file table. |
 
 ### AgentCommand
 

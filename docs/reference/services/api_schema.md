@@ -1,4 +1,4 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # api_schema.proto — api_schema
 
@@ -100,6 +100,7 @@ Prepares adding/removing an observed endpoint in the current API catalog. No con
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `asset_id` | `assetId` | `string` | singular | — |
+| `current_only` | `currentOnly` | `bool` | singular | Return the current field observations without loading saved drafts. |
 
 **Response** — `tiyi.v1.GetSchemaLearningResponse`
 
@@ -166,6 +167,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 | `revision_id` | `revisionId` | `string` | singular | — |
 | `expected_contract_id` | `expectedContractId` | `string` | singular | — |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
+| `request_schema_json` | `requestSchemaJson` | `bytes` | singular | Optional edited JSON body schema when establishing an unlisted operation. _base64-encoded JSON string._ |
 
 **Response** — `tiyi.v1.StageLearnedDocumentResponse`
 

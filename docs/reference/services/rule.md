@@ -1,4 +1,4 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # rule.proto — Rule primitives shared by policy services
 
@@ -552,6 +552,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `query` | `query` | `string` | singular | — |
 | `management_mode` | `managementMode` | `string` | singular | — |
+| `deployment_summary` | `deploymentSummary` | `bool` | singular | Keep status and counts in the directory and omit individual deploy targets. |
 
 **Response** — `tiyi.v1.ListIpListsResponse`
 
@@ -571,12 +572,15 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
+| `omit_entries` | `omitEntries` | `bool` | singular | Read deployment details and metadata without downloading the entries. |
+| `edit_request_id` | `editRequestId` | `string` | singular | Read the submission receipt for this list and request UUID. |
 
 **Response** — `tiyi.v1.GetIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list` | `ipList` | [`IpList`](#iplist) | singular | — |
+| `edit_receipt` | `editReceipt` | [`IpListEditReceipt`](#iplisteditreceipt) | singular | — |
 
 ### IpListService.ListIpListEntries
 
@@ -675,6 +679,8 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `entries` | `entries` | [`IpListEntry`](#iplistentry) | repeated | — |
 | `etag` | `etag` | `string` | singular | — |
 | `exclusive_global_kind` | `exclusiveGlobalKind` | `string` | singular | For withdrawal of a dedicated quick action: requires empty replacement content and at most one global access-control reference of this kind. Checked in the content transaction so concurrent new references abort. |
+| `request_id` | `requestId` | `string` | singular | A client-generated UUID opts in to durable asynchronous processing. |
+| `patch` | `patch` | [`IpListEntryPatch`](#iplistentrypatch) | singular | Apply these mutations to the version identified by etag. When omitted, entries is the entire replacement, including an intentionally empty list. |
 
 **Response** — `tiyi.v1.ReplaceIpListEntriesResponse`
 
@@ -683,6 +689,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `ip_list` | `ipList` | [`IpList`](#iplist) | singular | — |
 | `affected_consumers` | `affectedConsumers` | `int32` | singular | — |
 | `rollout` | `rollout` | [`IpListRollout`](#iplistrollout) | singular | — |
+| `edit_receipt` | `editReceipt` | [`IpListEditReceipt`](#iplisteditreceipt) | singular | — |
 
 ### IpListService.CloneIpList
 
@@ -1864,6 +1871,8 @@ IpListBindingRecord is the sole authored enforcement use of an IP list. The list
 | `content_digest` | `contentDigest` | `string` | singular | — |
 | `site_ids` | `siteIds` | `string` | repeated | — |
 | `targets` | `targets` | [`IpListDeploymentTarget`](#iplistdeploymenttarget) | repeated | — |
+| `site_count` | `siteCount` | `int32` | singular | — |
+| `target_count` | `targetCount` | `int32` | singular | — |
 
 ### IpListDeploymentTarget
 
@@ -1875,6 +1884,18 @@ IpListBindingRecord is the sole authored enforcement use of an IP list. The list
 | `applied_at` | `appliedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `last_error` | `lastError` | `string` | singular | — |
 
+### IpListEditReceipt
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `request_id` | `requestId` | `string` | singular | — |
+| `status` | `status` | `string` | singular | — |
+| `error_message` | `errorMessage` | `string` | singular | — |
+| `revision_id` | `revisionId` | `string` | singular | — |
+| `targets_total` | `targetsTotal` | `int32` | singular | — |
+| `targets_applied` | `targetsApplied` | `int32` | singular | — |
+| `local_applied` | `localApplied` | `bool` | singular | — |
+
 ### IpListEntry
 
 | Field | JSON key | Type | Cardinality | Description |
@@ -1882,6 +1903,13 @@ IpListBindingRecord is the sole authored enforcement use of an IP list. The list
 | `value` | `value` | `string` | singular | — |
 | `note` | `note` | `string` | singular | — |
 | `expires_at` | `expiresAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+
+### IpListEntryPatch
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `upserts` | `upserts` | [`IpListEntry`](#iplistentry) | repeated | — |
+| `removals` | `removals` | `string` | repeated | — |
 
 ### IpListHeldUpdate
 

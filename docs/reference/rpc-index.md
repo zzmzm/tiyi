@@ -1,8 +1,8 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # RPC index
 
-Every RPC Tiyi serves: **355 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
+Every RPC Tiyi serves: **358 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
 
 `Auth` is the permission the server requires. `authenticated` means any valid session may call it; `public` means no token at all. A role holding `tiyi:superadmin` satisfies every check. See [the API guide](../en/api.md#authentication) for how tokens are obtained.
 
@@ -76,6 +76,8 @@ Every RPC Tiyi serves: **355 RPCs across 26 services**. Generated from the proto
 | [`GetSite`](services/site.md#siteservicegetsite) | `/tiyi.v1.SiteService/GetSite` | unary | (`site:read`) |
 | [`CreateSite`](services/site.md#siteservicecreatesite) | `/tiyi.v1.SiteService/CreateSite` | unary | (`site:write`) |
 | [`UpdateSite`](services/site.md#siteserviceupdatesite) | `/tiyi.v1.SiteService/UpdateSite` | unary | (`site:write`) |
+| [`SubmitSiteUpdate`](services/site.md#siteservicesubmitsiteupdate) | `/tiyi.v1.SiteService/SubmitSiteUpdate` | unary | (`site:write`) |
+| [`SubmitSiteWafMode`](services/site.md#siteservicesubmitsitewafmode) | `/tiyi.v1.SiteService/SubmitSiteWafMode` | unary | (`site:write`) |
 | [`DeleteSite`](services/site.md#siteservicedeletesite) | `/tiyi.v1.SiteService/DeleteSite` | unary | (`site:delete`) |
 | [`EnableSite`](services/site.md#siteserviceenablesite) | `/tiyi.v1.SiteService/EnableSite` | unary | (`site:write`) |
 | [`DisableSite`](services/site.md#siteservicedisablesite) | `/tiyi.v1.SiteService/DisableSite` | unary | (`site:write`) |
@@ -83,6 +85,7 @@ Every RPC Tiyi serves: **355 RPCs across 26 services**. Generated from the proto
 | [`ExportSite`](services/site.md#siteserviceexportsite) | `/tiyi.v1.SiteService/ExportSite` | unary | `site:read` and `upstream:read` and `cert:export` |
 | [`ExportSites`](services/site.md#siteserviceexportsites) | `/tiyi.v1.SiteService/ExportSites` | unary | `site:read` and `upstream:read` and `cert:export` |
 | [`ImportSite`](services/site.md#siteserviceimportsite) | `/tiyi.v1.SiteService/ImportSite` | unary | `site:write` and `upstream:write` and `cert:write` |
+| [`ImportSiteArchiveBatch`](services/site.md#siteserviceimportsitearchivebatch) | `/tiyi.v1.SiteService/ImportSiteArchiveBatch` | unary | `site:write` and `upstream:write` and `cert:write` |
 | [`GetSiteRouting`](services/site.md#siteservicegetsiterouting) | `/tiyi.v1.SiteService/GetSiteRouting` | unary | (`site:read`) |
 | [`UpdateSiteRouting`](services/site.md#siteserviceupdatesiterouting) | `/tiyi.v1.SiteService/UpdateSiteRouting` | unary | (`site:write`) |
 | [`GetSitePolicyOverride`](services/site.md#siteservicegetsitepolicyoverride) | `/tiyi.v1.SiteService/GetSitePolicyOverride` | unary | (`site:read`) |

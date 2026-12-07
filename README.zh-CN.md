@@ -1,6 +1,6 @@
 # 太一 Tiyi
 
-> **v3.8.2 · 2026-11-29。** CRS 兼容性、可靠调查与运维修复。[发行说明](docs/zh/release-3.8.2.md)包含签名更新步骤。
+> **v3.8.3 · 2026-12-07。API 成对样本、站点归档续跑与配置发布改进。** [发行说明](docs/zh/release-3.8.3.md)包含签名更新步骤。
 
 [English](README.md) · [中文](README.zh-CN.md) · [官网](https://www.tiyisec.com/zh/)
 
@@ -58,7 +58,7 @@ curl -fsSL https://www.tiyisec.com/install.sh | bash && sudo tiyi install --now
 | 部署、账号、节点、备份、恢复 | [生产部署](docs/zh/deployment.md) · [升级与迁移](docs/zh/upgrade-migration.md) |
 | 解决错误 | [排障](docs/zh/troubleshooting.md) |
 
-[中文文档中心](docs/zh/README.md) · [English docs](docs/en/README.md) · [v3.8.2 版本说明](docs/zh/release-3.8.2.md)。
+[中文文档中心](docs/zh/README.md) · [English docs](docs/en/README.md) · [v3.8.3 版本说明](docs/zh/release-3.8.3.md)。
 
 ## 能做什么
 

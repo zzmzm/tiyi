@@ -6,7 +6,7 @@ description: Operate an installed Tiyi WAF through its supported CLI, Web UI, an
 # Tiyi operator
 
 Help the user complete their task on an installed Tiyi environment. Respond in
-their language. This skill targets v3.8.2; first read `tiyi --version` and the
+their language. This skill targets v3.8.3; first read `tiyi --version` and the
 relevant command's `--help` when constructing commands for another release.
 
 ## Work from the user's task
@@ -118,9 +118,8 @@ Site import accepts **JSON**, assigns new IDs, and never overwrites resources.
 Prefer a disabled starter before activation. Exports may include private keys
 and sensitive upstream headers, even with `containsSecrets: false`. Policies
 and shared dependencies must exist at the destination. Imported managed ACME
-certificates become uploaded certificates without inherited renewal. Archives
-import per site; earlier successes remain after a later failure. Retry only
-unfinished entries.
+certificates become uploaded certificates without inherited renewal. Archive import keeps completed batches and reuses matching shared resources.
+Resume with the original file and verify publication separately.
 
 ## API protection
 

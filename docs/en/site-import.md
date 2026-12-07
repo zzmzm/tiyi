@@ -1,6 +1,6 @@
 # Import, export, and move sites
 
-For **v3.8.0**. Use the starter below to create a site from a file. For an existing site, export its complete configuration first.
+For **v3.8.3**. Use the starter below to create a site from a file. For an existing site, export its complete configuration first.
 Moving sites does not require copying the database. For an entire Controller, follow [backup and migration](upgrade-migration.md).
 
 ## 1. Copyable import starter
@@ -110,5 +110,4 @@ Even when `containsSecrets` is false, upstream headers can contain sensitive dat
 4. Imported managed ACME certificates become uploaded certificates; the renewal account is not transferred. Issue and bind a new managed certificate if you need automatic renewal.
 5. Enable and verify all domains, routes, TLS, normal traffic, and WAF behavior before switching DNS. Keep the old installation as a rollback point.
 
-Archives import one site at a time. If a later site fails, earlier successes remain and progress is reported; resources created for the failed site are cleaned up.
-Retry only entries that did not succeed. Replaying the whole archive can conflict with already imported resources; the archive is not one transaction.
+Archive import keeps completed batches and reuses unchanged shared resources from the same archive. In the console, choose **Pause**, then **Continue** or select the original JSON file again. On the CLI, rerun `sudo tiyi site import FILE` with that same file. Check the saved count and configuration publication separately before verifying site traffic.

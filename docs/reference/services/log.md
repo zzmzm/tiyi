@@ -1,4 +1,4 @@
-<!-- v3.8.2 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
 
 # log.proto — Observation v2: events, evidence, exports, log policy
 
@@ -973,8 +973,6 @@ Present when requested security history crosses the current retention cutoff. Th
 | `SECURITY_SUMMARY_DIMENSION_PATH` | 5 | — |
 | `SECURITY_SUMMARY_DIMENSION_RULE` | 6 | — |
 | `SECURITY_SUMMARY_DIMENSION_METHOD` | 7 | — |
-
-## Additional message anchors
 
 <a id="queryaccesseventsrequest"></a>
 

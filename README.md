@@ -1,6 +1,6 @@
 # Tiyi
 
-> **v3.8.2 · 2026-11-29.** CRS compatibility, reliable investigations, and operator fixes. The [release notes](docs/en/release-3.8.2.md) include signed update steps.
+> **v3.8.3 · 2026-12-07. Paired API examples, resumable site archives, and more reliable configuration publication.** The [release notes](docs/en/release-3.8.3.md) include signed update steps.
 
 [English](README.md) · [中文](README.zh-CN.md) · [Website](https://www.tiyisec.com/)
 
@@ -58,7 +58,7 @@ then follow [practice and advanced use](docs/en/practice.md). The default downlo
 | Deploy, manage users/nodes, back up and restore | [Deployment](docs/en/deployment.md) · [Migration](docs/en/upgrade-migration.md) |
 | Resolve errors | [Troubleshooting](docs/en/troubleshooting.md) |
 
-[English documentation hub](docs/en/README.md) · [中文文档](docs/zh/README.md) · [v3.8.2 notes](docs/en/release-3.8.2.md).
+[English documentation hub](docs/en/README.md) · [中文文档](docs/zh/README.md) · [v3.8.3 notes](docs/en/release-3.8.3.md).
 
 ## Capabilities
 
