@@ -1,10 +1,10 @@
 # API 接入与完整参考
 
-适用版本：**v3.8.0**。要用脚本完成控制台操作，最容易的入口是 ConnectRPC 的 HTTP JSON 请求：
+适用版本：**v3.8.4**。要用脚本完成控制台操作，最容易的入口是 ConnectRPC 的 HTTP JSON 请求：
 `POST /tiyi.v1.服务名/方法名`，不需要 SDK。应用自身的 OpenAPI 文件用于[API 请求防护](api-protection.md)，
 本页讲的是**管理太一的 API**。
 
-完整目录：[309 个 RPC / 26 个服务](../reference/rpc-index.md) · [请求/响应字段](../reference/README.md) ·
+完整目录：[367 个 RPC / 26 个服务](../reference/rpc-index.md) · [请求/响应字段](../reference/README.md) ·
 [权限目录](../reference/permissions.md)。每个 RPC 页给出准确路径、请求、响应、枚举和权限，英文协议字段保持原名。
 
 <a id="authentication"></a>
@@ -276,6 +276,8 @@ sudo tiyi api-document bindings-stage -f bindings-enforce.json > bindings-result
 
 <a id="http"></a>
 ## 8. HTTP 探针、遥测和指标
+
+使用 `GET /api/v1/telemetry/apitree/examples` 并传入 `site`、`asset` 的 UUID，读取成对样本和 `retentionSeconds`。空结果可能包含 `lastExpiredAt`。传入保留中的 `pair` UUID 可单独获取两侧字段结构，不续期采样。样本不可用时返回 404。读取需要 `site:read`、`telemetry:read` 和 `log:read`。
 
 | 端点 | 方法与认证 | 用途 |
 |---|---|---|

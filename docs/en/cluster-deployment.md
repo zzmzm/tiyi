@@ -1,6 +1,6 @@
 # Cluster deployment: one Controller, multiple Agents, and a load balancer
 
-For **v3.8.0**, reviewed **2026-09-30**. **One Controller + two or more remote Agents behind an external HA load balancer is the recommended topology when you need traffic-node redundancy or horizontal capacity.** For a first installation or a small workload with maintenance windows, [one Controller with its built-in Agent](single-deployment.md) is simpler.
+For **v3.8.4**, reviewed **2026-12-20**. **One Controller + two or more remote Agents behind an external HA load balancer is the recommended topology when you need traffic-node redundancy or horizontal capacity.** For a first installation or a small workload with maintenance windows, [one Controller with its built-in Agent](single-deployment.md) is simpler.
 
 ```text
 Business traffic

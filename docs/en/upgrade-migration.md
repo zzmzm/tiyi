@@ -1,5 +1,7 @@
 # Upgrade and migrate Tiyi
 
+**v3.8.3 → v3.8.4.** Back up the complete installation and its binary before the signed update. Restart to migrate the Controller database in place. Keep Agent enrollments. Verify health, node results and traffic. Restore the matching backup and binary together for rollback. Leave room for both GeoIP datasets and the write-ahead log during large imports. [v3.8.4 notes](release-3.8.4.md)
+
 Back up the complete installation and matching binary, then follow the signed update guide. Retain the existing Controller state and Agent enrollments. Restart and verify service health, configuration publication, and normal site traffic.
 
 Controllers and Agents accept the previous configuration bundle format. The Controller uses it while any enrolled Agent has yet to advertise shared policy files. Upgrade the Agents and verify their application results. For a rollback after upgrading the Controller state or publishing the new bundle format, restore the matching pre-update Controller backup and, where applicable, Agent state. For v3.7.2 and earlier, follow the fresh-state migration. [Release notes](release-3.8.3.md)

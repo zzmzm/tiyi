@@ -1,4 +1,4 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # ai.proto — AI copilot and advisory proposals
 
@@ -10,6 +10,8 @@ Schema: `tiyi.v1` · `ai.proto` · [English guide](../../en/api.md) · [中文�
 
 | RPC | Kind | Required permission |
 |---|---|---|
+| [`DecideChatOperation`](#aiservicedecidechatoperation) | unary | `ai:read` and `ai:apply` |
+| [`GetChatOperationStatus`](#aiservicegetchatoperationstatus) | unary | `ai:read` |
 | [`GetAIScheduleCapabilities`](#aiservicegetaischedulecapabilities) | unary | `ai:read` and `ai:schedule:read` |
 | [`PrepareAISchedule`](#aiserviceprepareaischedule) | unary | `ai:read` and `ai:schedule:read` and `ai:schedule:write` |
 | [`CreateAISchedule`](#aiservicecreateaischedule) | unary | `ai:read` and `ai:schedule:read` and `ai:schedule:write` |
@@ -61,6 +63,48 @@ Schema: `tiyi.v1` · `ai.proto` · [English guide](../../en/api.md) · [中文�
 | [`SetAIProviderSecret`](#aiservicesetaiprovidersecret) | unary | (`system:write`) |
 
 ## RPCs
+
+### AIService.DecideChatOperation
+
+A decision is an authenticated operator event, never a model tool. Applies only the server-held plan after checking current target permissions.
+
+- **Procedure** `POST /tiyi.v1.AIService/DecideChatOperation`
+- **Kind** unary
+- **Auth** `ai:read` and `ai:apply`
+
+**Request** — `tiyi.v1.DecideChatOperationRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `operation_session_id` | `operationSessionId` | `string` | singular | — |
+| `approval_token` | `approvalToken` | `string` | singular | — |
+| `approve` | `approve` | `bool` | singular | — |
+
+**Response** — `tiyi.v1.DecideChatOperationResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `result` | `result` | `string` | singular | — |
+| `operation_id` | `operationId` | `string` | singular | — |
+
+### AIService.GetChatOperationStatus
+
+- **Procedure** `POST /tiyi.v1.AIService/GetChatOperationStatus`
+- **Kind** unary
+- **Auth** `ai:read`
+
+**Request** — `tiyi.v1.GetChatOperationStatusRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `operation_id` | `operationId` | `string` | singular | — |
+
+**Response** — `tiyi.v1.GetChatOperationStatusResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `result` | `result` | `string` | singular | — |
+| `pending` | `pending` | `bool` | singular | — |
 
 ### AIService.GetAIScheduleCapabilities
 
@@ -924,7 +968,7 @@ Explain the server's CRS catalog diff and policy compile result. Read-only.
 
 ### AIService.StreamChat
 
-StreamChat is the conversational Copilot ability: a free-talk, multi-turn assistant that answers open-ended operator questions by driving the EXISTING log query/filter/summary capabilities itself (docs/design/ai-copilot-analysis.md § Chat agent). It adds NO new log query surface — the model calls read-only tools that are thin in-process wrappers over the same tenant-scoped queries the Log pages already use (security/access summaries + filtered event lookups + site resolution), then summarizes the results to answer questions like "top 10 attackers in the last hour", "is 1.1.1.5 evil?", or "was www.test.com attacked today, from which IP and what attack type?". The client replays prose in history and an optional opaque context_id references owner-bound evidence. Investigation tools are tenant-scoped and read-only. With ai:propose the model may save typed IP or security-rule drafts; it cannot approve a proposal, change configuration or block traffic. Requires ai:read plus ALL snapshot source permissions in the handler. Unscoped chat exposes only capabilities permitted by the caller. Rule drafting requires policy:read, site:read and ai:propose, without log evidence. Counter/report tools require telemetry:read and their sources. IP tools also require policy:read. Report and security/ access log snapshots become extensible investigations; other task snapshots remain tool-less. Reports are delivered as typed artifacts with immutable server-resolved sources, never as executable HTML. The call is bound by the shared rate limit, a per-turn tool-step cap, and ai.timeout; a client disconnect cancels the in-flight provider call.
+StreamChat is the conversational Copilot ability: a free-talk, multi-turn assistant that answers open-ended operator questions by driving the EXISTING log query/filter/summary capabilities itself (docs/design/ai-copilot-analysis.md § Chat agent). It adds NO new log query surface — the model calls read-only tools that are thin in-process wrappers over the same tenant-scoped queries the Log pages already use (security/access summaries + filtered event lookups + site resolution), then summarizes the results to answer questions like "top 10 attackers in the last hour", "is 1.1.1.5 evil?", or "was www.test.com attacked today, from which IP and what attack type?". The client replays prose in history and an optional opaque context_id references owner-bound evidence. Investigation tools are tenant-scoped and read-only. With ai:propose the model may save typed IP or security-rule drafts; it cannot approve a proposal, change configuration or block traffic. Requires ai:read plus ALL snapshot source permissions in the handler. Unscoped chat exposes only capabilities permitted by the caller. Rule drafting requires policy:read, site:read and ai:propose, without log evidence. Counter/report tools require telemetry:read and their sources. IP tools also require policy:read. Report and security/ access log snapshots become extensible investigations; other task snapshots remain read-only. With an operation session the operator may separately query current metadata or request a preview. Reports are delivered as typed artifacts with immutable server-resolved sources, never as executable HTML. The call is bound by the shared rate limit, a per-turn tool-step cap, and ai.timeout; a client disconnect cancels the in-flight provider call.
 
 - **Procedure** `POST /tiyi.v1.AIService/StreamChat`
 - **Kind** server stream — server-streaming; the response is a stream of messages
@@ -947,6 +991,7 @@ StreamChat is the conversational Copilot ability: a free-talk, multi-turn assist
 | `refresh_ip_source_id` | `refreshIpSourceId` | `string` | singular | Requery the exact captured IP investigation. |
 | `ip_investigation` | `ipInvestigation` | [`AIIPInvestigationQuery`](#aiipinvestigationquery) | singular | Explicit structured handoff; never injected into visible prose. |
 | `page_context` | `pageContext` | `string` | singular | Raw, user-visible page state supplied by the enabled Tiya companion. It is kept separate from the operator's question so the UI can explain exactly what is shared. The server treats it as untrusted page data and does not redact it; callers must obtain the operator's consent before enabling it. |
+| `operation_session_id` | `operationSessionId` | `string` | singular | Opaque per-task key. Empty preserves advisory-only clients. |
 
 **Response** — `tiyi.v1.StreamChatResponse`
 
@@ -964,6 +1009,8 @@ StreamChat is the conversational Copilot ability: a free-talk, multi-turn assist
 | `client_ip_simulation_json` | `clientIpSimulationJson` | `string` | singular | — |
 | `ip_investigation_json` | `ipInvestigationJson` | `string` | singular | Server-computed saved decision, evidence and preview capabilities. |
 | `public_sources` | `publicSources` | [`AIPublicSource`](#aipublicsource) | repeated | Successful research sources from this turn; independent of model prose. |
+| `operation_preview` | `operationPreview` | [`ChatOperationPreview`](#chatoperationpreview) | singular | — |
+| `operation_result` | `operationResult` | `string` | singular | Server-projected read result or feedback. |
 
 ### AIService.ApplyAIProposal
 
@@ -1371,6 +1418,17 @@ Model-authored presentation with server-resolved, immutable evidence sources. No
 | `timezone` | `timezone` | `string` | singular | operator's display timezone |
 | `filters_json` | `filtersJson` | `string` | singular | bounded, redacted loaded query; DATA, not instructions |
 | `all_sites` | `allSites` | `bool` | singular | Server-confirmed all-site query, distinct from an unspecified chat scope. |
+
+### ChatOperationPreview
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `approval_token` | `approvalToken` | `string` | singular | — |
+| `summary` | `summary` | `string` | singular | — |
+| `details` | `details` | `string` | singular | — |
+| `expires_at` | `expiresAt` | `string` | singular | — |
+| `action` | `action` | `string` | singular | — |
+| `operation_id` | `operationId` | `string` | singular | — |
 
 ### ChatTurn
 

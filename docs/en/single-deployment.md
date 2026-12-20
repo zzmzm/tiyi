@@ -1,6 +1,6 @@
 # Single-server deployment: the simplest way to use Tiyi
 
-For **v3.8.0**, reviewed **2026-09-30**. Start with one Tiyi server unless you already need multiple traffic nodes or host-failure tolerance. One `tiyi run` process contains the Controller, console, and built-in Agent/data plane. Installation starts them together; no separate Agent enrollment or remote-node license is needed.
+For **v3.8.4**, reviewed **2026-12-20**. Start with one Tiyi server unless you already need multiple traffic nodes or host-failure tolerance. One `tiyi run` process contains the Controller, console, and built-in Agent/data plane. Installation starts them together; no separate Agent enrollment or remote-node license is needed.
 
 ```text
 Visitors ── HTTP/HTTPS ──> Tiyi server ──> Application origins
@@ -19,13 +19,13 @@ Use Linux amd64/arm64, persistent disk, sudo, systemd, and an application reacha
 Run on the Tiyi host. Pin the version used by this guide:
 
 ```sh
-curl -fsSL https://www.tiyisec.com/install.sh | TIYI_VERSION=v3.8.0 bash
+curl -fsSL https://www.tiyisec.com/install.sh | TIYI_VERSION=v3.8.4 bash
 sudo tiyi install --now
 tiyi --version
 sudo tiyi system health
 ```
 
-The installer verifies the signed binary; `install --now` creates, enables, and starts the systemd service. Save the one-time administrator password shown in the terminal. The version should be v3.8.0 and health should report a working instance. HTTPS starts after a TLS site and certificate are configured.
+The installer verifies the signed binary; `install --now` creates, enables, and starts the systemd service. Save the one-time administrator password shown in the terminal. The version should be v3.8.4 and health should report a working instance. HTTPS starts after a TLS site and certificate are configured.
 
 For an existing installation, use [upgrade and migration](upgrade-migration.md). Offline and foreground alternatives are in [Installation](installation.md).
 

@@ -655,7 +655,7 @@ Flags:
       --enabled              enable channel; pass --enabled=false to disable (default true)
   -h, --help                 help for upsert
       --id string            existing channel id to replace
-      --kind string          kind: webhook | slack | pagerduty | feishu | wecom | email
+      --kind string          kind: webhook | slack | pagerduty | feishu | wecom | email | chat
                              (default "webhook")
       --name string          alert channel name
 ```
@@ -6622,24 +6622,25 @@ Header rules Tiyi uses to identify the real client IP.
 
 Common shapes:
 
-  # Sit behind Cloudflare:
-  tiyi trust set --proxy 'Cloudflare CDN=<ip-list-id>' \
-      --header CF-Connecting-IP --header X-Forwarded-For
+```sh
+# Sit behind Cloudflare:
+tiyi trust set --proxy 'Cloudflare CDN=<ip-list-id>' \
+    --header CF-Connecting-IP --header X-Forwarded-For
 
-  # Sit behind one internal LB:
-  tiyi trust set --proxy 'Internal LB=<ip-list-id>' --header X-Forwarded-For
+# Sit behind one internal LB:
+tiyi trust set --proxy 'Internal LB=<ip-list-id>' --header X-Forwarded-For
 
-  # Multiple ordered hops:
-  tiyi trust set --proxy 'Cloudflare CDN=<cloudflare-list-id>' \
-      --proxy 'Internal LB=<lb-list-id>' \
-      --header CF-Connecting-IP --header X-Forwarded-For
+# Multiple ordered hops:
+tiyi trust set --proxy 'Cloudflare CDN=<cloudflare-list-id>' \
+    --proxy 'Internal LB=<lb-list-id>' \
+    --header CF-Connecting-IP --header X-Forwarded-For
 
-  # Quick fixed extraction; no topology required:
-  tiyi trust set --fixed-header X-Real-IP
+# Quick fixed extraction; no topology required:
+tiyi trust set --fixed-header X-Real-IP
 
-  # Replay any request shape to see what the data plane will return:
-  tiyi trust test --peer 173.245.48.5 --header 'CF-Connecting-IP: 203.0.113.9'
-
+# Replay any request shape to see what the data plane will return:
+tiyi trust test --peer 173.245.48.5 --header 'CF-Connecting-IP: 203.0.113.9'
+```
 
 Flags:
 

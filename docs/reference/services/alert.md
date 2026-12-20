@@ -1,4 +1,4 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # alert.proto — Alerting: rules, channels, alerts, silences
 
@@ -19,6 +19,12 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 | [`UpsertAlertRule`](#alertserviceupsertalertrule) | unary | (`alert:write`) |
 | [`ReplayAlertRule`](#alertservicereplayalertrule) | unary | (`alert:write`) |
 | [`DeleteAlertRule`](#alertservicedeletealertrule) | unary | (`alert:write`) |
+| [`ListChatBots`](#alertservicelistchatbots) | unary | `system:write` and `alert:write` |
+| [`SaveChatBot`](#alertservicesavechatbot) | unary | `system:write` and `alert:write` |
+| [`DeleteChatBot`](#alertservicedeletechatbot) | unary | `system:write` and `alert:write` |
+| [`ListChatIdentities`](#alertservicelistchatidentities) | unary | (`ai:read`) |
+| [`BindChatIdentity`](#alertservicebindchatidentity) | unary | (`ai:read`) |
+| [`UnbindChatIdentity`](#alertserviceunbindchatidentity) | unary | (`ai:read`) |
 | [`ListAlertChannels`](#alertservicelistalertchannels) | unary | (`alert:read`) |
 | [`GetAlertChannel`](#alertservicegetalertchannel) | unary | (`alert:read`) |
 | [`UpsertAlertChannel`](#alertserviceupsertalertchannel) | unary | (`alert:write`) |
@@ -187,7 +193,7 @@ Replays an unsaved security-threshold condition against immutable facts from the
 |---|---|---|---|---|
 | `expression` | `expression` | `string` | singular | The same JSON condition expression accepted by AlertRule.expression. |
 
-**Response** — `tiyi.v1.ReplayAlertRuleResponse`
+**Response** — <a id="replayalertruleresponse"></a>`tiyi.v1.ReplayAlertRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -218,6 +224,111 @@ Replays an unsaved security-threshold condition against immutable facts from the
 |---|---|---|---|---|
 | `result` | `result` | [`MutationResult`](common.md#mutationresult) | singular | — |
 
+### AlertService.ListChatBots
+
+- **Procedure** `POST /tiyi.v1.AlertService/ListChatBots`
+- **Kind** unary
+- **Auth** `system:write` and `alert:write`
+
+**Request** — `tiyi.v1.ListChatBotsRequest`
+
+_No fields — send `{}`._
+
+**Response** — `tiyi.v1.ListChatBotsResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `items` | `items` | [`ChatBot`](#chatbot) | repeated | — |
+
+### AlertService.SaveChatBot
+
+- **Procedure** `POST /tiyi.v1.AlertService/SaveChatBot`
+- **Kind** unary
+- **Auth** `system:write` and `alert:write`
+
+**Request** — `tiyi.v1.SaveChatBotRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `bot` | `bot` | [`ChatBot`](#chatbot) | singular | — |
+| `secret` | `secret` | `string` | singular | Write only. Omit to retain the existing credential. |
+| `socket_token` | `socketToken` | `string` | singular | Write-only app-level token for Slack Socket Mode. |
+
+**Response** — `tiyi.v1.SaveChatBotResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `bot` | `bot` | [`ChatBot`](#chatbot) | singular | — |
+
+### AlertService.DeleteChatBot
+
+- **Procedure** `POST /tiyi.v1.AlertService/DeleteChatBot`
+- **Kind** unary
+- **Auth** `system:write` and `alert:write`
+
+**Request** — `tiyi.v1.DeleteChatBotRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `id` | `id` | `string` | singular | — |
+
+**Response** — `tiyi.v1.DeleteChatBotResponse`
+
+_No fields — send `{}`._
+
+### AlertService.ListChatIdentities
+
+- **Procedure** `POST /tiyi.v1.AlertService/ListChatIdentities`
+- **Kind** unary
+- **Auth** (`ai:read`)
+
+**Request** — `tiyi.v1.ListChatIdentitiesRequest`
+
+_No fields — send `{}`._
+
+**Response** — `tiyi.v1.ListChatIdentitiesResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `items` | `items` | [`ChatIdentity`](#chatidentity) | repeated | — |
+
+### AlertService.BindChatIdentity
+
+- **Procedure** `POST /tiyi.v1.AlertService/BindChatIdentity`
+- **Kind** unary
+- **Auth** (`ai:read`)
+
+**Request** — `tiyi.v1.BindChatIdentityRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `code` | `code` | `string` | singular | — |
+| `expected_bot_id` | `expectedBotId` | `string` | singular | First preview the bot and external account, then confirm that exact pair. |
+| `expected_account` | `expectedAccount` | `string` | singular | — |
+| `allow_operations` | `allowOperations` | `bool` | singular | Only honored at confirmation. Existing and default pairings stay read-only. |
+
+**Response** — `tiyi.v1.BindChatIdentityResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `identity` | `identity` | [`ChatIdentity`](#chatidentity) | singular | — |
+
+### AlertService.UnbindChatIdentity
+
+- **Procedure** `POST /tiyi.v1.AlertService/UnbindChatIdentity`
+- **Kind** unary
+- **Auth** (`ai:read`)
+
+**Request** — `tiyi.v1.UnbindChatIdentityRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `bot_id` | `botId` | `string` | singular | — |
+
+**Response** — `tiyi.v1.UnbindChatIdentityResponse`
+
+_No fields — send `{}`._
+
 ### AlertService.ListAlertChannels
 
 - **Procedure** `POST /tiyi.v1.AlertService/ListAlertChannels`
@@ -229,6 +340,7 @@ Replays an unsaved security-threshold condition against immutable facts from the
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
+| `for_schedule` | `forSchedule` | `bool` | singular | — |
 
 **Response** — `tiyi.v1.ListAlertChannelsResponse`
 
@@ -553,6 +665,29 @@ Business content belongs to the rule; the destination selects the locale.
 | `reason` | `reason` | `string` | singular | — |
 | `created_at` | `createdAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
+### ChatBot
+
+One transport account can serve several independently bound rooms.
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `id` | `id` | `string` | singular | — |
+| `name` | `name` | `string` | singular | — |
+| `provider` | `provider` | `string` | singular | — |
+| `app_id` | `appId` | `string` | singular | — |
+| `enabled` | `enabled` | `bool` | singular | — |
+| `status` | `status` | `string` | singular | — |
+
+### ChatIdentity
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `bot_id` | `botId` | `string` | singular | — |
+| `name` | `name` | `string` | singular | — |
+| `provider` | `provider` | `string` | singular | — |
+| `account` | `account` | `string` | singular | — |
+| `allow_operations` | `allowOperations` | `bool` | singular | — |
+
 ## Enums
 
 ### AlertChannelKind
@@ -566,6 +701,7 @@ Business content belongs to the rule; the destination selects the locale.
 | `ALERT_CHANNEL_KIND_PAGERDUTY` | 4 | — |
 | `ALERT_CHANNEL_KIND_FEISHU` | 5 | — |
 | `ALERT_CHANNEL_KIND_WECOM` | 6 | — |
+| `ALERT_CHANNEL_KIND_CHAT` | 7 | — |
 
 ### AlertSeverity
 
@@ -584,69 +720,3 @@ Business content belongs to the rule; the destination selects the locale.
 | `ALERT_STATUS_OPEN` | 1 | — |
 | `ALERT_STATUS_ACKED` | 2 | — |
 | `ALERT_STATUS_RESOLVED` | 3 | — |
-
-<a id="alert"></a>
-
-<a id="alertchannel"></a>
-
-<a id="alertchannelkind"></a>
-
-<a id="alertnote"></a>
-
-<a id="alertnotificationlocale"></a>
-
-<a id="alertnotificationtemplate"></a>
-
-<a id="alertrule"></a>
-
-<a id="alertrulenotification"></a>
-
-<a id="alertserviceackalert"></a>
-
-<a id="alertserviceapplyalertchanneltorules"></a>
-
-<a id="alertservicecreatealertsilence"></a>
-
-<a id="alertservicedeletealertchannel"></a>
-
-<a id="alertservicedeletealertrule"></a>
-
-<a id="alertservicedeletealertsilence"></a>
-
-<a id="alertservicegetalert"></a>
-
-<a id="alertservicegetalertchannel"></a>
-
-<a id="alertservicegetalertrule"></a>
-
-<a id="alertservicelistalertchannels"></a>
-
-<a id="alertservicelistalertnotes"></a>
-
-<a id="alertservicelistalertrules"></a>
-
-<a id="alertservicelistalerts"></a>
-
-<a id="alertservicelistalertsilences"></a>
-
-<a id="alertservicepreviewalertrulenotification"></a>
-
-<a id="alertservicepreviewalertsilence"></a>
-
-<a id="alertservicereplayalertrule"></a>
-
-<a id="alertserviceresolvealert"></a>
-
-<a id="alertservicetestalertchannel"></a>
-
-<a id="alertserviceupsertalertchannel"></a>
-
-<a id="alertserviceupsertalertrule"></a>
-
-<a id="alertseverity"></a>
-
-<a id="alertsilence"></a>
-
-<a id="alertstatus"></a>
-
-<a id="replayalertruleresponse"></a>

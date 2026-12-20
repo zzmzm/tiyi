@@ -1,6 +1,6 @@
 # 单机部署：最简单的太一使用方式
 
-适用版本：**v3.8.0**，复核日期：**2026-09-30**。如果尚未需要多台流量节点或主机故障容错，建议从一台太一开始。一个 `tiyi run` 进程包含 Controller、管理控制台和内置 Agent/数据面；安装后一起启动，无须单独注册 Agent，也不需要远端节点许可。
+适用版本：**v3.8.4**，复核日期：**2026-12-20**。如果尚未需要多台流量节点或主机故障容错，建议从一台太一开始。一个 `tiyi run` 进程包含 Controller、管理控制台和内置 Agent/数据面；安装后一起启动，无须单独注册 Agent，也不需要远端节点许可。
 
 ```text
 访客 ── HTTP/HTTPS ──> 太一服务器 ──> 应用源站
@@ -19,13 +19,13 @@
 在太一主机执行，固定到本指南对应版本：
 
 ```sh
-curl -fsSL https://www.tiyisec.com/install.sh | TIYI_VERSION=v3.8.0 bash
+curl -fsSL https://www.tiyisec.com/install.sh | TIYI_VERSION=v3.8.4 bash
 sudo tiyi install --now
 tiyi --version
 sudo tiyi system health
 ```
 
-安装器校验签名二进制；`install --now` 创建 systemd 服务、设置开机自启并启动。保存终端显示的一次性管理员密码。版本应为 v3.8.0，健康检查应显示实例正常；配置 TLS 站点和证书后才会启动 HTTPS。
+安装器校验签名二进制；`install --now` 创建 systemd 服务、设置开机自启并启动。保存终端显示的一次性管理员密码。版本应为 v3.8.4，健康检查应显示实例正常；配置 TLS 站点和证书后才会启动 HTTPS。
 
 已有安装请使用[升级与迁移](upgrade-migration.md)。离线和前台方式见[安装指南](installation.md)。
 

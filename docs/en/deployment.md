@@ -1,6 +1,6 @@
 # Production deployment and administration
 
-For **v3.8.0**. Before replacing a demo with a real application, decide how traffic and administrators reach Tiyi, how much data to retain, and how to recover.
+For **v3.8.4**. Before replacing a demo with a real application, decide how traffic and administrators reach Tiyi, how much data to retain, and how to recover.
 Tiyi sits between clients and origins: point the domain at Tiyi, which proxies accepted requests to your application.
 
 **Choose your deployment:** [Single server](single-deployment.md) is the default quickstart: one Controller with its built-in Agent. [Cluster](cluster-deployment.md) adds remote Agents and an external HA load balancer for traffic-node redundancy and capacity.
@@ -54,7 +54,7 @@ IP controls, country controls, and rate limits depend on that value.
 ## 4. Add remote nodes
 
 Community includes the local node and zero remote nodes. Import a signed license under **System Administration → About** or configure `license.key_path` first.
-Use a Controller HTTPS URL reachable from the remote hosts and the same v3.8.0 build on all nodes. Every serving node must reach its origins.
+Use a Controller HTTPS URL reachable from the remote hosts and the same v3.8.4 build on all nodes. Every serving node must reach its origins.
 `/download/tiyi` serves the Controller's own platform binary, so use the generated script on a matching OS/architecture.
 
 Under **Nodes → Install**, choose the reachable URL, tags, expiry, and node count, then generate the installation command.

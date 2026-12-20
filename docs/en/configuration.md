@@ -1,6 +1,6 @@
 # Configuration and templates
 
-For **v3.8.0**. Choose a file by the task you want to complete; each format has its own entry point and field names.
+For **v3.8.4**. Choose a file by the task you want to complete; each format has its own entry point and field names.
 
 | Task | File / download | Use it with |
 |---|---|---|

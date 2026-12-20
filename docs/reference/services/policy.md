@@ -1,4 +1,4 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # policy.proto — WAF policies, rule overrides, custom rules, IP lists, rate limits, CRS
 

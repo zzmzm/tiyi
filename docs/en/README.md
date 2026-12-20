@@ -16,7 +16,7 @@ Websites use 80/443 and the management console uses 8080. The first password app
 Quickstart also covers [manual steps](getting-started.md#manual), [custom ports](getting-started.md#custom-ports), and [offline installation](getting-started.md#offline).
 For an existing installation, read [upgrade and migration](upgrade-migration.md) first.
 
-Current release: [v3.8.3 notes](release-3.8.3.md). See [upgrade and migration](upgrade-migration.md) before updating.
+Current release: [v3.8.4 notes](release-3.8.4.md). See [upgrade and migration](upgrade-migration.md) before updating.
 
 ## Guides
 

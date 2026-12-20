@@ -6,7 +6,7 @@ description: Operate an installed Tiyi WAF through its supported CLI, Web UI, an
 # Tiyi operator
 
 Help the user complete their task on an installed Tiyi environment. Respond in
-their language. This skill targets v3.8.3; first read `tiyi --version` and the
+their language. This skill targets v3.8.4; first read `tiyi --version` and the
 relevant command's `--help` when constructing commands for another release.
 
 ## Work from the user's task
@@ -158,7 +158,27 @@ supported structural/file requirements. File validation is not antivirus,
 Schema is not business authorization, and browser challenges are unsuitable
 for noninteractive API clients without deliberate exemptions.
 
-## v3.8.1 assistant and rule workflows
+## v3.8.4 messaging and reviewed operations
+
+In AI Copilot → AI settings configure the AI service and connect a trusted
+bot or use a team bot. Personal pairing is read-only by default. Send `/pair`
+privately (`pair` on Slack), then review and confirm your own code within
+five minutes. Unlink to revoke access. Use `/ops Version` for a read-only check.
+Destination linking via `/room` is separate. Only use approved recipients.
+See the operations guide, section `#tiya-chat`.
+
+Group queries and explicit `/ask` are read-only. Management in private messages
+requires explicit opt-in during pairing. Changes require the operator's
+permissions and a single-use confirmation within five minutes. Leave confirmation
+to the operator after they check the exact target, scope and effect. Keep
+secrets and confirmation codes out of reports. Check the original result and
+audit log before repeating any interrupted request.
+
+Use Overview to check the certificate expiry list and recent ACME failures.
+API Assets shows the structure and expiry of each saved pair separately from
+the overall request learning results. Treat raw bodies as sensitive.
+
+## Assistant and rule workflows
 
 Use the current page's assistant context, retained evidence and existing permissions.
 Review and edit suggestions before applying; saved suggestions do not prove node
@@ -210,7 +230,11 @@ no central administration or new configuration. There is no built-in control-pla
 
 ## Back up, upgrade, and recover
 
-Read current-to-target release notes. v3.8.1 → v3.8.2 uses the signed
+Read current-to-target release notes. For v3.8.3 → v3.8.4, back up state
+and the binary, apply the signed update and restart for the database migration.
+Retain Agent enrollment. Restore the matching backup and binary for rollback.
+Leave disk space for both GeoIP datasets and the write-ahead log on import.
+v3.8.1 → v3.8.2 uses the signed
 update and retains existing state and Agent enrollments. Check SIEM field
 mappings if you use OCSF. v3.8.0 → v3.8.1 uses a backed-up signed update and startup migrations; do not purge v3.8.0 state. Upgrade remote Agents before publishing the new rule formats. Restore the matching pre-upgrade backup and binary for rollback. **v3.8.0 needs fresh state when upgrading
 from v3.7.2 or earlier**, and every remote Agent must re-enroll. Do not reuse old

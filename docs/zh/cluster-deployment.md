@@ -1,6 +1,6 @@
 # 集群部署：一个 Controller、多台 Agents 与负载均衡
 
-适用版本：**v3.8.0**，复核日期：**2026-09-30**。**需要流量节点冗余或横向扩容时，推荐一个 Controller、至少两台远端 Agents，前面配置外部高可用负载均衡。** 第一次使用或可以接受维护窗口的小规模业务，采用[一台 Controller + 内置 Agent](single-deployment.md)更简单。
+适用版本：**v3.8.4**，复核日期：**2026-12-20**。**需要流量节点冗余或横向扩容时，推荐一个 Controller、至少两台远端 Agents，前面配置外部高可用负载均衡。** 第一次使用或可以接受维护窗口的小规模业务，采用[一台 Controller + 内置 Agent](single-deployment.md)更简单。
 
 ```text
 业务流量

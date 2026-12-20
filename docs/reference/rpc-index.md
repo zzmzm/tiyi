@@ -1,8 +1,8 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # RPC index
 
-Every RPC Tiyi serves: **358 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
+Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
 
 `Auth` is the permission the server requires. `authenticated` means any valid session may call it; `public` means no token at all. A role holding `tiyi:superadmin` satisfies every check. See [the API guide](../en/api.md#authentication) for how tokens are obtained.
 
@@ -112,6 +112,7 @@ Every RPC Tiyi serves: **358 RPCs across 26 services**. Generated from the proto
 | RPC | Procedure | Kind | Auth |
 |---|---|---|---|
 | [`ListCerts`](services/cert.md#certservicelistcerts) | `/tiyi.v1.CertService/ListCerts` | unary | (`cert:read`) |
+| [`ListACMEFailures`](services/cert.md#certservicelistacmefailures) | `/tiyi.v1.CertService/ListACMEFailures` | unary | (`cert:read`) |
 | [`GetCert`](services/cert.md#certservicegetcert) | `/tiyi.v1.CertService/GetCert` | unary | (`cert:read`) |
 | [`UploadCert`](services/cert.md#certserviceuploadcert) | `/tiyi.v1.CertService/UploadCert` | unary | (`cert:write`) |
 | [`IssueACMECert`](services/cert.md#certserviceissueacmecert) | `/tiyi.v1.CertService/IssueACMECert` | unary | (`cert:issue`) |
@@ -310,6 +311,12 @@ Every RPC Tiyi serves: **358 RPCs across 26 services**. Generated from the proto
 | [`UpsertAlertRule`](services/alert.md#alertserviceupsertalertrule) | `/tiyi.v1.AlertService/UpsertAlertRule` | unary | (`alert:write`) |
 | [`ReplayAlertRule`](services/alert.md#alertservicereplayalertrule) | `/tiyi.v1.AlertService/ReplayAlertRule` | unary | (`alert:write`) |
 | [`DeleteAlertRule`](services/alert.md#alertservicedeletealertrule) | `/tiyi.v1.AlertService/DeleteAlertRule` | unary | (`alert:write`) |
+| [`ListChatBots`](services/alert.md#alertservicelistchatbots) | `/tiyi.v1.AlertService/ListChatBots` | unary | `system:write` and `alert:write` |
+| [`SaveChatBot`](services/alert.md#alertservicesavechatbot) | `/tiyi.v1.AlertService/SaveChatBot` | unary | `system:write` and `alert:write` |
+| [`DeleteChatBot`](services/alert.md#alertservicedeletechatbot) | `/tiyi.v1.AlertService/DeleteChatBot` | unary | `system:write` and `alert:write` |
+| [`ListChatIdentities`](services/alert.md#alertservicelistchatidentities) | `/tiyi.v1.AlertService/ListChatIdentities` | unary | (`ai:read`) |
+| [`BindChatIdentity`](services/alert.md#alertservicebindchatidentity) | `/tiyi.v1.AlertService/BindChatIdentity` | unary | (`ai:read`) |
+| [`UnbindChatIdentity`](services/alert.md#alertserviceunbindchatidentity) | `/tiyi.v1.AlertService/UnbindChatIdentity` | unary | (`ai:read`) |
 | [`ListAlertChannels`](services/alert.md#alertservicelistalertchannels) | `/tiyi.v1.AlertService/ListAlertChannels` | unary | (`alert:read`) |
 | [`GetAlertChannel`](services/alert.md#alertservicegetalertchannel) | `/tiyi.v1.AlertService/GetAlertChannel` | unary | (`alert:read`) |
 | [`UpsertAlertChannel`](services/alert.md#alertserviceupsertalertchannel) | `/tiyi.v1.AlertService/UpsertAlertChannel` | unary | (`alert:write`) |
@@ -446,6 +453,8 @@ Every RPC Tiyi serves: **358 RPCs across 26 services**. Generated from the proto
 
 | RPC | Procedure | Kind | Auth |
 |---|---|---|---|
+| [`DecideChatOperation`](services/ai.md#aiservicedecidechatoperation) | `/tiyi.v1.AIService/DecideChatOperation` | unary | `ai:read` and `ai:apply` |
+| [`GetChatOperationStatus`](services/ai.md#aiservicegetchatoperationstatus) | `/tiyi.v1.AIService/GetChatOperationStatus` | unary | `ai:read` |
 | [`GetAIScheduleCapabilities`](services/ai.md#aiservicegetaischedulecapabilities) | `/tiyi.v1.AIService/GetAIScheduleCapabilities` | unary | `ai:read` and `ai:schedule:read` |
 | [`PrepareAISchedule`](services/ai.md#aiserviceprepareaischedule) | `/tiyi.v1.AIService/PrepareAISchedule` | unary | `ai:read` and `ai:schedule:read` and `ai:schedule:write` |
 | [`CreateAISchedule`](services/ai.md#aiservicecreateaischedule) | `/tiyi.v1.AIService/CreateAISchedule` | unary | `ai:read` and `ai:schedule:read` and `ai:schedule:write` |

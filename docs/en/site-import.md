@@ -1,6 +1,6 @@
 # Import, export, and move sites
 
-For **v3.8.3**. Use the starter below to create a site from a file. For an existing site, export its complete configuration first.
+For **v3.8.4**. Use the starter below to create a site from a file. For an existing site, export its complete configuration first.
 Moving sites does not require copying the database. For an entire Controller, follow [backup and migration](upgrade-migration.md).
 
 ## 1. Copyable import starter

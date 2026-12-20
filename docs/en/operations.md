@@ -6,6 +6,18 @@ tune, and verify. Run local CLI commands on the Tiyi host with sudo; omit sudo a
 
 Choose a task: [Wildcard hosts](#wildcard-hosts) · [HTTPS](#https) · [WAF tuning](#tuning) · [Notifications](#notifications) · [Monitoring](#prometheus) · [Backup and recovery](upgrade-migration.md#backup). For guided exercises on a demo, use [practice and advanced use](practice.md).
 
+<a id="tiya-chat"></a>
+## Ask Tiya about an alert
+
+1. Open **AI Copilot → AI settings**. For AI questions, configure and enable **AI service**. Under **Messaging apps** use a connected team bot or have an administrator with `system:write` and `alert:write` connect WeCom, Feishu, DingTalk, Slack or Telegram. Allow outbound connectivity. Keep one-way webhooks for existing notifications.
+2. With `ai:read`, send `/pair` privately to the bot. On Slack omit the slash on all commands. Paste your own code within five minutes, review the account and confirm pairing. Leave it read-only for the first test. Send `/ops Version` to check the connection. You can unlink here at any time.
+3. To send notifications, use **Alerts → Notification channels → Chat bots**. Mention the bot with `/room` in the intended group, link the destination with the returned code within five minutes, test delivery and select it in your rule. Pairing alone sends no notifications. For an alert, use `/status <ref>` in the group or ask privately with `/ask <ref> What happened?`. Check the alert reference and your access to its source. Only a scheduled task's owner can follow up on its results.
+4. For changes, check the Web assistant's preview or opt in to management during private pairing. An existing pairing must be unlinked and paired again. Changes require `ai:propose`, `ai:apply` and the resource permissions. Check the target, scope and impact. Use **Confirm** in the console or `/confirm <code>` in the original private thread within five minutes. The code works once. Send `/cancel` to discard a preview. Groups and explicit `/ask` stay read-only.
+
+Only pair an account you control. Its holder can confirm authorized changes. Messages pass through the provider. Never send secrets. Verify the result in the resource and audit log before repeating an interrupted request. Test your platform's permissions and message delivery in your own organization.
+
+Pin the assistant beside the logs or collapse it while a reply continues. In **Overview**, open a certificate expiry count for a sorted list or **ACME failures (24 h)** for failed issuance and renewal attempts. A successful retry leaves earlier failures in the history.
+
 ## 1. Publish an application
 
 Start the backend, create a site, and test routing before changing DNS:
@@ -393,7 +405,7 @@ Six protection scenarios share templates and have individual statuses. Use the [
 
 ### Ask the assistant and review a change
 
-An administrator configures the optional AI provider in System Settings; AI is off by default. Open the assistant from the current page and ask about the selected site, time range or retained evidence. 小太 can explain the current form and prepare a suggestion. Review the actual fields, scope, compiler result and evidence; edit or reject the draft before applying. Existing permissions still govern reads and changes. Saving a suggestion is not proof that nodes received it.
+AI is off by default. An administrator can configure the provider in AI Copilot → AI settings → AI service. Open the assistant from the current page and ask about the selected site, time range or retained evidence. 小太 can explain the current form and prepare a suggestion. Review the actual fields, scope, compiler result and evidence; edit or reject the draft before applying. Existing permissions still govern reads and changes. Saving a suggestion is not proof that nodes received it.
 
 Use Chat, Suggestion history and Scheduled tasks in the assistant workspace. Scheduled reports, follow-ups and alert handover summaries retain results and can send summaries through existing alert channels. Review the schedule, timezone, channel, target scope and expiry. Automatic IP blocking requires explicit targets and event-count conditions; model text cannot broaden them. Disable or withdraw the task to stop future runs, then separately review any active IP disposition.
 

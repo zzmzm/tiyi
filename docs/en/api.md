@@ -1,10 +1,10 @@
 # API integration and complete reference
 
-For **v3.8.0**. Automate administration with ordinary ConnectRPC HTTP JSON:
+For **v3.8.4**. Automate administration with ordinary ConnectRPC HTTP JSON:
 `POST /tiyi.v1.Service/Method`. No SDK is needed. Your application's OpenAPI file belongs to [request protection](api-protection.md);
 this page covers the **API that manages Tiyi**.
 
-Complete reference: [309 RPCs / 26 services](../reference/rpc-index.md) · [request/response fields](../reference/README.md) ·
+Complete reference: [367 RPCs / 26 services](../reference/rpc-index.md) · [request/response fields](../reference/README.md) ·
 [permissions](../reference/permissions.md). Each RPC includes its path, request, response, enums, and required permissions.
 
 <a id="authentication"></a>
@@ -277,6 +277,8 @@ To revert, select the observing binding through a new preview/publication or res
 
 <a id="http"></a>
 ## 8. HTTP probes, telemetry, and metrics
+
+Use `GET /api/v1/telemetry/apitree/examples` with `site` and `asset` UUIDs to read saved pairs and `retentionSeconds`. An empty result may include `lastExpiredAt`. Add a retained `pair` UUID for the two field structures without renewing the watch. An unavailable pair returns 404. All reads require `site:read`, `telemetry:read` and `log:read`.
 
 | Endpoint | Method and authentication | Purpose |
 |---|---|---|

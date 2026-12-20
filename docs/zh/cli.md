@@ -1,6 +1,6 @@
 # CLI 任务参考
 
-适用版本：**v3.8.0**。在太一主机上，系统服务使用受权限保护的本地 socket：通常加 `sudo` 即可，不用登录。
+适用版本：**v3.8.4**。在太一主机上，系统服务使用受权限保护的本地 socket：通常加 `sudo` 即可，不用登录。
 远程 CLI 使用[API 指南](api.md#authentication)取得的 `TIYI_API` 和 `TIYI_TOKEN`，然后省略 sudo。
 自定义前台进程使用 `--admin-socket /实际路径/admin.sock`。
 

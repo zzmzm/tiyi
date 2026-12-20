@@ -1,4 +1,4 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # system.proto — System settings, health, dashboards, updates, and declarative apply
 
@@ -464,7 +464,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 |---|---|---|---|---|
 | `archive` | `archive` | `bytes` | singular | _base64-encoded JSON string._ |
 | `source_url` | `sourceUrl` | `string` | singular | — |
-| `github_tag` | `githubTag` | `string` | singular | When set, the server fetches the CRS release tarball from GitHub (https://github.com/coreruleset/coreruleset/releases/tag/<github_tag>), extracts it to a local cache, and imports the rules from there. Takes precedence over source_url when both are set. |
+| `github_tag` | `githubTag` | `string` | singular | When set, the server fetches the CRS release tarball from GitHub (https://github.com/coreruleset/coreruleset/releases/tag/&lt;github_tag&gt;), extracts it to a local cache, and imports the rules from there. Takes precedence over source_url when both are set. |
 
 **Response** — `tiyi.v1.ImportCrsRulesetResponse`
 

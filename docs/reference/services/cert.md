@@ -1,4 +1,4 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # cert.proto — Certificates and ACME/DNS providers
 
@@ -11,6 +11,7 @@ Schema: `tiyi.v1` · `cert.proto` · [English guide](../../en/api.md) · [中文
 | RPC | Kind | Required permission |
 |---|---|---|
 | [`ListCerts`](#certservicelistcerts) | unary | (`cert:read`) |
+| [`ListACMEFailures`](#certservicelistacmefailures) | unary | (`cert:read`) |
 | [`GetCert`](#certservicegetcert) | unary | (`cert:read`) |
 | [`UploadCert`](#certserviceuploadcert) | unary | (`cert:write`) |
 | [`IssueACMECert`](#certserviceissueacmecert) | unary | (`cert:issue`) |
@@ -38,12 +39,35 @@ Schema: `tiyi.v1` · `cert.proto` · [English guide](../../en/api.md) · [中文
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `query` | `query` | `string` | singular | — |
+| `expiring_within_days` | `expiringWithinDays` | `int32` | singular | 0 lists all. 14 and 30 match the dashboard, including overdue certificates. |
 
 **Response** — `tiyi.v1.ListCertsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `items` | `items` | [`Certificate`](#certificate) | repeated | — |
+| `page` | `page` | [`PageResponse`](common.md#pageresponse) | singular | — |
+
+### CertService.ListACMEFailures
+
+Failed ACME attempts, including initial issuance without a certificate.
+
+- **Procedure** `POST /tiyi.v1.CertService/ListACMEFailures`
+- **Kind** unary
+- **Auth** (`cert:read`)
+
+**Request** — `tiyi.v1.ListACMEFailuresRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
+| `query` | `query` | `string` | singular | Substring of the requested domain or linked certificate name. |
+
+**Response** — `tiyi.v1.ListACMEFailuresResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `items` | `items` | [`ACMEFailure`](#acmefailure) | repeated | — |
 | `page` | `page` | [`PageResponse`](common.md#pageresponse) | singular | — |
 
 ### CertService.GetCert
@@ -170,7 +194,7 @@ Schema: `tiyi.v1` · `cert.proto` · [English guide](../../en/api.md) · [中文
 
 ### CertService.ListDNSProviders
 
-DNS-01 provider management (Phase C). Providers publish TXT records at _acme-challenge.<domain> so ACME DNS-01 issuance (including wildcards) can succeed without the agent datapath.
+DNS-01 provider management (Phase C). Providers publish TXT records at _acme-challenge.&lt;domain&gt; so ACME DNS-01 issuance (including wildcards) can succeed without the agent datapath.
 
 - **Procedure** `POST /tiyi.v1.CertService/ListDNSProviders`
 - **Kind** unary
@@ -312,6 +336,19 @@ ACMEDNSProvider describes a tenant-scoped DNS-01 provider registration. Secret c
 | `health` | `health` | `string` | singular | Last DNS publication/propagation result: "unknown" \| "healthy" \| "error". |
 | `health_checked_at` | `healthCheckedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
+### ACMEFailure
+
+Metadata only. Provider response bodies and account details are private.
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `order_id` | `orderId` | `string` | singular | — |
+| `dns_names` | `dnsNames` | `string` | repeated | — |
+| `challenge_type` | `challengeType` | `string` | singular | — |
+| `failed_at` | `failedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `renewal` | `renewal` | `bool` | singular | — |
+| `certificate_name` | `certificateName` | `string` | singular | — |
+
 ### Certificate
 
 | Field | JSON key | Type | Cardinality | Description |
@@ -330,33 +367,3 @@ ACMEDNSProvider describes a tenant-scoped DNS-01 provider registration. Secret c
 | `deleted_at` | `deletedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `acme_issuer` | `acmeIssuer` | `string` | singular | ACMEIssuer identifies the CA used to obtain a managed certificate: "letsencrypt", "letsencrypt-staging", "custom", or empty for uploads. |
 | `auto_renew` | `autoRenew` | `bool` | singular | auto_renew indicates whether the renewal worker will attempt to re-issue this certificate when it nears expiry. |
-
-<a id="acmednsprovider"></a>
-
-<a id="certificate"></a>
-
-<a id="certservicecreatednsprovider"></a>
-
-<a id="certservicedeletecert"></a>
-
-<a id="certservicedeletednsprovider"></a>
-
-<a id="certservicedownloadcert"></a>
-
-<a id="certservicegetcert"></a>
-
-<a id="certservicegetdnsprovider"></a>
-
-<a id="certserviceissueacmecert"></a>
-
-<a id="certservicelistcerts"></a>
-
-<a id="certservicelistdnsproviderdrivers"></a>
-
-<a id="certservicelistdnsproviders"></a>
-
-<a id="certservicerenewcert"></a>
-
-<a id="certserviceupdatednsprovider"></a>
-
-<a id="certserviceuploadcert"></a>

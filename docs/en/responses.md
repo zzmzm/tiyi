@@ -1,6 +1,6 @@
 # Customize protection responses
 
-For **v3.8.0**. Give visitors a useful explanation and request ID, and API clients a parseable JSON error.
+For **v3.8.4**. Give visitors a useful explanation and request ID, and API clients a parseable JSON error.
 Open **System Administration → Settings → Interception responses**, choose format, scenario status/title/message, preview, and select **Save protection responses**.
 
 ## 1. Choose format and scenario

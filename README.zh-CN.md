@@ -1,6 +1,6 @@
 # 太一 Tiyi
 
-> **v3.8.3 · 2026-12-07。API 成对样本、站点归档续跑与配置发布改进。** [发行说明](docs/zh/release-3.8.3.md)包含签名更新步骤。
+> **v3.8.4 · 2026-12-20。Tiya 私聊运维、证书监控与主控稳定性改进。** 升级前请阅读[发行说明](docs/zh/release-3.8.4.md)。
 
 [English](README.md) · [中文](README.zh-CN.md) · [官网](https://www.tiyisec.com/zh/)
 
@@ -48,6 +48,7 @@ curl -fsSL https://www.tiyisec.com/install.sh | bash && sudo tiyi install --now
 
 | 目标 | 文档 |
 |---|---|
+| 用 Tiya 私聊追问告警 | [配对聊天账号](docs/zh/operations.md#tiya-chat) |
 | 复制启动配置、改端口、写声明式资源 | [完整 YAML 模板与命令](docs/zh/configuration.md) |
 | 导入或迁移站点 | [可复制 JSON 与导出流程](docs/zh/site-import.md) |
 | OpenAPI 导入、流量学习、接口校验 | [完整 API 防护示例](docs/zh/api-protection.md) |
@@ -58,7 +59,7 @@ curl -fsSL https://www.tiyisec.com/install.sh | bash && sudo tiyi install --now
 | 部署、账号、节点、备份、恢复 | [生产部署](docs/zh/deployment.md) · [升级与迁移](docs/zh/upgrade-migration.md) |
 | 解决错误 | [排障](docs/zh/troubleshooting.md) |
 
-[中文文档中心](docs/zh/README.md) · [English docs](docs/en/README.md) · [v3.8.3 版本说明](docs/zh/release-3.8.3.md)。
+[中文文档中心](docs/zh/README.md) · [English docs](docs/en/README.md) · [v3.8.4 版本说明](docs/zh/release-3.8.4.md)。
 
 ## 能做什么
 

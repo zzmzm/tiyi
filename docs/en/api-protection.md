@@ -1,6 +1,6 @@
 # Discover, document, and protect APIs
 
-For **v3.8.3**. In **Application Delivery → API Assets**, select a site to inspect observed endpoints,
+For **v3.8.4**. In **Application Delivery → API Assets**, select a site to inspect observed endpoints,
 import OpenAPI/Swagger, review request definitions, and choose off, observe, or enforce per endpoint.
 
 | What you have | Start here | Result |
@@ -143,6 +143,8 @@ Keep it at allow when first importing a partial specification; review health che
 In **API Assets**, open an endpoint and choose **Traffic samples**. Use the time and status selector to choose a saved exchange, and **Raw body** to see captured values. **Request definition → Learning results** shows the structure that can become an editable request definition. Review the draft before saving or publishing it.
 
 The node keeps up to two successful JSON exchanges per recognized endpoint and can collect four while the drawer is open. Choose **Collect up to 6 pairs** to raise the watch's target. Each captured body is limited to 16 KiB and examples expire after 24 hours, with earlier eviction under quota pressure. Only complete eligible request bodies contribute to learning. Examples can contain application data. Limit access to authorized operators, or set `TIYI_API_EXAMPLES=off` and restart the corresponding processes to disable example collection.
+
+**Field structure** shows the selected pair. Check its expiry time before sharing findings. After the last pair expires, the time alone can remain visible for seven days. Use **Learning results** to inspect the aggregate request structure.
 
 ## 6. Uploads and request size
 

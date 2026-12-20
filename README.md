@@ -1,6 +1,6 @@
 # Tiyi
 
-> **v3.8.3 · 2026-12-07. Paired API examples, resumable site archives, and more reliable configuration publication.** The [release notes](docs/en/release-3.8.3.md) include signed update steps.
+> **v3.8.4 · 2026-12-20. Tiya in private chat, certificate monitoring and Controller reliability.** Read the [release notes](docs/en/release-3.8.4.md) before upgrading.
 
 [English](README.md) · [中文](README.zh-CN.md) · [Website](https://www.tiyisec.com/)
 
@@ -48,6 +48,7 @@ then follow [practice and advanced use](docs/en/practice.md). The default downlo
 
 | Goal | Guide |
 |---|---|
+| Ask Tiya about an alert in chat | [Pair a messaging account](docs/en/operations.md#tiya-chat) |
 | Copy startup config, change ports, manage resource files | [YAML templates and commands](docs/en/configuration.md) |
 | Import or move sites | [Copyable JSON and export workflow](docs/en/site-import.md) |
 | Import OpenAPI, learn traffic, validate requests | [Complete API protection example](docs/en/api-protection.md) |
@@ -58,7 +59,7 @@ then follow [practice and advanced use](docs/en/practice.md). The default downlo
 | Deploy, manage users/nodes, back up and restore | [Deployment](docs/en/deployment.md) · [Migration](docs/en/upgrade-migration.md) |
 | Resolve errors | [Troubleshooting](docs/en/troubleshooting.md) |
 
-[English documentation hub](docs/en/README.md) · [中文文档](docs/zh/README.md) · [v3.8.3 notes](docs/en/release-3.8.3.md).
+[English documentation hub](docs/en/README.md) · [中文文档](docs/zh/README.md) · [v3.8.4 notes](docs/en/release-3.8.4.md).
 
 ## Capabilities
 

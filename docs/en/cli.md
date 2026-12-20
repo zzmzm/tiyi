@@ -1,6 +1,6 @@
 # CLI task reference
 
-For **v3.8.0**. On the Tiyi host, the system service uses a protected local socket: usually add `sudo`, with no login required.
+For **v3.8.4**. On the Tiyi host, the system service uses a protected local socket: usually add `sudo`, with no login required.
 For remote CLI access, obtain `TIYI_API` and `TIYI_TOKEN` using the [API guide](api.md#authentication) and omit sudo.
 For a custom foreground process, pass `--admin-socket /actual/path/admin.sock`.
 

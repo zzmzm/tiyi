@@ -1,4 +1,4 @@
-<!-- v3.8.3 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
 
 # rule.proto — Rule primitives shared by policy services
 
@@ -1507,7 +1507,7 @@ _No fields — send `{}`._
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id_or_slug` | `idOrSlug` | `string` | singular | Plugin id or slug identifying which catalog row to populate. |
-| `github_tag` | `githubTag` | `string` | singular | When set, fetch from github.com/coreruleset/<slug>-rule-exclusions-plugin at this release tag. Takes precedence over archive when both are set. |
+| `github_tag` | `githubTag` | `string` | singular | When set, fetch from github.com/coreruleset/&lt;slug&gt;-rule-exclusions-plugin at this release tag. Takes precedence over archive when both are set. |
 | `archive` | `archive` | `bytes` | singular | Alternatively, the archive bytes (tar.gz or zip) for offline installs where the server has no outbound internet access. _base64-encoded JSON string._ |
 
 **Response** — `tiyi.v1.ImportCrsExclusionPluginResponse`
@@ -1652,7 +1652,7 @@ _No fields — send `{}`._
 
 ### CrsExclusionPlugin
 
-CrsExclusionPlugin is a single curated rule-exclusion-package row in the tenant-wide catalog. Slugs identify upstream packages for common web applications (WordPress, Drupal, Nextcloud, …). The compiler uses each package's tx.<slug>-rule-exclusions-plugin_enabled gate for path scoping.
+CrsExclusionPlugin is a single curated rule-exclusion-package row in the tenant-wide catalog. Slugs identify upstream packages for common web applications (WordPress, Drupal, Nextcloud, …). The compiler uses each package's tx.&lt;slug&gt;-rule-exclusions-plugin_enabled gate for path scoping.
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1664,7 +1664,7 @@ CrsExclusionPlugin is a single curated rule-exclusion-package row in the tenant-
 | `repo_url` | `repoUrl` | `string` | singular | — |
 | `tx_variable` | `txVariable` | `string` | singular | — |
 | `installed` | `installed` | `bool` | singular | — |
-| `source` | `source` | `string` | singular | "github:<tag>" or "uploaded" |
+| `source` | `source` | `string` | singular | "github:&lt;tag&gt;" or "uploaded" |
 | `source_version` | `sourceVersion` | `string` | singular | — |
 | `artifact_path` | `artifactPath` | `string` | singular | — |
 | `curated` | `curated` | `bool` | singular | — |
@@ -2088,7 +2088,7 @@ RateLimitEndpointRecord is one canonical rolling-window rule. Policy-wide rows a
 | `clearance_ttl_seconds` | `clearanceTtlSeconds` | `int32` | singular | — |
 | `proof_difficulty` | `proofDifficulty` | `int32` | singular | — |
 | `bind_network` | `bindNetwork` | `bool` | singular | — |
-| `counting_key` | `countingKey` | `string` | singular | Per-client identity: "ip" \| "session" \| "header:<name>". |
+| `counting_key` | `countingKey` | `string` | singular | Per-client identity: "ip" \| "session" \| "header:&lt;name&gt;". |
 | `request_count` | `requestCount` | `int32` | singular | Allow N requests in the T-second rolling window; request N+1 starts the fixed action episode. |
 | `window_seconds` | `windowSeconds` | `int32` | singular | — |
 | `mitigation_seconds` | `mitigationSeconds` | `int32` | singular | How long a newly-triggered block/ban/challenge episode remains active. Blocked requests do not extend this TTL. |
