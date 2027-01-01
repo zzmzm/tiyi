@@ -227,6 +227,12 @@ per-rule pass.
   Verify rolling-window thresholds, site/global scope, TTL, and final response
   in **Logs → Enforcement** before widening rollout.
 
+### Investigate traffic and restore policy settings
+
+In **Logs → Access Logs**, apply a filter and compare periods. Check the trend and rankings for the same query before exporting. Match paths with the original case and trailing slash. For an apparent false positive, review the proposed exception against recent requests and replay affected samples before publishing.
+
+In **Protection → Policies**, open version history. Compare the saved versions and review the changes to restore. Check each serving node after publishing and test a legitimate request and a controlled attack. If a site limit was saved but local application failed, correct the error and choose **Retry local application** on the saved rule.
+
 ## 5. Operate remote nodes
 
 Under **Nodes → Install**, set the reachable Controller URL, tags, expiry, and maximum registered nodes, then generate the installation command.

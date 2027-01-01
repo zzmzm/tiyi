@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # rule.proto — Rule primitives shared by policy services
 
@@ -14,6 +14,8 @@ Schema: `tiyi.v1` · `rule.proto` · [English guide](../../en/api.md) · [中文
 | [`PreviewRuleOverride`](#ruleoverrideservicepreviewruleoverride) | unary | (`policy:read`) |
 | [`ListRuleOverrides`](#ruleoverrideservicelistruleoverrides) | unary | (`policy:read`) |
 | [`GetRuleOverride`](#ruleoverrideservicegetruleoverride) | unary | (`policy:read`) |
+| [`GetRuleOverrideReview`](#ruleoverrideservicegetruleoverridereview) | unary | (`policy:read`) |
+| [`ScheduleRuleOverrideReview`](#ruleoverrideservicescheduleruleoverridereview) | unary | (`policy:rule:override`) |
 | [`UpsertRuleOverride`](#ruleoverrideserviceupsertruleoverride) | unary | (`policy:rule:override`) |
 | [`DeleteRuleOverride`](#ruleoverrideservicedeleteruleoverride) | unary | (`policy:rule:override`) |
 | [`BulkUpsertRuleOverrides`](#ruleoverrideservicebulkupsertruleoverrides) | unary | (`policy:rule:override`) |
@@ -89,6 +91,8 @@ CountryAccessService owns jurisdiction-aware access decisions. Country codes are
 | RPC | Kind | Required permission |
 |---|---|---|
 | [`ListRateLimitEndpoints`](#ratelimitservicelistratelimitendpoints) | unary | (`policy:read`) |
+| [`SubmitRateLimitEdit`](#ratelimitservicesubmitratelimitedit) | unary | (`policy:write`) |
+| [`GetRateLimitEdit`](#ratelimitservicegetratelimitedit) | unary | (`policy:read`) |
 | [`UpsertRateLimitEndpoint`](#ratelimitserviceupsertratelimitendpoint) | unary | (`policy:write`) |
 | [`DeleteRateLimitEndpoint`](#ratelimitservicedeleteratelimitendpoint) | unary | (`policy:write`) |
 
@@ -122,13 +126,13 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.PreviewRuleOverrideBatchRequest`
+**Request** — <a id="previewruleoverridebatchrequest"></a>`tiyi.v1.PreviewRuleOverrideBatchRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `overrides` | `overrides` | [`RuleOverride`](#ruleoverride) | repeated | — |
 
-**Response** — `tiyi.v1.PreviewRuleOverrideBatchResponse`
+**Response** — <a id="previewruleoverridebatchresponse"></a>`tiyi.v1.PreviewRuleOverrideBatchResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -140,13 +144,13 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.PreviewRuleOverrideRequest`
+**Request** — <a id="previewruleoverriderequest"></a>`tiyi.v1.PreviewRuleOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `override` | `override` | [`RuleOverride`](#ruleoverride) | singular | — |
 
-**Response** — `tiyi.v1.PreviewRuleOverrideResponse`
+**Response** — <a id="previewruleoverrideresponse"></a>`tiyi.v1.PreviewRuleOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -158,14 +162,14 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListRuleOverridesRequest`
+**Request** — <a id="listruleoverridesrequest"></a>`tiyi.v1.ListRuleOverridesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy_id` | `policyId` | `string` | singular | — |
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListRuleOverridesResponse`
+**Response** — <a id="listruleoverridesresponse"></a>`tiyi.v1.ListRuleOverridesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -178,17 +182,65 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetRuleOverrideRequest`
+**Request** — <a id="getruleoverriderequest"></a>`tiyi.v1.GetRuleOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetRuleOverrideResponse`
+**Response** — <a id="getruleoverrideresponse"></a>`tiyi.v1.GetRuleOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `override` | `override` | [`RuleOverride`](#ruleoverride) | singular | — |
+
+### RuleOverrideService.GetRuleOverrideReview
+
+Inspect current scope, retained activity and the effect of removal.
+
+- **Procedure** `POST /tiyi.v1.RuleOverrideService/GetRuleOverrideReview`
+- **Kind** unary
+- **Auth** (`policy:read`)
+
+**Request** — <a id="getruleoverridereviewrequest"></a>`tiyi.v1.GetRuleOverrideReviewRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `id` | `id` | `string` | singular | — |
+
+**Response** — <a id="getruleoverridereviewresponse"></a>`tiyi.v1.GetRuleOverrideReviewResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `override` | `override` | [`RuleOverride`](#ruleoverride) | singular | — |
+| `review_token` | `reviewToken` | `string` | singular | — |
+| `remaining_in_group` | `remainingInGroup` | `uint32` | singular | Other rows in the same detector and owner group that will stay in effect. |
+| `inherited` | `inherited` | [`RuleOverride`](#ruleoverride) | repeated | Policy rows restored by removing the last site row. First 20 shown. |
+| `inherited_count` | `inheritedCount` | `uint32` | singular | — |
+| `traffic` | `traffic` | [`RuleOverrideTraffic`](#ruleoverridetraffic) | singular | — |
+
+### RuleOverrideService.ScheduleRuleOverrideReview
+
+Keep this revision and schedule a reminder without publishing a policy.
+
+- **Procedure** `POST /tiyi.v1.RuleOverrideService/ScheduleRuleOverrideReview`
+- **Kind** unary
+- **Auth** (`policy:rule:override`)
+
+**Request** — <a id="scheduleruleoverridereviewrequest"></a>`tiyi.v1.ScheduleRuleOverrideReviewRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `id` | `id` | `string` | singular | — |
+| `expected_review_token` | `expectedReviewToken` | `string` | singular | — |
+| `days` | `days` | `uint32` | singular | Seven, 30 or 90 days from the decision. |
+
+**Response** — <a id="scheduleruleoverridereviewresponse"></a>`tiyi.v1.ScheduleRuleOverrideReviewResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `reviewed_at` | `reviewedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `review_by` | `reviewBy` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
 ### RuleOverrideService.UpsertRuleOverride
 
@@ -196,14 +248,14 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:rule:override`)
 
-**Request** — `tiyi.v1.UpsertRuleOverrideRequest`
+**Request** — <a id="upsertruleoverriderequest"></a>`tiyi.v1.UpsertRuleOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `override` | `override` | [`RuleOverride`](#ruleoverride) | singular | Empty ID adds intent: compatible field exclusions merge, duplicates are no-ops. A persisted ID explicitly edits/moves that exception. |
 | `expected_plan_token` | `expectedPlanToken` | `string` | singular | Bind the write to a preview. A stale/different draft is rejected. |
 
-**Response** — `tiyi.v1.UpsertRuleOverrideResponse`
+**Response** — <a id="upsertruleoverrideresponse"></a>`tiyi.v1.UpsertRuleOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -216,17 +268,19 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:rule:override`)
 
-**Request** — `tiyi.v1.DeleteRuleOverrideRequest`
+**Request** — <a id="deleteruleoverriderequest"></a>`tiyi.v1.DeleteRuleOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
+| `expected_review_token` | `expectedReviewToken` | `string` | optional (explicit) | Reviewed cleanup must match the current exception, reminder and configuration. |
 
-**Response** — `tiyi.v1.DeleteRuleOverrideResponse`
+**Response** — <a id="deleteruleoverrideresponse"></a>`tiyi.v1.DeleteRuleOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `result` | `result` | [`MutationResult`](common.md#mutationresult) | singular | — |
+| `application_error` | `applicationError` | `string` | singular | Reviewed removal committed but immediate application failed. |
 
 ### RuleOverrideService.BulkUpsertRuleOverrides
 
@@ -234,14 +288,14 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:rule:override`)
 
-**Request** — `tiyi.v1.BulkUpsertRuleOverridesRequest`
+**Request** — <a id="bulkupsertruleoverridesrequest"></a>`tiyi.v1.BulkUpsertRuleOverridesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `overrides` | `overrides` | [`RuleOverride`](#ruleoverride) | repeated | — |
 | `expected_plan_token` | `expectedPlanToken` | `string` | singular | Required for reviewed batches and request-constrained exceptions. |
 
-**Response** — `tiyi.v1.BulkUpsertRuleOverridesResponse`
+**Response** — <a id="bulkupsertruleoverridesresponse"></a>`tiyi.v1.BulkUpsertRuleOverridesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -255,7 +309,7 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsRulesForPolicyRequest`
+**Request** — <a id="listcrsrulesforpolicyrequest"></a>`tiyi.v1.ListCrsRulesForPolicyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -264,7 +318,7 @@ Review a bounded group using the same planner as the atomic write.
 | `query` | `query` | `string` | singular | — |
 | `detectors_only` | `detectorsOnly` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.ListCrsRulesForPolicyResponse`
+**Response** — <a id="listcrsrulesforpolicyresponse"></a>`tiyi.v1.ListCrsRulesForPolicyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -277,14 +331,14 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCustomRulesRequest`
+**Request** — <a id="listcustomrulesrequest"></a>`tiyi.v1.ListCustomRulesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy_id` | `policyId` | `string` | singular | — |
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListCustomRulesResponse`
+**Response** — <a id="listcustomrulesresponse"></a>`tiyi.v1.ListCustomRulesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -297,13 +351,13 @@ Review a bounded group using the same planner as the atomic write.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCustomRuleRequest`
+**Request** — <a id="getcustomrulerequest"></a>`tiyi.v1.GetCustomRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetCustomRuleResponse`
+**Response** — <a id="getcustomruleresponse"></a>`tiyi.v1.GetCustomRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -317,7 +371,7 @@ Bounded retained execution history; works independently of AI settings.
 - **Kind** unary
 - **Auth** `policy:read` and `log:read`
 
-**Request** — `tiyi.v1.GetCustomRuleHistoryRequest`
+**Request** — <a id="getcustomrulehistoryrequest"></a>`tiyi.v1.GetCustomRuleHistoryRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -328,7 +382,7 @@ Bounded retained execution history; works independently of AI settings.
 | `site_id` | `siteId` | `string` | singular | — |
 | `time_range` | `timeRange` | [`TimeRange`](common.md#timerange) | singular | Optional fixed historical window, at most seven days. Mutually exclusive with a nonzero lookback_seconds. Old retained events need not be recent. |
 
-**Response** — `tiyi.v1.GetCustomRuleHistoryResponse`
+**Response** — <a id="getcustomrulehistoryresponse"></a>`tiyi.v1.GetCustomRuleHistoryResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -352,13 +406,13 @@ Bounded retained execution history; works independently of AI settings.
 - **Kind** unary
 - **Auth** (`policy:custom:write`)
 
-**Request** — `tiyi.v1.CreateCustomRuleRequest`
+**Request** — <a id="createcustomrulerequest"></a>`tiyi.v1.CreateCustomRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule` | `rule` | [`CustomRule`](#customrule) | singular | — |
 
-**Response** — `tiyi.v1.CreateCustomRuleResponse`
+**Response** — <a id="createcustomruleresponse"></a>`tiyi.v1.CreateCustomRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -370,14 +424,14 @@ Bounded retained execution history; works independently of AI settings.
 - **Kind** unary
 - **Auth** (`policy:custom:write`)
 
-**Request** — `tiyi.v1.UpdateCustomRuleRequest`
+**Request** — <a id="updatecustomrulerequest"></a>`tiyi.v1.UpdateCustomRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule` | `rule` | [`CustomRule`](#customrule) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpdateCustomRuleResponse`
+**Response** — <a id="updatecustomruleresponse"></a>`tiyi.v1.UpdateCustomRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -389,13 +443,13 @@ Bounded retained execution history; works independently of AI settings.
 - **Kind** unary
 - **Auth** (`policy:custom:write`)
 
-**Request** — `tiyi.v1.DeleteCustomRuleRequest`
+**Request** — <a id="deletecustomrulerequest"></a>`tiyi.v1.DeleteCustomRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteCustomRuleResponse`
+**Response** — <a id="deletecustomruleresponse"></a>`tiyi.v1.DeleteCustomRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -407,14 +461,14 @@ Bounded retained execution history; works independently of AI settings.
 - **Kind** unary
 - **Auth** (`policy:custom:write`)
 
-**Request** — `tiyi.v1.ReorderCustomRulesRequest`
+**Request** — <a id="reordercustomrulesrequest"></a>`tiyi.v1.ReorderCustomRulesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy_id` | `policyId` | `string` | singular | — |
 | `rule_ids` | `ruleIds` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.ReorderCustomRulesResponse`
+**Response** — <a id="reordercustomrulesresponse"></a>`tiyi.v1.ReorderCustomRulesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -426,13 +480,13 @@ Bounded retained execution history; works independently of AI settings.
 - **Kind** unary
 - **Auth** (`policy:preview`)
 
-**Request** — `tiyi.v1.PreviewCustomRuleRequest`
+**Request** — <a id="previewcustomrulerequest"></a>`tiyi.v1.PreviewCustomRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule` | `rule` | [`CustomRule`](#customrule) | singular | — |
 
-**Response** — `tiyi.v1.PreviewCustomRuleResponse`
+**Response** — <a id="previewcustomruleresponse"></a>`tiyi.v1.PreviewCustomRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -452,14 +506,14 @@ Pure authoring analysis. No policy execution, persistence or Raw privilege.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.AnalyzeCustomRuleExpressionRequest`
+**Request** — <a id="analyzecustomruleexpressionrequest"></a>`tiyi.v1.AnalyzeCustomRuleExpressionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `visual_spec` | `visualSpec` | `google.protobuf.Struct` | singular | _free-form JSON object._ |
 | `upgrade_legacy` | `upgradeLegacy` | `bool` | singular | Explicitly adapt a version-1 draft. Unsupported fields fail without loss. |
 
-**Response** — `tiyi.v1.AnalyzeCustomRuleExpressionResponse`
+**Response** — <a id="analyzecustomruleexpressionresponse"></a>`tiyi.v1.AnalyzeCustomRuleExpressionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -479,14 +533,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** `policy:read` and `policy:preview`
 
-**Request** — `tiyi.v1.TestCustomRuleCandidateRequest`
+**Request** — <a id="testcustomrulecandidaterequest"></a>`tiyi.v1.TestCustomRuleCandidateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule` | `rule` | [`CustomRule`](#customrule) | singular | — |
 | `sample` | `sample` | [`TestPolicyRequest`](policy.md#testpolicyrequest) | singular | — |
 
-**Response** — `tiyi.v1.TestCustomRuleCandidateResponse`
+**Response** — <a id="testcustomrulecandidateresponse"></a>`tiyi.v1.TestCustomRuleCandidateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -505,13 +559,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCustomRuleTemplatesRequest`
+**Request** — <a id="listcustomruletemplatesrequest"></a>`tiyi.v1.ListCustomRuleTemplatesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListCustomRuleTemplatesResponse`
+**Response** — <a id="listcustomruletemplatesresponse"></a>`tiyi.v1.ListCustomRuleTemplatesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -524,7 +578,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:custom:write`)
 
-**Request** — `tiyi.v1.CreateFromTemplateRequest`
+**Request** — <a id="createfromtemplaterequest"></a>`tiyi.v1.CreateFromTemplateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -533,7 +587,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `parameters` | `parameters` | `google.protobuf.Struct` | singular | _free-form JSON object._ |
 | `site_id` | `siteId` | `string` | singular | Optional site id. When empty the rule is policy-wide; when set the resulting custom_rule row is scoped to that site. Matches CustomRule.site_id semantics (WAF_POLICY_DESIGN § 3.2). |
 
-**Response** — `tiyi.v1.CreateFromTemplateResponse`
+**Response** — <a id="createfromtemplateresponse"></a>`tiyi.v1.CreateFromTemplateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -545,7 +599,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListIpListsRequest`
+**Request** — <a id="listiplistsrequest"></a>`tiyi.v1.ListIpListsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -554,7 +608,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `management_mode` | `managementMode` | `string` | singular | — |
 | `deployment_summary` | `deploymentSummary` | `bool` | singular | Keep status and counts in the directory and omit individual deploy targets. |
 
-**Response** — `tiyi.v1.ListIpListsResponse`
+**Response** — <a id="listiplistsresponse"></a>`tiyi.v1.ListIpListsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -567,7 +621,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetIpListRequest`
+**Request** — <a id="getiplistrequest"></a>`tiyi.v1.GetIpListRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -575,7 +629,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `omit_entries` | `omitEntries` | `bool` | singular | Read deployment details and metadata without downloading the entries. |
 | `edit_request_id` | `editRequestId` | `string` | singular | Read the submission receipt for this list and request UUID. |
 
-**Response** — `tiyi.v1.GetIpListResponse`
+**Response** — <a id="getiplistresponse"></a>`tiyi.v1.GetIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -588,7 +642,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListIpListEntriesRequest`
+**Request** — <a id="listiplistentriesrequest"></a>`tiyi.v1.ListIpListEntriesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -598,7 +652,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `query` | `query` | `string` | singular | Optional case-insensitive CIDR substring search. |
 | `etag` | `etag` | `string` | singular | Optional concurrency token returned by a prior page. When current content changes between pages the server rejects the stale token. |
 
-**Response** — `tiyi.v1.ListIpListEntriesResponse`
+**Response** — <a id="listiplistentriesresponse"></a>`tiyi.v1.ListIpListEntriesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -614,13 +668,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.CreateIpListRequest`
+**Request** — <a id="createiplistrequest"></a>`tiyi.v1.CreateIpListRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list` | `ipList` | [`IpList`](#iplist) | singular | — |
 
-**Response** — `tiyi.v1.CreateIpListResponse`
+**Response** — <a id="createiplistresponse"></a>`tiyi.v1.CreateIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -632,14 +686,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.UpdateIpListRequest`
+**Request** — <a id="updateiplistrequest"></a>`tiyi.v1.UpdateIpListRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list` | `ipList` | [`IpList`](#iplist) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpdateIpListResponse`
+**Response** — <a id="updateiplistresponse"></a>`tiyi.v1.UpdateIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -651,13 +705,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.DeleteIpListRequest`
+**Request** — <a id="deleteiplistrequest"></a>`tiyi.v1.DeleteIpListRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteIpListResponse`
+**Response** — <a id="deleteiplistresponse"></a>`tiyi.v1.DeleteIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -669,7 +723,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.ReplaceIpListEntriesRequest`
+**Request** — <a id="replaceiplistentriesrequest"></a>`tiyi.v1.ReplaceIpListEntriesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -682,7 +736,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `request_id` | `requestId` | `string` | singular | A client-generated UUID opts in to durable asynchronous processing. |
 | `patch` | `patch` | [`IpListEntryPatch`](#iplistentrypatch) | singular | Apply these mutations to the version identified by etag. When omitted, entries is the entire replacement, including an intentionally empty list. |
 
-**Response** — `tiyi.v1.ReplaceIpListEntriesResponse`
+**Response** — <a id="replaceiplistentriesresponse"></a>`tiyi.v1.ReplaceIpListEntriesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -697,14 +751,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.CloneIpListRequest`
+**Request** — <a id="cloneiplistrequest"></a>`tiyi.v1.CloneIpListRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `name` | `name` | `string` | singular | — |
 
-**Response** — `tiyi.v1.CloneIpListResponse`
+**Response** — <a id="cloneiplistresponse"></a>`tiyi.v1.CloneIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -716,13 +770,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetIpListEditImpactRequest`
+**Request** — <a id="getiplisteditimpactrequest"></a>`tiyi.v1.GetIpListEditImpactRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetIpListEditImpactResponse`
+**Response** — <a id="getiplisteditimpactresponse"></a>`tiyi.v1.GetIpListEditImpactResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -735,7 +789,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:source:write`)
 
-**Request** — `tiyi.v1.CreateIpListSubscriptionRequest`
+**Request** — <a id="createiplistsubscriptionrequest"></a>`tiyi.v1.CreateIpListSubscriptionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -744,7 +798,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `source` | `source` | [`IpListSourceInput`](#iplistsourceinput) | singular | — |
 | `sync_now` | `syncNow` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.CreateIpListSubscriptionResponse`
+**Response** — <a id="createiplistsubscriptionresponse"></a>`tiyi.v1.CreateIpListSubscriptionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -757,7 +811,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:source:write`)
 
-**Request** — `tiyi.v1.UpdateIpListSubscriptionRequest`
+**Request** — <a id="updateiplistsubscriptionrequest"></a>`tiyi.v1.UpdateIpListSubscriptionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -767,7 +821,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `source` | `source` | [`IpListSourceInput`](#iplistsourceinput) | singular | — |
 | `sync_now` | `syncNow` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.UpdateIpListSubscriptionResponse`
+**Response** — <a id="updateiplistsubscriptionresponse"></a>`tiyi.v1.UpdateIpListSubscriptionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -780,14 +834,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:source:write`)
 
-**Request** — `tiyi.v1.TestIpListSourceRequest`
+**Request** — <a id="testiplistsourcerequest"></a>`tiyi.v1.TestIpListSourceRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list_id` | `ipListId` | `string` | singular | — |
 | `source` | `source` | [`IpListSourceInput`](#iplistsourceinput) | singular | optional draft source; omitted tests saved config |
 
-**Response** — `tiyi.v1.TestIpListSourceResponse`
+**Response** — <a id="testiplistsourceresponse"></a>`tiyi.v1.TestIpListSourceResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -804,13 +858,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:sync`)
 
-**Request** — `tiyi.v1.SyncIpListNowRequest`
+**Request** — <a id="synciplistnowrequest"></a>`tiyi.v1.SyncIpListNowRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.SyncIpListNowResponse`
+**Response** — <a id="synciplistnowresponse"></a>`tiyi.v1.SyncIpListNowResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -822,13 +876,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:sync`)
 
-**Request** — `tiyi.v1.PauseIpListSyncRequest`
+**Request** — <a id="pauseiplistsyncrequest"></a>`tiyi.v1.PauseIpListSyncRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.PauseIpListSyncResponse`
+**Response** — <a id="pauseiplistsyncresponse"></a>`tiyi.v1.PauseIpListSyncResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -840,14 +894,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:sync`)
 
-**Request** — `tiyi.v1.ResumeIpListSyncRequest`
+**Request** — <a id="resumeiplistsyncrequest"></a>`tiyi.v1.ResumeIpListSyncRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `sync_now` | `syncNow` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.ResumeIpListSyncResponse`
+**Response** — <a id="resumeiplistsyncresponse"></a>`tiyi.v1.ResumeIpListSyncResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -860,14 +914,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListIpListSyncRunsRequest`
+**Request** — <a id="listiplistsyncrunsrequest"></a>`tiyi.v1.ListIpListSyncRunsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `limit` | `limit` | `int32` | singular | — |
 
-**Response** — `tiyi.v1.ListIpListSyncRunsResponse`
+**Response** — <a id="listiplistsyncrunsresponse"></a>`tiyi.v1.ListIpListSyncRunsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -879,13 +933,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:sync`)
 
-**Request** — `tiyi.v1.AcceptHeldIpListUpdateRequest`
+**Request** — <a id="acceptheldiplistupdaterequest"></a>`tiyi.v1.AcceptHeldIpListUpdateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.AcceptHeldIpListUpdateResponse`
+**Response** — <a id="acceptheldiplistupdateresponse"></a>`tiyi.v1.AcceptHeldIpListUpdateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -897,13 +951,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:sync`)
 
-**Request** — `tiyi.v1.DiscardHeldIpListUpdateRequest`
+**Request** — <a id="discardheldiplistupdaterequest"></a>`tiyi.v1.DiscardHeldIpListUpdateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DiscardHeldIpListUpdateResponse`
+**Response** — <a id="discardheldiplistupdateresponse"></a>`tiyi.v1.DiscardHeldIpListUpdateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -915,14 +969,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.AddEntriesRequest`
+**Request** — <a id="addentriesrequest"></a>`tiyi.v1.AddEntriesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list_id` | `ipListId` | `string` | singular | — |
 | `entries` | `entries` | [`IpListEntry`](#iplistentry) | repeated | — |
 
-**Response** — `tiyi.v1.AddEntriesResponse`
+**Response** — <a id="addentriesresponse"></a>`tiyi.v1.AddEntriesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -934,14 +988,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.RemoveEntriesRequest`
+**Request** — <a id="removeentriesrequest"></a>`tiyi.v1.RemoveEntriesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list_id` | `ipListId` | `string` | singular | — |
 | `values` | `values` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.RemoveEntriesResponse`
+**Response** — <a id="removeentriesresponse"></a>`tiyi.v1.RemoveEntriesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -953,13 +1007,13 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ExportCsvRequest`
+**Request** — <a id="exportcsvrequest"></a>`tiyi.v1.ExportCsvRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list_id` | `ipListId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ExportCsvResponse`
+**Response** — <a id="exportcsvresponse"></a>`tiyi.v1.ExportCsvResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -972,14 +1026,14 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.LookupIpRequest`
+**Request** — <a id="lookupiprequest"></a>`tiyi.v1.LookupIpRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list_id` | `ipListId` | `string` | singular | — |
 | `ip` | `ip` | `string` | singular | — |
 
-**Response** — `tiyi.v1.LookupIpResponse`
+**Response** — <a id="lookupipresponse"></a>`tiyi.v1.LookupIpResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -993,7 +1047,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.LookupIpScopesRequest`
+**Request** — <a id="lookupipscopesrequest"></a>`tiyi.v1.LookupIpScopesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1002,7 +1056,7 @@ Execute an unsaved candidate and baseline against the same frozen inputs.
 | `peer_ip` | `peerIp` | `string` | singular | Required for a complete decision when applicable bindings use peer_ip. |
 | `request_path` | `requestPath` | `string` | singular | URL path, default /. Percent escapes are decoded before path matching. |
 
-**Response** — `tiyi.v1.LookupIpScopesResponse`
+**Response** — <a id="lookupipscopesresponse"></a>`tiyi.v1.LookupIpScopesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1019,14 +1073,14 @@ Bindings — attach an IP list to a policy. See WAF_POLICY_DESIGN.md § 3.2 / §
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListIpListBindingsRequest`
+**Request** — <a id="listiplistbindingsrequest"></a>`tiyi.v1.ListIpListBindingsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy_id` | `policyId` | `string` | singular | — |
 | `site_id` | `siteId` | `string` | singular | When set, filter to bindings for this site plus policy-wide bindings. |
 
-**Response** — `tiyi.v1.ListIpListBindingsResponse`
+**Response** — <a id="listiplistbindingsresponse"></a>`tiyi.v1.ListIpListBindingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1038,13 +1092,13 @@ Bindings — attach an IP list to a policy. See WAF_POLICY_DESIGN.md § 3.2 / §
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.UpsertIpListBindingRequest`
+**Request** — <a id="upsertiplistbindingrequest"></a>`tiyi.v1.UpsertIpListBindingRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `binding` | `binding` | [`IpListBindingRecord`](#iplistbindingrecord) | singular | — |
 
-**Response** — `tiyi.v1.UpsertIpListBindingResponse`
+**Response** — <a id="upsertiplistbindingresponse"></a>`tiyi.v1.UpsertIpListBindingResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1056,13 +1110,13 @@ Bindings — attach an IP list to a policy. See WAF_POLICY_DESIGN.md § 3.2 / §
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.DeleteIpListBindingRequest`
+**Request** — <a id="deleteiplistbindingrequest"></a>`tiyi.v1.DeleteIpListBindingRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteIpListBindingResponse`
+**Response** — <a id="deleteiplistbindingresponse"></a>`tiyi.v1.DeleteIpListBindingResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1074,11 +1128,11 @@ Bindings — attach an IP list to a policy. See WAF_POLICY_DESIGN.md § 3.2 / §
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListGlobalIpListBindingsRequest`
+**Request** — <a id="listglobaliplistbindingsrequest"></a>`tiyi.v1.ListGlobalIpListBindingsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListGlobalIpListBindingsResponse`
+**Response** — <a id="listglobaliplistbindingsresponse"></a>`tiyi.v1.ListGlobalIpListBindingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1090,13 +1144,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.UpsertGlobalIpListBindingRequest`
+**Request** — <a id="upsertglobaliplistbindingrequest"></a>`tiyi.v1.UpsertGlobalIpListBindingRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `binding` | `binding` | [`IpListBindingRecord`](#iplistbindingrecord) | singular | — |
 
-**Response** — `tiyi.v1.UpsertGlobalIpListBindingResponse`
+**Response** — <a id="upsertglobaliplistbindingresponse"></a>`tiyi.v1.UpsertGlobalIpListBindingResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1108,13 +1162,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.DeleteGlobalIpListBindingRequest`
+**Request** — <a id="deleteglobaliplistbindingrequest"></a>`tiyi.v1.DeleteGlobalIpListBindingRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteGlobalIpListBindingResponse`
+**Response** — <a id="deleteglobaliplistbindingresponse"></a>`tiyi.v1.DeleteGlobalIpListBindingResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1126,13 +1180,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListIpListReferencesRequest`
+**Request** — <a id="listiplistreferencesrequest"></a>`tiyi.v1.ListIpListReferencesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ip_list_id` | `ipListId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListIpListReferencesResponse`
+**Response** — <a id="listiplistreferencesresponse"></a>`tiyi.v1.ListIpListReferencesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1144,7 +1198,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:iplist:write`)
 
-**Request** — `tiyi.v1.ApplyIpListRequest`
+**Request** — <a id="applyiplistrequest"></a>`tiyi.v1.ApplyIpListRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1156,7 +1210,7 @@ _No fields — send `{}`._
 | `match_mode` | `matchMode` | `string` | singular | in_list \| not_in_list |
 | `etag` | `etag` | `string` | singular | Optional optimistic guard for a previously saved operation receipt. |
 
-**Response** — `tiyi.v1.ApplyIpListResponse`
+**Response** — <a id="applyiplistresponse"></a>`tiyi.v1.ApplyIpListResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1171,11 +1225,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCountryAccessRulesRequest`
+**Request** — <a id="listcountryaccessrulesrequest"></a>`tiyi.v1.ListCountryAccessRulesRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListCountryAccessRulesResponse`
+**Response** — <a id="listcountryaccessrulesresponse"></a>`tiyi.v1.ListCountryAccessRulesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1187,13 +1241,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCountryAccessRuleRequest`
+**Request** — <a id="getcountryaccessrulerequest"></a>`tiyi.v1.GetCountryAccessRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetCountryAccessRuleResponse`
+**Response** — <a id="getcountryaccessruleresponse"></a>`tiyi.v1.GetCountryAccessRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1205,11 +1259,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCountryCatalogRequest`
+**Request** — <a id="getcountrycatalogrequest"></a>`tiyi.v1.GetCountryCatalogRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetCountryCatalogResponse`
+**Response** — <a id="getcountrycatalogresponse"></a>`tiyi.v1.GetCountryCatalogResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1221,13 +1275,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:country:write`)
 
-**Request** — `tiyi.v1.UpsertCountryAccessRuleRequest`
+**Request** — <a id="upsertcountryaccessrulerequest"></a>`tiyi.v1.UpsertCountryAccessRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule` | `rule` | [`CountryAccessRule`](#countryaccessrule) | singular | — |
 
-**Response** — `tiyi.v1.UpsertCountryAccessRuleResponse`
+**Response** — <a id="upsertcountryaccessruleresponse"></a>`tiyi.v1.UpsertCountryAccessRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1239,13 +1293,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:country:write`)
 
-**Request** — `tiyi.v1.DeleteCountryAccessRuleRequest`
+**Request** — <a id="deletecountryaccessrulerequest"></a>`tiyi.v1.DeleteCountryAccessRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteCountryAccessRuleResponse`
+**Response** — <a id="deletecountryaccessruleresponse"></a>`tiyi.v1.DeleteCountryAccessRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1257,18 +1311,68 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListRateLimitEndpointsRequest`
+**Request** — <a id="listratelimitendpointsrequest"></a>`tiyi.v1.ListRateLimitEndpointsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy_id` | `policyId` | `string` | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListRateLimitEndpointsResponse`
+**Response** — <a id="listratelimitendpointsresponse"></a>`tiyi.v1.ListRateLimitEndpointsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `items` | `items` | [`RateLimitEndpointRecord`](#ratelimitendpointrecord) | repeated | — |
+| `revision` | `revision` | `int64` | singular | Policy-wide results include an opaque concurrency token and latest edit. _JSON string (64-bit ints are quoted)._ |
+| `receipt` | `receipt` | [`RateLimitEditReceipt`](#ratelimiteditreceipt) | singular | — |
+
+### RateLimitService.SubmitRateLimitEdit
+
+A revision-checked edit of one policy's own rules. Site overrides are excluded.
+
+- **Procedure** `POST /tiyi.v1.RateLimitService/SubmitRateLimitEdit`
+- **Kind** unary
+- **Auth** (`policy:write`)
+
+**Request** — <a id="submitratelimiteditrequest"></a>`tiyi.v1.SubmitRateLimitEditRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `policy_id` | `policyId` | `string` | singular | — |
+| `expected_revision` | `expectedRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
+| `request_id` | `requestId` | `string` | singular | Reuse for retries of this exact request after an ambiguous response. |
+| `upserts` | `upserts` | [`RateLimitEndpointRecord`](#ratelimitendpointrecord) | repeated | — |
+| `delete_ids` | `deleteIds` | `string` | repeated | — |
+| `retry_request_id` | `retryRequestId` | `string` | singular | Part of oneof `recovery`. |
+| `restore_request_id` | `restoreRequestId` | `string` | singular | Part of oneof `recovery`. |
+
+**Response** — <a id="submitratelimiteditresponse"></a>`tiyi.v1.SubmitRateLimitEditResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `items` | `items` | [`RateLimitEndpointRecord`](#ratelimitendpointrecord) | repeated | — |
+| `revision` | `revision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
+| `receipt` | `receipt` | [`RateLimitEditReceipt`](#ratelimiteditreceipt) | singular | — |
+| `unchanged` | `unchanged` | `bool` | singular | — |
+
+### RateLimitService.GetRateLimitEdit
+
+- **Procedure** `POST /tiyi.v1.RateLimitService/GetRateLimitEdit`
+- **Kind** unary
+- **Auth** (`policy:read`)
+
+**Request** — <a id="getratelimiteditrequest"></a>`tiyi.v1.GetRateLimitEditRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `policy_id` | `policyId` | `string` | singular | — |
+| `request_id` | `requestId` | `string` | singular | — |
+
+**Response** — <a id="getratelimiteditresponse"></a>`tiyi.v1.GetRateLimitEditResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `receipt` | `receipt` | [`RateLimitEditReceipt`](#ratelimiteditreceipt) | singular | — |
 
 ### RateLimitService.UpsertRateLimitEndpoint
 
@@ -1276,17 +1380,21 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:write`)
 
-**Request** — `tiyi.v1.UpsertRateLimitEndpointRequest`
+**Request** — <a id="upsertratelimitendpointrequest"></a>`tiyi.v1.UpsertRateLimitEndpointRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `endpoint` | `endpoint` | [`RateLimitEndpointRecord`](#ratelimitendpointrecord) | singular | — |
+| `retry_application_only` | `retryApplicationOnly` | `bool` | singular | With only endpoint.id, retry pending application of the saved state without writing a new rule or overwriting a concurrent edit. |
 
-**Response** — `tiyi.v1.UpsertRateLimitEndpointResponse`
+**Response** — <a id="upsertratelimitendpointresponse"></a>`tiyi.v1.UpsertRateLimitEndpointResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `endpoint` | `endpoint` | [`RateLimitEndpointRecord`](#ratelimitendpointrecord) | singular | — |
+| `application_failed` | `applicationFailed` | `bool` | singular | The mutation is committed. These fields describe the local apply attempt. |
+| `application_skipped` | `applicationSkipped` | `bool` | singular | — |
+| `application_error` | `applicationError` | `string` | singular | — |
 
 ### RateLimitService.DeleteRateLimitEndpoint
 
@@ -1294,17 +1402,21 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:write`)
 
-**Request** — `tiyi.v1.DeleteRateLimitEndpointRequest`
+**Request** — <a id="deleteratelimitendpointrequest"></a>`tiyi.v1.DeleteRateLimitEndpointRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
+| `retry_application_only` | `retryApplicationOnly` | `bool` | singular | Retry pending application only if the row is still absent. |
 
-**Response** — `tiyi.v1.DeleteRateLimitEndpointResponse`
+**Response** — <a id="deleteratelimitendpointresponse"></a>`tiyi.v1.DeleteRateLimitEndpointResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `result` | `result` | [`MutationResult`](common.md#mutationresult) | singular | — |
+| `application_failed` | `applicationFailed` | `bool` | singular | The mutation is committed. These fields describe the local apply attempt. |
+| `application_skipped` | `applicationSkipped` | `bool` | singular | — |
+| `application_error` | `applicationError` | `string` | singular | — |
 
 ### CrsService.ListCrsRulesets
 
@@ -1312,13 +1424,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsRulesetsRequest`
+**Request** — <a id="listcrsrulesetsrequest"></a>`tiyi.v1.ListCrsRulesetsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListCrsRulesetsResponse`
+**Response** — <a id="listcrsrulesetsresponse"></a>`tiyi.v1.ListCrsRulesetsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1331,13 +1443,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCrsRulesetRequest`
+**Request** — <a id="getcrsrulesetrequest"></a>`tiyi.v1.GetCrsRulesetRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetCrsRulesetResponse`
+**Response** — <a id="getcrsrulesetresponse"></a>`tiyi.v1.GetCrsRulesetResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1349,7 +1461,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsRulesRequest`
+**Request** — <a id="listcrsrulesrequest"></a>`tiyi.v1.ListCrsRulesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1362,7 +1474,7 @@ _No fields — send `{}`._
 | `phase` | `phase` | `int32` | singular | — |
 | `severity` | `severity` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListCrsRulesResponse`
+**Response** — <a id="listcrsrulesresponse"></a>`tiyi.v1.ListCrsRulesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1375,14 +1487,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCrsRuleRequest`
+**Request** — <a id="getcrsrulerequest"></a>`tiyi.v1.GetCrsRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ruleset_id` | `rulesetId` | `string` | singular | — |
 | `rule_id` | `ruleId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetCrsRuleResponse`
+**Response** — <a id="getcrsruleresponse"></a>`tiyi.v1.GetCrsRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1394,13 +1506,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsCategoriesRequest`
+**Request** — <a id="listcrscategoriesrequest"></a>`tiyi.v1.ListCrsCategoriesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ruleset_id` | `rulesetId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListCrsCategoriesResponse`
+**Response** — <a id="listcrscategoriesresponse"></a>`tiyi.v1.ListCrsCategoriesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1412,13 +1524,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsTagsRequest`
+**Request** — <a id="listcrstagsrequest"></a>`tiyi.v1.ListCrsTagsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ruleset_id` | `rulesetId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListCrsTagsResponse`
+**Response** — <a id="listcrstagsresponse"></a>`tiyi.v1.ListCrsTagsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1430,13 +1542,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsPluginsRequest`
+**Request** — <a id="listcrspluginsrequest"></a>`tiyi.v1.ListCrsPluginsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ruleset_id` | `rulesetId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListCrsPluginsResponse`
+**Response** — <a id="listcrspluginsresponse"></a>`tiyi.v1.ListCrsPluginsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1448,13 +1560,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCrsPluginConfigSchemaRequest`
+**Request** — <a id="getcrspluginconfigschemarequest"></a>`tiyi.v1.GetCrsPluginConfigSchemaRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `plugin_id` | `pluginId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetCrsPluginConfigSchemaResponse`
+**Response** — <a id="getcrspluginconfigschemaresponse"></a>`tiyi.v1.GetCrsPluginConfigSchemaResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1468,11 +1580,11 @@ CRS rule-exclusion package catalog and bindings. See WAF_POLICY_DESIGN.md § 1.3
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListCrsExclusionPluginsRequest`
+**Request** — <a id="listcrsexclusionpluginsrequest"></a>`tiyi.v1.ListCrsExclusionPluginsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListCrsExclusionPluginsResponse`
+**Response** — <a id="listcrsexclusionpluginsresponse"></a>`tiyi.v1.ListCrsExclusionPluginsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1484,13 +1596,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.GetCrsExclusionPluginRequest`
+**Request** — <a id="getcrsexclusionpluginrequest"></a>`tiyi.v1.GetCrsExclusionPluginRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id_or_slug` | `idOrSlug` | `string` | singular | Accepts either id or slug. |
 
-**Response** — `tiyi.v1.GetCrsExclusionPluginResponse`
+**Response** — <a id="getcrsexclusionpluginresponse"></a>`tiyi.v1.GetCrsExclusionPluginResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1502,7 +1614,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.ImportCrsExclusionPluginRequest`
+**Request** — <a id="importcrsexclusionpluginrequest"></a>`tiyi.v1.ImportCrsExclusionPluginRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1510,7 +1622,7 @@ _No fields — send `{}`._
 | `github_tag` | `githubTag` | `string` | singular | When set, fetch from github.com/coreruleset/&lt;slug&gt;-rule-exclusions-plugin at this release tag. Takes precedence over archive when both are set. |
 | `archive` | `archive` | `bytes` | singular | Alternatively, the archive bytes (tar.gz or zip) for offline installs where the server has no outbound internet access. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.ImportCrsExclusionPluginResponse`
+**Response** — <a id="importcrsexclusionpluginresponse"></a>`tiyi.v1.ImportCrsExclusionPluginResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1522,7 +1634,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.ListUpstreamCrsExclusionPluginReleasesRequest`
+**Request** — <a id="listupstreamcrsexclusionpluginreleasesrequest"></a>`tiyi.v1.ListUpstreamCrsExclusionPluginReleasesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1530,7 +1642,7 @@ _No fields — send `{}`._
 | `limit` | `limit` | `int32` | singular | — |
 | `include_prerelease` | `includePrerelease` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.ListUpstreamCrsExclusionPluginReleasesResponse`
+**Response** — <a id="listupstreamcrsexclusionpluginreleasesresponse"></a>`tiyi.v1.ListUpstreamCrsExclusionPluginReleasesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1542,13 +1654,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:read`)
 
-**Request** — `tiyi.v1.ListPolicyExclusionPluginsRequest`
+**Request** — <a id="listpolicyexclusionpluginsrequest"></a>`tiyi.v1.ListPolicyExclusionPluginsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `policy_id` | `policyId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListPolicyExclusionPluginsResponse`
+**Response** — <a id="listpolicyexclusionpluginsresponse"></a>`tiyi.v1.ListPolicyExclusionPluginsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1560,13 +1672,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:write`)
 
-**Request** — `tiyi.v1.UpsertPolicyExclusionPluginRequest`
+**Request** — <a id="upsertpolicyexclusionpluginrequest"></a>`tiyi.v1.UpsertPolicyExclusionPluginRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `binding` | `binding` | [`PolicyCrsExclusionPlugin`](#policycrsexclusionplugin) | singular | — |
 
-**Response** — `tiyi.v1.UpsertPolicyExclusionPluginResponse`
+**Response** — <a id="upsertpolicyexclusionpluginresponse"></a>`tiyi.v1.UpsertPolicyExclusionPluginResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1578,13 +1690,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`policy:write`)
 
-**Request** — `tiyi.v1.DeletePolicyExclusionPluginRequest`
+**Request** — <a id="deletepolicyexclusionpluginrequest"></a>`tiyi.v1.DeletePolicyExclusionPluginRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeletePolicyExclusionPluginResponse`
+**Response** — <a id="deletepolicyexclusionpluginresponse"></a>`tiyi.v1.DeletePolicyExclusionPluginResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1756,7 +1868,7 @@ CrsExclusionPlugin is a single curated rule-exclusion-package row in the tenant-
 | `updated_at` | `updatedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `site_id` | `siteId` | `string` | singular | Optional site id. When empty the rule is policy-wide; when set it only runs when the matching site is being compiled. WAF_POLICY_DESIGN § 3.2. |
 | `placement` | `placement` | `string` | singular | "before_crs" \| "after_crs" \| "request_before_blocking" \| "response_before_blocking". |
-| `visual_spec` | `visualSpec` | `google.protobuf.Struct` | singular | Optional visual-builder spec. When set the server compiles this into SecLang; when absent the `seclang` field is treated as raw. V1 uses conditions/condition_logic. V2 uses all/any/not/leaf expression nodes and currently qualifies complete request metadata only. See internal/waf/visualrule for the schema. _free-form JSON object._ |
+| `visual_spec` | `visualSpec` | `google.protobuf.Struct` | singular | Optional visual-builder spec. When set the server compiles this into SecLang; when absent the `seclang` field is treated as raw. V1 uses conditions/condition_logic. V2 uses all/any/not/leaf expression nodes and currently qualifies complete request metadata only. For block actions, status is the SecLang interruption status. The WAF block response scenario controls the public HTTP status and body. See internal/waf/visualrule for the schema. _free-form JSON object._ |
 | `authoring_warnings` | `authoringWarnings` | `string` | repeated | Output-only warnings about the saved executable and its authoring metadata. |
 
 ### CustomRuleDiagnostic
@@ -2065,6 +2177,25 @@ IpListBindingRecord is the sole authored enforcement use of an IP list. The list
 | `created_at` | `createdAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `updated_at` | `updatedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
+### RateLimitDeploymentTarget
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `name` | `name` | `string` | singular | — |
+| `local` | `local` | `bool` | singular | — |
+| `status` | `status` | `string` | singular | An Agent stays pending after applying this revision until it acknowledges the serving grant for the same bundle. |
+
+### RateLimitEditReceipt
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `request_id` | `requestId` | `string` | singular | — |
+| `status` | `status` | `string` | singular | queued, publishing, applied, failed, superseded or saved (no deployment targets). The applied status requires confirmation from every captured target. |
+| `targets` | `targets` | [`RateLimitDeploymentTarget`](#ratelimitdeploymenttarget) | repeated | — |
+| `can_restore` | `canRestore` | `bool` | singular | — |
+| `can_retry` | `canRetry` | `bool` | singular | — |
+| `revision` | `revision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
+
 ### RateLimitEndpointRecord
 
 RateLimitEndpointRecord is one canonical rolling-window rule. Policy-wide rows are reusable defaults; site rows override an inherited rule with the same path + HTTP-method signature.
@@ -2116,6 +2247,7 @@ RateLimitEndpointRecord is one canonical rolling-window rule. Policy-wide rows a
 | `path_exact` | `pathExact` | `bool` | singular | False retains the historical segment-bounded path-and-children match. |
 | `methods` | `methods` | `string` | repeated | Empty lists mean every method / every host in the selected owner. |
 | `hosts` | `hosts` | `string` | repeated | — |
+| `lifecycle` | `lifecycle` | [`RuleOverrideLifecycle`](#ruleoverridelifecycle) | singular | Read-only summary populated on inventory and review reads. |
 
 ### RuleOverrideBatchPlan
 
@@ -2137,6 +2269,29 @@ RateLimitEndpointRecord is one canonical rolling-window rule. Policy-wide rows a
 | `conflict` | `conflict` | `string` | singular | — |
 | `replaced_policy_overrides` | `replacedPolicyOverrides` | [`RuleOverride`](#ruleoverride) | repeated | — |
 | `source_id` | `sourceId` | `string` | singular | Removed only when moving an existing exception into another scope row. |
+
+### RuleOverrideLifecycle
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `review_by` | `reviewBy` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `reviewed_at` | `reviewedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `review_state` | `reviewState` | `string` | singular | due, soon (within seven days) or scheduled. Deadlines are advisory. |
+| `broad_reason` | `broadReason` | `string` | singular | detector or unrestricted_fields when closer inspection is recommended. |
+| `active_sites` | `activeSites` | `uint32` | optional (explicit) | Currently bound active sites after site-specific precedence. Requires site:read. |
+
+### RuleOverrideTraffic
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `state` | `state` | `string` | singular | available, restricted, unbound, too_many_sites or unavailable. |
+| `start` | `start` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `end` | `end` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `examined` | `examined` | `uint32` | singular | Latest 200 retained accesses, independent of detector outcomes. |
+| `matching_scope` | `matchingScope` | `uint32` | singular | — |
+| `incomplete` | `incomplete` | `uint32` | singular | — |
+| `has_more` | `hasMore` | `bool` | singular | — |
+| `last_matching_at` | `lastMatchingAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
 ### UpstreamCrsExclusionPluginRelease
 
@@ -2175,229 +2330,3 @@ RuleOverrideAction is the canonical operator-visible verb for a CRS override. UN
 | `RULE_OVERRIDE_CHANGE_KIND_MOVE_MERGE` | 4 | — |
 | `RULE_OVERRIDE_CHANGE_KIND_COVERED` | 5 | — |
 | `RULE_OVERRIDE_CHANGE_KIND_CONFLICT` | 6 | — |
-
-<a id="countryaccessrule"></a>
-
-<a id="countryaccessservicedeletecountryaccessrule"></a>
-
-<a id="countryaccessservicegetcountryaccessrule"></a>
-
-<a id="countryaccessservicegetcountrycatalog"></a>
-
-<a id="countryaccessservicelistcountryaccessrules"></a>
-
-<a id="countryaccessserviceupsertcountryaccessrule"></a>
-
-<a id="countryaccesstarget"></a>
-
-<a id="countrycatalog"></a>
-
-<a id="countrycatalogentry"></a>
-
-<a id="crscategory"></a>
-
-<a id="crsexclusionplugin"></a>
-
-<a id="crsplugin"></a>
-
-<a id="crsrule"></a>
-
-<a id="crsruleset"></a>
-
-<a id="crsservicedeletepolicyexclusionplugin"></a>
-
-<a id="crsservicegetcrsexclusionplugin"></a>
-
-<a id="crsservicegetcrspluginconfigschema"></a>
-
-<a id="crsservicegetcrsrule"></a>
-
-<a id="crsservicegetcrsruleset"></a>
-
-<a id="crsserviceimportcrsexclusionplugin"></a>
-
-<a id="crsservicelistcrscategories"></a>
-
-<a id="crsservicelistcrsexclusionplugins"></a>
-
-<a id="crsservicelistcrsplugins"></a>
-
-<a id="crsservicelistcrsrules"></a>
-
-<a id="crsservicelistcrsrulesets"></a>
-
-<a id="crsservicelistcrstags"></a>
-
-<a id="crsservicelistpolicyexclusionplugins"></a>
-
-<a id="crsservicelistupstreamcrsexclusionpluginreleases"></a>
-
-<a id="crsserviceupsertpolicyexclusionplugin"></a>
-
-<a id="crstag"></a>
-
-<a id="customrule"></a>
-
-<a id="customrulediagnostic"></a>
-
-<a id="customrulehistorynode"></a>
-
-<a id="customrulehistoryvariant"></a>
-
-<a id="customruleserviceanalyzecustomruleexpression"></a>
-
-<a id="customruleservicecreatecustomrule"></a>
-
-<a id="customruleservicecreatefromtemplate"></a>
-
-<a id="customruleservicedeletecustomrule"></a>
-
-<a id="customruleservicegetcustomrule"></a>
-
-<a id="customruleservicegetcustomrulehistory"></a>
-
-<a id="customruleservicelistcustomrules"></a>
-
-<a id="customruleservicelistcustomruletemplates"></a>
-
-<a id="customruleservicepreviewcustomrule"></a>
-
-<a id="customruleservicereordercustomrules"></a>
-
-<a id="customruleservicetestcustomrulecandidate"></a>
-
-<a id="customruleserviceupdatecustomrule"></a>
-
-<a id="customruletemplate"></a>
-
-<a id="iplist"></a>
-
-<a id="iplistapplytarget"></a>
-
-<a id="iplistbindingrecord"></a>
-
-<a id="iplistdeployment"></a>
-
-<a id="iplistdeploymenttarget"></a>
-
-<a id="iplistentry"></a>
-
-<a id="iplistheldupdate"></a>
-
-<a id="iplistreference"></a>
-
-<a id="iplistrollout"></a>
-
-<a id="iplistscopehit"></a>
-
-<a id="iplistserviceacceptheldiplistupdate"></a>
-
-<a id="iplistserviceaddentries"></a>
-
-<a id="iplistserviceapplyiplist"></a>
-
-<a id="iplistservicecloneiplist"></a>
-
-<a id="iplistservicecreateiplist"></a>
-
-<a id="iplistservicecreateiplistsubscription"></a>
-
-<a id="iplistservicedeleteglobaliplistbinding"></a>
-
-<a id="iplistservicedeleteiplist"></a>
-
-<a id="iplistservicedeleteiplistbinding"></a>
-
-<a id="iplistservicediscardheldiplistupdate"></a>
-
-<a id="iplistserviceexportcsv"></a>
-
-<a id="iplistservicegetiplist"></a>
-
-<a id="iplistservicegetiplisteditimpact"></a>
-
-<a id="iplistservicelistglobaliplistbindings"></a>
-
-<a id="iplistservicelistiplistbindings"></a>
-
-<a id="iplistservicelistiplistentries"></a>
-
-<a id="iplistservicelistiplistreferences"></a>
-
-<a id="iplistservicelistiplists"></a>
-
-<a id="iplistservicelistiplistsyncruns"></a>
-
-<a id="iplistservicelookupip"></a>
-
-<a id="iplistservicelookupipscopes"></a>
-
-<a id="iplistservicepauseiplistsync"></a>
-
-<a id="iplistserviceremoveentries"></a>
-
-<a id="iplistservicereplaceiplistentries"></a>
-
-<a id="iplistserviceresumeiplistsync"></a>
-
-<a id="iplistservicesynciplistnow"></a>
-
-<a id="iplistservicetestiplistsource"></a>
-
-<a id="iplistserviceupdateiplist"></a>
-
-<a id="iplistserviceupdateiplistsubscription"></a>
-
-<a id="iplistserviceupsertglobaliplistbinding"></a>
-
-<a id="iplistserviceupsertiplistbinding"></a>
-
-<a id="iplistsource"></a>
-
-<a id="iplistsourceheader"></a>
-
-<a id="iplistsourceheadermutation"></a>
-
-<a id="iplistsourceinput"></a>
-
-<a id="iplistsyncrun"></a>
-
-<a id="iplistsyncstatus"></a>
-
-<a id="policycrsexclusionplugin"></a>
-
-<a id="ratelimitendpointrecord"></a>
-
-<a id="ratelimitservicedeleteratelimitendpoint"></a>
-
-<a id="ratelimitservicelistratelimitendpoints"></a>
-
-<a id="ratelimitserviceupsertratelimitendpoint"></a>
-
-<a id="ruleoverride"></a>
-
-<a id="ruleoverrideaction"></a>
-
-<a id="ruleoverridebatchplan"></a>
-
-<a id="ruleoverridechangekind"></a>
-
-<a id="ruleoverridechangeplan"></a>
-
-<a id="ruleoverrideservicebulkupsertruleoverrides"></a>
-
-<a id="ruleoverrideservicedeleteruleoverride"></a>
-
-<a id="ruleoverrideservicegetruleoverride"></a>
-
-<a id="ruleoverrideservicelistcrsrulesforpolicy"></a>
-
-<a id="ruleoverrideservicelistruleoverrides"></a>
-
-<a id="ruleoverrideservicepreviewruleoverride"></a>
-
-<a id="ruleoverrideservicepreviewruleoverridebatch"></a>
-
-<a id="ruleoverrideserviceupsertruleoverride"></a>
-
-<a id="upstreamcrsexclusionpluginrelease"></a>

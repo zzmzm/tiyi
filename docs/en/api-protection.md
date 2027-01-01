@@ -1,6 +1,6 @@
 # Discover, document, and protect APIs
 
-For **v3.8.4**. In **Application Delivery → API Assets**, select a site to inspect observed endpoints,
+For **v3.8.5**. In **Application Delivery → API Assets**, select a site to inspect observed endpoints,
 import OpenAPI/Swagger, review request definitions, and choose off, observe, or enforce per endpoint.
 
 | What you have | Start here | Result |

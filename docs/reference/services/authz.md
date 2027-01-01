@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # authz.proto — authz
 

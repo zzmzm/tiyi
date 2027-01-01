@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # audit.proto — Tamper-evident audit chain
 
@@ -23,7 +23,7 @@ Schema: `tiyi.v1` · `audit.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`audit:read`)
 
-**Request** — `tiyi.v1.QueryAuditRequest`
+**Request** — <a id="queryauditrequest"></a>`tiyi.v1.QueryAuditRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Schema: `tiyi.v1` · `audit.proto` · [English guide](../../en/api.md) · [中�
 | `outcome` | `outcome` | `string` | singular | — |
 | `actor_ip` | `actorIp` | `string` | singular | — |
 
-**Response** — `tiyi.v1.QueryAuditResponse`
+**Response** — <a id="queryauditresponse"></a>`tiyi.v1.QueryAuditResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -51,13 +51,13 @@ Schema: `tiyi.v1` · `audit.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`audit:read`)
 
-**Request** — `tiyi.v1.GetAuditEntryRequest`
+**Request** — <a id="getauditentryrequest"></a>`tiyi.v1.GetAuditEntryRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAuditEntryResponse`
+**Response** — <a id="getauditentryresponse"></a>`tiyi.v1.GetAuditEntryResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -69,11 +69,11 @@ Schema: `tiyi.v1` · `audit.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`audit:read`)
 
-**Request** — `tiyi.v1.GetChainStatusRequest`
+**Request** — <a id="getchainstatusrequest"></a>`tiyi.v1.GetChainStatusRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetChainStatusResponse`
+**Response** — <a id="getchainstatusresponse"></a>`tiyi.v1.GetChainStatusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -89,13 +89,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`audit:verify`)
 
-**Request** — `tiyi.v1.VerifyChainRequest`
+**Request** — <a id="verifychainrequest"></a>`tiyi.v1.VerifyChainRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `time_range` | `timeRange` | [`TimeRange`](common.md#timerange) | singular | — |
 
-**Response** — `tiyi.v1.VerifyChainResponse`
+**Response** — <a id="verifychainresponse"></a>`tiyi.v1.VerifyChainResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -136,15 +136,3 @@ _No fields — send `{}`._
 | `actual_prev_hash` | `actualPrevHash` | `string` | singular | — |
 | `expected_row_hash` | `expectedRowHash` | `string` | singular | — |
 | `actual_row_hash` | `actualRowHash` | `string` | singular | — |
-
-<a id="auditentry"></a>
-
-<a id="auditservicegetauditentry"></a>
-
-<a id="auditservicegetchainstatus"></a>
-
-<a id="auditservicequeryaudit"></a>
-
-<a id="auditserviceverifychain"></a>
-
-<a id="chainbreak"></a>

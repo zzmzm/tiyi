@@ -1,8 +1,8 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # RPC index
 
-Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
+Every RPC Tiyi serves: **378 RPCs across 26 services**. Generated from the protobuf schema, so this list is complete by construction.
 
 `Auth` is the permission the server requires. `authenticated` means any valid session may call it; `public` means no token at all. A role holding `tiyi:superadmin` satisfies every check. See [the API guide](../en/api.md#authentication) for how tokens are obtained.
 
@@ -47,6 +47,7 @@ Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the proto
 | [`ListBinaryReleases`](services/system.md#systemservicelistbinaryreleases) | `/tiyi.v1.SystemService/ListBinaryReleases` | unary | (`system:update:read`) |
 | [`GetBinaryRelease`](services/system.md#systemservicegetbinaryrelease) | `/tiyi.v1.SystemService/GetBinaryRelease` | unary | (`system:update:read`) |
 | [`ImportBinaryRelease`](services/system.md#systemserviceimportbinaryrelease) | `/tiyi.v1.SystemService/ImportBinaryRelease` | unary | (`system:update:write`) |
+| [`ImportBinaryReleaseStream`](services/system.md#systemserviceimportbinaryreleasestream) | `/tiyi.v1.SystemService/ImportBinaryReleaseStream` | client stream | (`system:update:write`) |
 | [`DeleteBinaryRelease`](services/system.md#systemservicedeletebinaryrelease) | `/tiyi.v1.SystemService/DeleteBinaryRelease` | unary | (`system:update:write`) |
 | [`ApplyBinaryRelease`](services/system.md#systemserviceapplybinaryrelease) | `/tiyi.v1.SystemService/ApplyBinaryRelease` | unary | (`system:update:apply`) |
 | [`RollbackBinaryRelease`](services/system.md#systemservicerollbackbinaryrelease) | `/tiyi.v1.SystemService/RollbackBinaryRelease` | unary | (`system:update:apply`) |
@@ -146,7 +147,10 @@ Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the proto
 | [`TestPolicy`](services/policy.md#policyservicetestpolicy) | `/tiyi.v1.PolicyService/TestPolicy` | unary | (`policy:test`) |
 | [`ListPolicyTemplates`](services/policy.md#policyservicelistpolicytemplates) | `/tiyi.v1.PolicyService/ListPolicyTemplates` | unary | (`policy:read`) |
 | [`ListPolicyVersions`](services/policy.md#policyservicelistpolicyversions) | `/tiyi.v1.PolicyService/ListPolicyVersions` | unary | (`policy:read`) |
+| [`GetPolicyDelivery`](services/policy.md#policyservicegetpolicydelivery) | `/tiyi.v1.PolicyService/GetPolicyDelivery` | unary | (`policy:read`) |
+| [`RetryPolicyDelivery`](services/policy.md#policyserviceretrypolicydelivery) | `/tiyi.v1.PolicyService/RetryPolicyDelivery` | unary | `policy:read` and `policy:write` and `agent:read` and `agent:write` |
 | [`GetPolicyVersion`](services/policy.md#policyservicegetpolicyversion) | `/tiyi.v1.PolicyService/GetPolicyVersion` | unary | (`policy:read`) |
+| [`PreviewPolicyRollback`](services/policy.md#policyservicepreviewpolicyrollback) | `/tiyi.v1.PolicyService/PreviewPolicyRollback` | unary | (`policy:read`) |
 | [`RollbackPolicy`](services/policy.md#policyservicerollbackpolicy) | `/tiyi.v1.PolicyService/RollbackPolicy` | unary | (`policy:write`) |
 | [`DiffPolicyVersions`](services/policy.md#policyservicediffpolicyversions) | `/tiyi.v1.PolicyService/DiffPolicyVersions` | unary | (`policy:read`) |
 
@@ -160,6 +164,8 @@ Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the proto
 | [`PreviewRuleOverride`](services/rule.md#ruleoverrideservicepreviewruleoverride) | `/tiyi.v1.RuleOverrideService/PreviewRuleOverride` | unary | (`policy:read`) |
 | [`ListRuleOverrides`](services/rule.md#ruleoverrideservicelistruleoverrides) | `/tiyi.v1.RuleOverrideService/ListRuleOverrides` | unary | (`policy:read`) |
 | [`GetRuleOverride`](services/rule.md#ruleoverrideservicegetruleoverride) | `/tiyi.v1.RuleOverrideService/GetRuleOverride` | unary | (`policy:read`) |
+| [`GetRuleOverrideReview`](services/rule.md#ruleoverrideservicegetruleoverridereview) | `/tiyi.v1.RuleOverrideService/GetRuleOverrideReview` | unary | (`policy:read`) |
+| [`ScheduleRuleOverrideReview`](services/rule.md#ruleoverrideservicescheduleruleoverridereview) | `/tiyi.v1.RuleOverrideService/ScheduleRuleOverrideReview` | unary | (`policy:rule:override`) |
 | [`UpsertRuleOverride`](services/rule.md#ruleoverrideserviceupsertruleoverride) | `/tiyi.v1.RuleOverrideService/UpsertRuleOverride` | unary | (`policy:rule:override`) |
 | [`DeleteRuleOverride`](services/rule.md#ruleoverrideservicedeleteruleoverride) | `/tiyi.v1.RuleOverrideService/DeleteRuleOverride` | unary | (`policy:rule:override`) |
 | [`BulkUpsertRuleOverrides`](services/rule.md#ruleoverrideservicebulkupsertruleoverrides) | `/tiyi.v1.RuleOverrideService/BulkUpsertRuleOverrides` | unary | (`policy:rule:override`) |
@@ -241,6 +247,8 @@ Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the proto
 | RPC | Procedure | Kind | Auth |
 |---|---|---|---|
 | [`ListRateLimitEndpoints`](services/rule.md#ratelimitservicelistratelimitendpoints) | `/tiyi.v1.RateLimitService/ListRateLimitEndpoints` | unary | (`policy:read`) |
+| [`SubmitRateLimitEdit`](services/rule.md#ratelimitservicesubmitratelimitedit) | `/tiyi.v1.RateLimitService/SubmitRateLimitEdit` | unary | (`policy:write`) |
+| [`GetRateLimitEdit`](services/rule.md#ratelimitservicegetratelimitedit) | `/tiyi.v1.RateLimitService/GetRateLimitEdit` | unary | (`policy:read`) |
 | [`UpsertRateLimitEndpoint`](services/rule.md#ratelimitserviceupsertratelimitendpoint) | `/tiyi.v1.RateLimitService/UpsertRateLimitEndpoint` | unary | (`policy:write`) |
 | [`DeleteRateLimitEndpoint`](services/rule.md#ratelimitservicedeleteratelimitendpoint) | `/tiyi.v1.RateLimitService/DeleteRateLimitEndpoint` | unary | (`policy:write`) |
 
@@ -289,6 +297,7 @@ Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the proto
 | [`ExportAccessEvents`](services/log.md#logserviceexportaccessevents) | `/tiyi.v1.LogService/ExportAccessEvents` | unary | (`log:export`) |
 | [`ExportErrorEvents`](services/log.md#logserviceexporterrorevents) | `/tiyi.v1.LogService/ExportErrorEvents` | unary | (`log:export`) |
 | [`GetAccessLogSummary`](services/log.md#logservicegetaccesslogsummary) | `/tiyi.v1.LogService/GetAccessLogSummary` | unary | (`log:read`) |
+| [`GetAccessLogTrend`](services/log.md#logservicegetaccesslogtrend) | `/tiyi.v1.LogService/GetAccessLogTrend` | unary | (`log:read`) |
 | [`GetAccessLogRankings`](services/log.md#logservicegetaccesslogrankings) | `/tiyi.v1.LogService/GetAccessLogRankings` | unary | (`log:read`) |
 | [`GetSecurityLogSummary`](services/log.md#logservicegetsecuritylogsummary) | `/tiyi.v1.LogService/GetSecurityLogSummary` | unary | (`log:read`) |
 | [`GetRequestEvidenceMetadata`](services/log.md#logservicegetrequestevidencemetadata) | `/tiyi.v1.LogService/GetRequestEvidenceMetadata` | unary | (`log:read`) |
@@ -485,6 +494,8 @@ Every RPC Tiyi serves: **367 RPCs across 26 services**. Generated from the proto
 | [`TestAIProposal`](services/ai.md#aiservicetestaiproposal) | `/tiyi.v1.AIService/TestAIProposal` | unary | `ai:read` and `policy:preview` and `policy:read` |
 | [`PrepareAITuning`](services/ai.md#aiserviceprepareaituning) | `/tiyi.v1.AIService/PrepareAITuning` | unary | `ai:propose` and `policy:read` and `site:read` and `log:read` |
 | [`GetAITuningReview`](services/ai.md#aiservicegetaituningreview) | `/tiyi.v1.AIService/GetAITuningReview` | unary | `ai:read` and `policy:read` and `site:read` and `log:read` |
+| [`GetAITuningImpact`](services/ai.md#aiservicegetaituningimpact) | `/tiyi.v1.AIService/GetAITuningImpact` | unary | `ai:read` and `policy:read` and `site:read` and `log:read` |
+| [`RollbackAITuning`](services/ai.md#aiservicerollbackaituning) | `/tiyi.v1.AIService/RollbackAITuning` | unary | `ai:read` and `ai:apply` and `policy:rule:override` and `policy:read` and `site:read` and `log:read` |
 | [`ReplayAITuning`](services/ai.md#aiservicereplayaituning) | `/tiyi.v1.AIService/ReplayAITuning` | unary | `ai:read` and `policy:preview` and `policy:read` and `site:read` and `log:read` |
 | [`StreamAITuningAnalysis`](services/ai.md#aiservicestreamaituninganalysis) | `/tiyi.v1.AIService/StreamAITuningAnalysis` | server stream | `ai:read` and `policy:read` and `site:read` and `log:read` |
 | [`TranslateLogQuery`](services/ai.md#aiservicetranslatelogquery) | `/tiyi.v1.AIService/TranslateLogQuery` | unary | (`ai:read`) |

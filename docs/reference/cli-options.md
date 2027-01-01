@@ -97,6 +97,7 @@ Flags:
                                     (default ":443")
       --state-dir string            agent state directory (default "/var/lib/tiyi/agent")
       --stream-token string         existing agent stream token; defaults to state-dir identity
+      --supervise                   supervise signed Agent upgrades under the service account
 ```
 
 Inherited flags:
@@ -3121,6 +3122,7 @@ Flags:
       --service-group string        service group expected to own state (default "tiyi")
       --service-user string         service user expected to own state (default "tiyi")
       --state-db string             override path to state.db (default "/var/lib/tiyi/state.db")
+      --strict                      return a failing exit status when any check fails
 ```
 
 Inherited flags:
@@ -3135,7 +3137,7 @@ Inherited flags:
 Read resources declaratively
 
 ```text
-tiyi get <kind> [name] [flags]
+tiyi get <kind> [id] [flags]
 ```
 
 Flags:
@@ -3144,6 +3146,8 @@ Flags:
       --admin-socket string   local admin Unix socket (default "<automatic local socket>")
       --api string            remote ConnectRPC API base URL; defaults to local admin socket
   -h, --help                  help for get
+      --page int32            page of resources to display (default 1)
+      --page-size int32       resources per page (1–200) (default 50)
       --token string          remote bearer access token (or TIYI_TOKEN)
 ```
 
@@ -3281,13 +3285,19 @@ Flags:
       --client-ip-cidr strings   client IP CIDR filter; repeat or comma-separate
       --end string               exclusive RFC3339 end time
   -h, --help                     help for export
-      --method string            HTTP method filter
+      --host string              request hostname without port
+      --method string            case-sensitive HTTP method
+      --min-duration-ms uint32   minimum duration in milliseconds (inclusive)
   -o, --out string               write NDJSON output to file instead of stdout
-      --path-prefix string       request path prefix filter
+      --path string              exact case-sensitive request path without query
+      --path-prefix string       case-sensitive directory including descendants
+      --path-template string     case-sensitive path template, e.g. /orders/{id}
       --route-id string          path route id filter
       --site-id string           filter by site id
       --start string             inclusive RFC3339 start time
       --status strings           HTTP status code filter; repeat or comma-separate
+      --terminal-action string   recorded action: confirmed, unconfirmed, block, ban,
+                                 challenge or reject
       --unique-id string         filter by unique request/event id
       --upstream-id string       resolved upstream pool id filter
 ```
@@ -3342,13 +3352,19 @@ Flags:
       --cursor string            cursor returned by a previous page
       --end string               exclusive RFC3339 end time
   -h, --help                     help for list
-      --method string            HTTP method filter
+      --host string              request hostname without port
+      --method string            case-sensitive HTTP method
+      --min-duration-ms uint32   minimum duration in milliseconds (inclusive)
       --page-size int32          page size (default 50)
-      --path-prefix string       request path prefix filter
+      --path string              exact case-sensitive request path without query
+      --path-prefix string       case-sensitive directory including descendants
+      --path-template string     case-sensitive path template, e.g. /orders/{id}
       --route-id string          path route id filter
       --site-id string           filter by site id
       --start string             inclusive RFC3339 start time
       --status strings           HTTP status code filter; repeat or comma-separate
+      --terminal-action string   recorded action: confirmed, unconfirmed, block, ban,
+                                 challenge or reject
       --unique-id string         filter by unique request/event id
       --upstream-id string       resolved upstream pool id filter
 ```
@@ -3758,6 +3774,31 @@ Inherited flags:
       --token string          remote bearer access token (or TIYI_TOKEN)
 ```
 
+## tiyi policy delivery
+
+Check delivery of the latest saved policy by node
+
+```text
+tiyi policy delivery <policy-id> [flags]
+```
+
+Flags:
+
+```text
+  -h, --help                 help for delivery
+      --retry-token string   retry the displayed node or controller failure using its retryToken
+```
+
+Inherited flags:
+
+```text
+      --admin-socket string   local admin Unix socket (default "<automatic local socket>")
+      --api string            remote ConnectRPC API base URL; defaults to local admin socket
+  -c, --config string         path to the Tiyi config file (default "/etc/tiyi/tiyi.yaml")
+      --log-level string      override log level: debug | info | warn | error
+      --token string          remote bearer access token (or TIYI_TOKEN)
+```
+
 ## tiyi policy diff
 
 Diff two policy versions
@@ -3769,7 +3810,12 @@ tiyi policy diff <left-version-id> <right-version-id> [flags]
 Flags:
 
 ```text
-  -h, --help   help for diff
+  -h, --help            help for diff
+      --impact string   filter by weakened, strengthened, review or neutral
+      --kind string     filter by section
+      --offset uint32   skip this many matching changes (20 per page)
+      --search string   find a rule name, path, rule number or setting key
+      --summary         compare authored changes without full snapshots
 ```
 
 Inherited flags:
@@ -3940,7 +3986,7 @@ Inherited flags:
 
 ## tiyi policy rollback
 
-Rollback a WAF policy to a saved version
+Preview or confirm a WAF policy rollback
 
 ```text
 tiyi policy rollback <policy-id> [flags]
@@ -3949,8 +3995,22 @@ tiyi policy rollback <policy-id> [flags]
 Flags:
 
 ```text
-  -h, --help                help for rollback
-      --version-id string   version id to restore
+      --change-offset uint32           browse more changes per section with --preview (20 at a
+                                       time, no token)
+      --comparison-version-id string   current right-hand version for a selected comparison restore
+  -h, --help                           help for rollback
+      --kind string                    rule section for an undo lookup
+      --preview                        show changes, dependencies and the confirmation token
+                                       without saving
+      --preview-token string           confirm with the previewToken from the reviewed preview
+      --recover-fields                 with --undo, review protected rule settings and use
+                                       --select to recover individual fields
+      --rule-id string                 look up selection keys for one rule with --kind --undo
+                                       --preview
+      --select stringArray             restore only this selectionKey from a preview (repeat
+                                       for up to 100 changes)
+      --undo                           reverse changes from this save and preserve later edits
+      --version-id string              version to restore, or the save to reverse with --undo
 ```
 
 Inherited flags:
@@ -4166,9 +4226,22 @@ tiyi policy versions <policy-id> [flags]
 Flags:
 
 ```text
-  -h, --help              help for versions
-      --page int32        page number (default 1)
-      --page-size int32   page size (default 50)
+      --actor-id string        operator ID from historyPage.actors
+      --before-revision int    continue a search with historyPage.nextBeforeRevision
+      --change-offset uint32   skip this many matching changes per section with --version-id
+      --end string             exclusive RFC3339 end time
+      --field string           changed field such as request_count
+  -h, --help                   help for versions
+      --kind string            section such as rate_limit_endpoint, custom_rule or rule_override
+      --local-admin            show saves by the local administrator
+      --page int32             page number (default 1)
+      --page-size int32        page size (default 50)
+      --rule-id string         stable row ID from a history search, with --kind
+      --search string          find a rule name, path, rule number or setting key in saved changes
+      --start string           inclusive RFC3339 start time
+      --summary                show authors and changes from the preceding revision without
+                               snapshots (up to 50 per page)
+      --version-id string      show up to 20 changes per section for one save
 ```
 
 Inherited flags:
@@ -4209,23 +4282,20 @@ Inherited flags:
 
 ## tiyi release apply
 
-Roll a binary release out to matching agents
+Upgrade one supervised remote Agent
 
 ```text
 tiyi release apply <release-id> [flags]
 ```
 
-Queues an APPLY_BINARY command for every agent whose OS and arch
-match the release. Each agent downloads the replacement from the
-Controller's /bootstrap/binary endpoint, verifies the SHA-256, and
-exits so the supervisor restarts into the new binary. Use
---agent-id (repeatable) to narrow the fan-out to specific agents,
-for example when rolling through waves.
+The selected Agent downloads the exact signed release from its Controller.
+Review traffic impact first. Restart may interrupt service. Follow progress with
+tiyi release run-get until the new process confirms the release and local health.
 
 Flags:
 
 ```text
-      --agent-id strings   limit fan-out to these agent ids (repeatable)
+      --agent-id strings   remote Agent to restart (required)
   -h, --help               help for apply
 ```
 
@@ -4250,7 +4320,8 @@ tiyi release check-updates [flags]
 Flags:
 
 ```text
-  -h, --help   help for check-updates
+      --agent-id string   compare the configured mirror with this Agent
+  -h, --help              help for check-updates
 ```
 
 Inherited flags:
@@ -4313,7 +4384,7 @@ Inherited flags:
 
 ## tiyi release import
 
-Import a binary release (from a tarball or a source URL)
+Import a signed archive or fetch a checked release for one Agent
 
 ```text
 tiyi release import [flags]
@@ -4322,9 +4393,11 @@ tiyi release import [flags]
 Flags:
 
 ```text
+      --agent-id string     detect target platform from this Agent
   -h, --help                help for import
       --source-url string   server-reachable URL the import path will fetch
       --tarball string      local path to a binary release tarball
+      --version string      fetch this checked release from the configured mirror
 ```
 
 Inherited flags:
@@ -4365,7 +4438,7 @@ Inherited flags:
 
 ## tiyi release rollback
 
-Roll agents back to the previous binary
+Restore this Agent’s previous verified release from the Controller cache
 
 ```text
 tiyi release rollback [flags]
@@ -4374,7 +4447,7 @@ tiyi release rollback [flags]
 Flags:
 
 ```text
-      --agent-id strings   limit rollback to these agent ids (repeatable)
+      --agent-id strings   remote Agent to restart (required)
   -h, --help               help for rollback
 ```
 
@@ -4414,7 +4487,7 @@ Inherited flags:
 
 ## tiyi release run-get
 
-Show details for a single upgrade run (including wave plan)
+Show Agent, phase, target version and upgrade outcome
 
 ```text
 tiyi release run-get <run-id> [flags]
@@ -6623,24 +6696,25 @@ Header rules Tiyi uses to identify the real client IP.
 Common shapes:
 
 ```sh
-# Sit behind Cloudflare:
-tiyi trust set --proxy 'Cloudflare CDN=<ip-list-id>' \
-    --header CF-Connecting-IP --header X-Forwarded-For
+  # Sit behind Cloudflare:
+  tiyi trust set --proxy 'Cloudflare CDN=<ip-list-id>' \
+      --header CF-Connecting-IP --header X-Forwarded-For
 
-# Sit behind one internal LB:
-tiyi trust set --proxy 'Internal LB=<ip-list-id>' --header X-Forwarded-For
+  # Sit behind one internal LB:
+  tiyi trust set --proxy 'Internal LB=<ip-list-id>' --header X-Forwarded-For
 
-# Multiple ordered hops:
-tiyi trust set --proxy 'Cloudflare CDN=<cloudflare-list-id>' \
-    --proxy 'Internal LB=<lb-list-id>' \
-    --header CF-Connecting-IP --header X-Forwarded-For
+  # Multiple ordered hops:
+  tiyi trust set --proxy 'Cloudflare CDN=<cloudflare-list-id>' \
+      --proxy 'Internal LB=<lb-list-id>' \
+      --header CF-Connecting-IP --header X-Forwarded-For
 
-# Quick fixed extraction; no topology required:
-tiyi trust set --fixed-header X-Real-IP
+  # Quick fixed extraction; no topology required:
+  tiyi trust set --fixed-header X-Real-IP
 
-# Replay any request shape to see what the data plane will return:
-tiyi trust test --peer 173.245.48.5 --header 'CF-Connecting-IP: 203.0.113.9'
+  # Replay any request shape to see what the data plane will return:
+  tiyi trust test --peer 173.245.48.5 --header 'CF-Connecting-IP: 203.0.113.9'
 ```
+
 
 Flags:
 

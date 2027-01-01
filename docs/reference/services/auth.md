@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # auth.proto — Authentication and session lifecycle
 
@@ -32,11 +32,11 @@ Schema: `tiyi.v1` · `auth.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.GetLoginOptionsRequest`
+**Request** — <a id="getloginoptionsrequest"></a>`tiyi.v1.GetLoginOptionsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetLoginOptionsResponse`
+**Response** — <a id="getloginoptionsresponse"></a>`tiyi.v1.GetLoginOptionsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.LoginRequest`
+**Request** — <a id="loginrequest"></a>`tiyi.v1.LoginRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ _No fields — send `{}`._
 | `password` | `password` | `string` | singular | — |
 | `remember` | `remember` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.LoginResponse`
+**Response** — <a id="loginresponse"></a>`tiyi.v1.LoginResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -75,13 +75,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.CompleteAuthenticationChallengeRequest`
+**Request** — <a id="completeauthenticationchallengerequest"></a>`tiyi.v1.CompleteAuthenticationChallengeRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `code` | `code` | `string` | singular | — |
 
-**Response** — `tiyi.v1.CompleteAuthenticationChallengeResponse`
+**Response** — <a id="completeauthenticationchallengeresponse"></a>`tiyi.v1.CompleteAuthenticationChallengeResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -99,11 +99,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.LogoutRequest`
+**Request** — <a id="logoutrequest"></a>`tiyi.v1.LogoutRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.LogoutResponse`
+**Response** — <a id="logoutresponse"></a>`tiyi.v1.LogoutResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -115,13 +115,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.RefreshRequest`
+**Request** — <a id="refreshrequest"></a>`tiyi.v1.RefreshRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `refresh_token` | `refreshToken` | `string` | singular | — |
 
-**Response** — `tiyi.v1.RefreshResponse`
+**Response** — <a id="refreshresponse"></a>`tiyi.v1.RefreshResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -134,11 +134,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.GetUserInfoRequest`
+**Request** — <a id="getuserinforequest"></a>`tiyi.v1.GetUserInfoRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetUserInfoResponse`
+**Response** — <a id="getuserinforesponse"></a>`tiyi.v1.GetUserInfoResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -150,11 +150,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.GetAccessCodesRequest`
+**Request** — <a id="getaccesscodesrequest"></a>`tiyi.v1.GetAccessCodesRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetAccessCodesResponse`
+**Response** — <a id="getaccesscodesresponse"></a>`tiyi.v1.GetAccessCodesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -166,14 +166,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.ChangePasswordRequest`
+**Request** — <a id="changepasswordrequest"></a>`tiyi.v1.ChangePasswordRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `current_password` | `currentPassword` | `string` | singular | — |
 | `new_password` | `newPassword` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ChangePasswordResponse`
+**Response** — <a id="changepasswordresponse"></a>`tiyi.v1.ChangePasswordResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -185,11 +185,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.GetMFAStatusRequest`
+**Request** — <a id="getmfastatusrequest"></a>`tiyi.v1.GetMFAStatusRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetMFAStatusResponse`
+**Response** — <a id="getmfastatusresponse"></a>`tiyi.v1.GetMFAStatusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -203,11 +203,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.BeginTOTPEnrollmentRequest`
+**Request** — <a id="begintotpenrollmentrequest"></a>`tiyi.v1.BeginTOTPEnrollmentRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.BeginTOTPEnrollmentResponse`
+**Response** — <a id="begintotpenrollmentresponse"></a>`tiyi.v1.BeginTOTPEnrollmentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -222,14 +222,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.ConfirmTOTPEnrollmentRequest`
+**Request** — <a id="confirmtotpenrollmentrequest"></a>`tiyi.v1.ConfirmTOTPEnrollmentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `enrollment_token` | `enrollmentToken` | `string` | singular | — |
 | `code` | `code` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ConfirmTOTPEnrollmentResponse`
+**Response** — <a id="confirmtotpenrollmentresponse"></a>`tiyi.v1.ConfirmTOTPEnrollmentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -242,13 +242,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.DisableTOTPRequest`
+**Request** — <a id="disabletotprequest"></a>`tiyi.v1.DisableTOTPRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `code` | `code` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DisableTOTPResponse`
+**Response** — <a id="disabletotpresponse"></a>`tiyi.v1.DisableTOTPResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -260,13 +260,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.RegenerateRecoveryCodesRequest`
+**Request** — <a id="regeneraterecoverycodesrequest"></a>`tiyi.v1.RegenerateRecoveryCodesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `code` | `code` | `string` | singular | — |
 
-**Response** — `tiyi.v1.RegenerateRecoveryCodesResponse`
+**Response** — <a id="regeneraterecoverycodesresponse"></a>`tiyi.v1.RegenerateRecoveryCodesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -293,33 +293,3 @@ _No fields — send `{}`._
 | `id` | `id` | `string` | singular | — |
 | `label` | `label` | `string` | singular | — |
 | `login_url` | `loginUrl` | `string` | singular | — |
-
-<a id="authservicebegintotpenrollment"></a>
-
-<a id="authservicechangepassword"></a>
-
-<a id="authservicecompleteauthenticationchallenge"></a>
-
-<a id="authserviceconfirmtotpenrollment"></a>
-
-<a id="authservicedisabletotp"></a>
-
-<a id="authservicegetaccesscodes"></a>
-
-<a id="authservicegetloginoptions"></a>
-
-<a id="authservicegetmfastatus"></a>
-
-<a id="authservicegetuserinfo"></a>
-
-<a id="authservicelogin"></a>
-
-<a id="authservicelogout"></a>
-
-<a id="authservicerefresh"></a>
-
-<a id="authserviceregeneraterecoverycodes"></a>
-
-<a id="currentuser"></a>
-
-<a id="loginprovider"></a>

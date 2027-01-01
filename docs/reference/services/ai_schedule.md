@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # ai_schedule.proto — ai_schedule
 
@@ -372,25 +372,3 @@ _No fields — send `{}`._
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `schedule` | `schedule` | [`AISchedule`](#aischedule) | singular | — |
-
-<a id="aischedule"></a>
-
-<a id="aischeduleaction"></a>
-
-<a id="aischedulechannel"></a>
-
-<a id="aischeduleeffect"></a>
-
-<a id="aischedulenotify"></a>
-
-<a id="aischeduleoccurrence"></a>
-
-<a id="aischedulerun"></a>
-
-<a id="aischedulescope"></a>
-
-<a id="aischedulespec"></a>
-
-<a id="aischeduletiming"></a>
-
-<a id="aischedulewindow"></a>

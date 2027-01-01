@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # cert.proto — Certificates and ACME/DNS providers
 
@@ -33,7 +33,7 @@ Schema: `tiyi.v1` · `cert.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`cert:read`)
 
-**Request** — `tiyi.v1.ListCertsRequest`
+**Request** — <a id="listcertsrequest"></a>`tiyi.v1.ListCertsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Schema: `tiyi.v1` · `cert.proto` · [English guide](../../en/api.md) · [中文
 | `query` | `query` | `string` | singular | — |
 | `expiring_within_days` | `expiringWithinDays` | `int32` | singular | 0 lists all. 14 and 30 match the dashboard, including overdue certificates. |
 
-**Response** — `tiyi.v1.ListCertsResponse`
+**Response** — <a id="listcertsresponse"></a>`tiyi.v1.ListCertsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -56,14 +56,14 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:read`)
 
-**Request** — `tiyi.v1.ListACMEFailuresRequest`
+**Request** — <a id="listacmefailuresrequest"></a>`tiyi.v1.ListACMEFailuresRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `query` | `query` | `string` | singular | Substring of the requested domain or linked certificate name. |
 
-**Response** — `tiyi.v1.ListACMEFailuresResponse`
+**Response** — <a id="listacmefailuresresponse"></a>`tiyi.v1.ListACMEFailuresResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -76,13 +76,13 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:read`)
 
-**Request** — `tiyi.v1.GetCertRequest`
+**Request** — <a id="getcertrequest"></a>`tiyi.v1.GetCertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetCertResponse`
+**Response** — <a id="getcertresponse"></a>`tiyi.v1.GetCertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:write`)
 
-**Request** — `tiyi.v1.UploadCertRequest`
+**Request** — <a id="uploadcertrequest"></a>`tiyi.v1.UploadCertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ Failed ACME attempts, including initial issuance without a certificate.
 | `key_pem` | `keyPem` | `bytes` | singular | _base64-encoded JSON string._ |
 | `chain_pem` | `chainPem` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.UploadCertResponse`
+**Response** — <a id="uploadcertresponse"></a>`tiyi.v1.UploadCertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -115,7 +115,7 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:issue`)
 
-**Request** — `tiyi.v1.IssueACMECertRequest`
+**Request** — <a id="issueacmecertrequest"></a>`tiyi.v1.IssueACMECertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@ Failed ACME attempts, including initial issuance without a certificate.
 | `directory_url` | `directoryUrl` | `string` | singular | directory_url overrides acme_issuer when set — used for Pebble / ZeroSSL / enterprise ACME CAs. |
 | `challenge_type` | `challengeType` | `string` | singular | challenge_type is "http-01" (default) or "dns-01". |
 
-**Response** — `tiyi.v1.IssueACMECertResponse`
+**Response** — <a id="issueacmecertresponse"></a>`tiyi.v1.IssueACMECertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -140,14 +140,14 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:issue`)
 
-**Request** — `tiyi.v1.RenewCertRequest`
+**Request** — <a id="renewcertrequest"></a>`tiyi.v1.RenewCertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `force` | `force` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.RenewCertResponse`
+**Response** — <a id="renewcertresponse"></a>`tiyi.v1.RenewCertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -159,13 +159,13 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:delete`)
 
-**Request** — `tiyi.v1.DeleteCertRequest`
+**Request** — <a id="deletecertrequest"></a>`tiyi.v1.DeleteCertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteCertResponse`
+**Response** — <a id="deletecertresponse"></a>`tiyi.v1.DeleteCertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -177,14 +177,14 @@ Failed ACME attempts, including initial issuance without a certificate.
 - **Kind** unary
 - **Auth** (`cert:export`)
 
-**Request** — `tiyi.v1.DownloadCertRequest`
+**Request** — <a id="downloadcertrequest"></a>`tiyi.v1.DownloadCertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `include_private_key` | `includePrivateKey` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.DownloadCertResponse`
+**Response** — <a id="downloadcertresponse"></a>`tiyi.v1.DownloadCertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -200,14 +200,14 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 - **Kind** unary
 - **Auth** (`cert:read`)
 
-**Request** — `tiyi.v1.ListDNSProvidersRequest`
+**Request** — <a id="listdnsprovidersrequest"></a>`tiyi.v1.ListDNSProvidersRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `status` | `status` | `string` | singular | optional filter |
 | `provider` | `provider` | `string` | singular | optional filter |
 
-**Response** — `tiyi.v1.ListDNSProvidersResponse`
+**Response** — <a id="listdnsprovidersresponse"></a>`tiyi.v1.ListDNSProvidersResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -219,13 +219,13 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 - **Kind** unary
 - **Auth** (`cert:read`)
 
-**Request** — `tiyi.v1.GetDNSProviderRequest`
+**Request** — <a id="getdnsproviderrequest"></a>`tiyi.v1.GetDNSProviderRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetDNSProviderResponse`
+**Response** — <a id="getdnsproviderresponse"></a>`tiyi.v1.GetDNSProviderResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -237,7 +237,7 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 - **Kind** unary
 - **Auth** (`cert:write`)
 
-**Request** — `tiyi.v1.CreateDNSProviderRequest`
+**Request** — <a id="creatednsproviderrequest"></a>`tiyi.v1.CreateDNSProviderRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -248,7 +248,7 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 | `propagation_seconds` | `propagationSeconds` | `int32` | singular | — |
 | `credentials_json` | `credentialsJson` | `bytes` | singular | credentials_json is the JSON-encoded driver credentials blob. It is sent base64-encoded in connect-web JSON. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.CreateDNSProviderResponse`
+**Response** — <a id="creatednsproviderresponse"></a>`tiyi.v1.CreateDNSProviderResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -260,7 +260,7 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 - **Kind** unary
 - **Auth** (`cert:write`)
 
-**Request** — `tiyi.v1.UpdateDNSProviderRequest`
+**Request** — <a id="updatednsproviderrequest"></a>`tiyi.v1.UpdateDNSProviderRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -273,7 +273,7 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 | `status` | `status` | `string` | singular | — |
 | `credentials_json` | `credentialsJson` | `bytes` | singular | credentials_json is optional — empty preserves the stored blob. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.UpdateDNSProviderResponse`
+**Response** — <a id="updatednsproviderresponse"></a>`tiyi.v1.UpdateDNSProviderResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -285,13 +285,13 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 - **Kind** unary
 - **Auth** (`cert:delete`)
 
-**Request** — `tiyi.v1.DeleteDNSProviderRequest`
+**Request** — <a id="deletednsproviderrequest"></a>`tiyi.v1.DeleteDNSProviderRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteDNSProviderResponse`
+**Response** — <a id="deletednsproviderresponse"></a>`tiyi.v1.DeleteDNSProviderResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -303,11 +303,11 @@ DNS-01 provider management (Phase C). Providers publish TXT records at _acme-cha
 - **Kind** unary
 - **Auth** (`cert:read`)
 
-**Request** — `tiyi.v1.ListDNSProviderDriversRequest`
+**Request** — <a id="listdnsproviderdriversrequest"></a>`tiyi.v1.ListDNSProviderDriversRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListDNSProviderDriversResponse`
+**Response** — <a id="listdnsproviderdriversresponse"></a>`tiyi.v1.ListDNSProviderDriversResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|

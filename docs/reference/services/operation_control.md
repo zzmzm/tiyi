@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # operation_control.proto — operation_control
 
@@ -30,14 +30,14 @@ Saved site policy and API validation requirements from one read snapshot; not a 
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read` and `policy:read`
 
-**Request** — `tiyi.v1.GetRequestInspectionRequest`
+**Request** — <a id="getrequestinspectionrequest"></a>`tiyi.v1.GetRequestInspectionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `api_asset_id` | `apiAssetId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetRequestInspectionResponse`
+**Response** — <a id="getrequestinspectionresponse"></a>`tiyi.v1.GetRequestInspectionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -71,13 +71,13 @@ Preview authored settings without depending on traffic evidence.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.PreviewBodyControlRequest`
+**Request** — <a id="previewbodycontrolrequest"></a>`tiyi.v1.PreviewBodyControlRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `draft` | `draft` | [`BodyControlDraft`](#bodycontroldraft) | singular | — |
 
-**Response** — `tiyi.v1.PreviewBodyControlResponse`
+**Response** — <a id="previewbodycontrolresponse"></a>`tiyi.v1.PreviewBodyControlResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -95,7 +95,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.ApplyBodyControlRequest`
+**Request** — <a id="applybodycontrolrequest"></a>`tiyi.v1.ApplyBodyControlRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 | `reason` | `reason` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ApplyBodyControlResponse`
+**Response** — <a id="applybodycontrolresponse"></a>`tiyi.v1.ApplyBodyControlResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.PreviewBodyChangeRequest`
+**Request** — <a id="previewbodychangerequest"></a>`tiyi.v1.PreviewBodyChangeRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 | `source_config_revision_id` | `sourceConfigRevisionId` | `string` | singular | — |
 | `approval_intent_id` | `approvalIntentId` | `string` | singular | Original authored approval of the historical effective body. |
 
-**Response** — `tiyi.v1.PreviewBodyChangeResponse`
+**Response** — <a id="previewbodychangeresponse"></a>`tiyi.v1.PreviewBodyChangeResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.ChangeBodyControlRequest`
+**Request** — <a id="changebodycontrolrequest"></a>`tiyi.v1.ChangeBodyControlRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -153,7 +153,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 | `reason` | `reason` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ChangeBodyControlResponse`
+**Response** — <a id="changebodycontrolresponse"></a>`tiyi.v1.ChangeBodyControlResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -166,7 +166,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetOperationControlStateRequest`
+**Request** — <a id="getoperationcontrolstaterequest"></a>`tiyi.v1.GetOperationControlStateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -174,7 +174,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 | `intent_id` | `intentId` | `string` | singular | Empty selects the desired intent. Non-empty reads retained site history. |
 | `config_revision_id` | `configRevisionId` | `string` | singular | Optional exact historical attempt. Requires intent_id; it cannot borrow a newer attempt's receipts or a different intent's artifact. |
 
-**Response** — `tiyi.v1.GetOperationControlStateResponse`
+**Response** — <a id="getoperationcontrolstateresponse"></a>`tiyi.v1.GetOperationControlStateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -196,14 +196,14 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ListOperationControlHistoryRequest`
+**Request** — <a id="listoperationcontrolhistoryrequest"></a>`tiyi.v1.ListOperationControlHistoryRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `before_revision` | `beforeRevision` | `int64` | singular | Exclusive site control revision; zero selects the newest 50 intents. _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.ListOperationControlHistoryResponse`
+**Response** — <a id="listoperationcontrolhistoryresponse"></a>`tiyi.v1.ListOperationControlHistoryResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -216,7 +216,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write` and `policy:write`
 
-**Request** — `tiyi.v1.ReplaceOperationControlsRequest`
+**Request** — <a id="replaceoperationcontrolsrequest"></a>`tiyi.v1.ReplaceOperationControlsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -226,7 +226,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 | `reason` | `reason` | `string` | singular | — |
 | `snapshot_json` | `snapshotJson` | `bytes` | singular | Complete reference-only snapshot, including explicit removals. Populated body/schema slots remain unsupported until their separate runtime gates. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.ReplaceOperationControlsResponse`
+**Response** — <a id="replaceoperationcontrolsresponse"></a>`tiyi.v1.ReplaceOperationControlsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -239,7 +239,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write` and `policy:write`
 
-**Request** — `tiyi.v1.RollbackOperationControlsRequest`
+**Request** — <a id="rollbackoperationcontrolsrequest"></a>`tiyi.v1.RollbackOperationControlsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -250,7 +250,7 @@ Enforcing changes additionally require api_inventory:block and policy:write.
 | `source_intent_id` | `sourceIntentId` | `string` | singular | — |
 | `source_config_revision_id` | `sourceConfigRevisionId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.RollbackOperationControlsResponse`
+**Response** — <a id="rollbackoperationcontrolsresponse"></a>`tiyi.v1.RollbackOperationControlsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -409,43 +409,3 @@ Immutable reviewed target identity; unrelated tenant and bootstrap nodes do not 
 | `status` | `status` | `string` | singular | — |
 | `superseded_by_revision_id` | `supersededByRevisionId` | `string` | singular | — |
 | `applied_at` | `appliedAt` | `string` | singular | — |
-
-<a id="bodychangeapproval"></a>
-
-<a id="bodycontrolapproval"></a>
-
-<a id="bodycontroldraft"></a>
-
-<a id="operationcontrolattempt"></a>
-
-<a id="operationcontrolhistoryitem"></a>
-
-<a id="operationcontrolintent"></a>
-
-<a id="operationcontrolmanifestentry"></a>
-
-<a id="operationcontrolrequiredtarget"></a>
-
-<a id="operationcontrolreview"></a>
-
-<a id="operationcontrolserviceapplybodycontrol"></a>
-
-<a id="operationcontrolservicechangebodycontrol"></a>
-
-<a id="operationcontrolservicegetoperationcontrolstate"></a>
-
-<a id="operationcontrolservicegetrequestinspection"></a>
-
-<a id="operationcontrolservicelistoperationcontrolhistory"></a>
-
-<a id="operationcontrolservicepreviewbodychange"></a>
-
-<a id="operationcontrolservicepreviewbodycontrol"></a>
-
-<a id="operationcontrolservicereplaceoperationcontrols"></a>
-
-<a id="operationcontrolservicerollbackoperationcontrols"></a>
-
-<a id="operationcontroltarget"></a>
-
-<a id="previewbodychangerequest"></a>

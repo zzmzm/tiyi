@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # alert.proto — Alerting: rules, channels, alerts, silences
 
@@ -46,7 +46,7 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.ListAlertsRequest`
+**Request** — <a id="listalertsrequest"></a>`tiyi.v1.ListAlertsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 | `start` | `start` | `google.protobuf.Timestamp` | singular | Filters occurrence opening time in [start, end). _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `end` | `end` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 
-**Response** — `tiyi.v1.ListAlertsResponse`
+**Response** — <a id="listalertsresponse"></a>`tiyi.v1.ListAlertsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -73,13 +73,13 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.GetAlertRequest`
+**Request** — <a id="getalertrequest"></a>`tiyi.v1.GetAlertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAlertResponse`
+**Response** — <a id="getalertresponse"></a>`tiyi.v1.GetAlertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -91,14 +91,14 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:ack`)
 
-**Request** — `tiyi.v1.AckAlertRequest`
+**Request** — <a id="ackalertrequest"></a>`tiyi.v1.AckAlertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `note` | `note` | `string` | singular | — |
 
-**Response** — `tiyi.v1.AckAlertResponse`
+**Response** — <a id="ackalertresponse"></a>`tiyi.v1.AckAlertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -110,14 +110,14 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:resolve`)
 
-**Request** — `tiyi.v1.ResolveAlertRequest`
+**Request** — <a id="resolvealertrequest"></a>`tiyi.v1.ResolveAlertRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `note` | `note` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ResolveAlertResponse`
+**Response** — <a id="resolvealertresponse"></a>`tiyi.v1.ResolveAlertResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -129,13 +129,13 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.ListAlertRulesRequest`
+**Request** — <a id="listalertrulesrequest"></a>`tiyi.v1.ListAlertRulesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListAlertRulesResponse`
+**Response** — <a id="listalertrulesresponse"></a>`tiyi.v1.ListAlertRulesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -148,13 +148,13 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.GetAlertRuleRequest`
+**Request** — <a id="getalertrulerequest"></a>`tiyi.v1.GetAlertRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAlertRuleResponse`
+**Response** — <a id="getalertruleresponse"></a>`tiyi.v1.GetAlertRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -166,14 +166,14 @@ Schema: `tiyi.v1` · `alert.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.UpsertAlertRuleRequest`
+**Request** — <a id="upsertalertrulerequest"></a>`tiyi.v1.UpsertAlertRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule` | `rule` | [`AlertRule`](#alertrule) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpsertAlertRuleResponse`
+**Response** — <a id="upsertalertruleresponse"></a>`tiyi.v1.UpsertAlertRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -187,7 +187,7 @@ Replays an unsaved security-threshold condition against immutable facts from the
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.ReplayAlertRuleRequest`
+**Request** — <a id="replayalertrulerequest"></a>`tiyi.v1.ReplayAlertRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -212,13 +212,13 @@ Replays an unsaved security-threshold condition against immutable facts from the
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.DeleteAlertRuleRequest`
+**Request** — <a id="deletealertrulerequest"></a>`tiyi.v1.DeleteAlertRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteAlertRuleResponse`
+**Response** — <a id="deletealertruleresponse"></a>`tiyi.v1.DeleteAlertRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -230,11 +230,11 @@ Replays an unsaved security-threshold condition against immutable facts from the
 - **Kind** unary
 - **Auth** `system:write` and `alert:write`
 
-**Request** — `tiyi.v1.ListChatBotsRequest`
+**Request** — <a id="listchatbotsrequest"></a>`tiyi.v1.ListChatBotsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListChatBotsResponse`
+**Response** — <a id="listchatbotsresponse"></a>`tiyi.v1.ListChatBotsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -246,7 +246,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** `system:write` and `alert:write`
 
-**Request** — `tiyi.v1.SaveChatBotRequest`
+**Request** — <a id="savechatbotrequest"></a>`tiyi.v1.SaveChatBotRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -254,7 +254,7 @@ _No fields — send `{}`._
 | `secret` | `secret` | `string` | singular | Write only. Omit to retain the existing credential. |
 | `socket_token` | `socketToken` | `string` | singular | Write-only app-level token for Slack Socket Mode. |
 
-**Response** — `tiyi.v1.SaveChatBotResponse`
+**Response** — <a id="savechatbotresponse"></a>`tiyi.v1.SaveChatBotResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -266,13 +266,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** `system:write` and `alert:write`
 
-**Request** — `tiyi.v1.DeleteChatBotRequest`
+**Request** — <a id="deletechatbotrequest"></a>`tiyi.v1.DeleteChatBotRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteChatBotResponse`
+**Response** — <a id="deletechatbotresponse"></a>`tiyi.v1.DeleteChatBotResponse`
 
 _No fields — send `{}`._
 
@@ -282,11 +282,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.ListChatIdentitiesRequest`
+**Request** — <a id="listchatidentitiesrequest"></a>`tiyi.v1.ListChatIdentitiesRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListChatIdentitiesResponse`
+**Response** — <a id="listchatidentitiesresponse"></a>`tiyi.v1.ListChatIdentitiesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -298,7 +298,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.BindChatIdentityRequest`
+**Request** — <a id="bindchatidentityrequest"></a>`tiyi.v1.BindChatIdentityRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -307,7 +307,7 @@ _No fields — send `{}`._
 | `expected_account` | `expectedAccount` | `string` | singular | — |
 | `allow_operations` | `allowOperations` | `bool` | singular | Only honored at confirmation. Existing and default pairings stay read-only. |
 
-**Response** — `tiyi.v1.BindChatIdentityResponse`
+**Response** — <a id="bindchatidentityresponse"></a>`tiyi.v1.BindChatIdentityResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -319,13 +319,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.UnbindChatIdentityRequest`
+**Request** — <a id="unbindchatidentityrequest"></a>`tiyi.v1.UnbindChatIdentityRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `bot_id` | `botId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.UnbindChatIdentityResponse`
+**Response** — <a id="unbindchatidentityresponse"></a>`tiyi.v1.UnbindChatIdentityResponse`
 
 _No fields — send `{}`._
 
@@ -335,14 +335,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.ListAlertChannelsRequest`
+**Request** — <a id="listalertchannelsrequest"></a>`tiyi.v1.ListAlertChannelsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `for_schedule` | `forSchedule` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.ListAlertChannelsResponse`
+**Response** — <a id="listalertchannelsresponse"></a>`tiyi.v1.ListAlertChannelsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -355,13 +355,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.GetAlertChannelRequest`
+**Request** — <a id="getalertchannelrequest"></a>`tiyi.v1.GetAlertChannelRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAlertChannelResponse`
+**Response** — <a id="getalertchannelresponse"></a>`tiyi.v1.GetAlertChannelResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -373,14 +373,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.UpsertAlertChannelRequest`
+**Request** — <a id="upsertalertchannelrequest"></a>`tiyi.v1.UpsertAlertChannelRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `channel` | `channel` | [`AlertChannel`](#alertchannel) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpsertAlertChannelResponse`
+**Response** — <a id="upsertalertchannelresponse"></a>`tiyi.v1.UpsertAlertChannelResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -392,13 +392,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.DeleteAlertChannelRequest`
+**Request** — <a id="deletealertchannelrequest"></a>`tiyi.v1.DeleteAlertChannelRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteAlertChannelResponse`
+**Response** — <a id="deletealertchannelresponse"></a>`tiyi.v1.DeleteAlertChannelResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -410,13 +410,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.TestAlertChannelRequest`
+**Request** — <a id="testalertchannelrequest"></a>`tiyi.v1.TestAlertChannelRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `channel` | `channel` | [`AlertChannel`](#alertchannel) | singular | — |
 
-**Response** — `tiyi.v1.TestAlertChannelResponse`
+**Response** — <a id="testalertchannelresponse"></a>`tiyi.v1.TestAlertChannelResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -431,7 +431,7 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.PreviewAlertRuleNotificationRequest`
+**Request** — <a id="previewalertrulenotificationrequest"></a>`tiyi.v1.PreviewAlertRuleNotificationRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -439,7 +439,7 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 | `channel_id` | `channelId` | `string` | singular | A saved destination in the authenticated tenant. No secrets are hydrated. |
 | `lifecycle_event` | `lifecycleEvent` | `string` | singular | — |
 
-**Response** — `tiyi.v1.PreviewAlertRuleNotificationResponse`
+**Response** — <a id="previewalertrulenotificationresponse"></a>`tiyi.v1.PreviewAlertRuleNotificationResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -455,14 +455,14 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.ApplyAlertChannelToRulesRequest`
+**Request** — <a id="applyalertchanneltorulesrequest"></a>`tiyi.v1.ApplyAlertChannelToRulesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `channel_id` | `channelId` | `string` | singular | — |
 | `rule_ids` | `ruleIds` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.ApplyAlertChannelToRulesResponse`
+**Response** — <a id="applyalertchanneltorulesresponse"></a>`tiyi.v1.ApplyAlertChannelToRulesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -476,13 +476,13 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.ListAlertNotesRequest`
+**Request** — <a id="listalertnotesrequest"></a>`tiyi.v1.ListAlertNotesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `alert_id` | `alertId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListAlertNotesResponse`
+**Response** — <a id="listalertnotesresponse"></a>`tiyi.v1.ListAlertNotesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -494,14 +494,14 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:read`)
 
-**Request** — `tiyi.v1.ListAlertSilencesRequest`
+**Request** — <a id="listalertsilencesrequest"></a>`tiyi.v1.ListAlertSilencesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `active_only` | `activeOnly` | `bool` | singular | — |
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListAlertSilencesResponse`
+**Response** — <a id="listalertsilencesresponse"></a>`tiyi.v1.ListAlertSilencesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -514,7 +514,7 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.CreateAlertSilenceRequest`
+**Request** — <a id="createalertsilencerequest"></a>`tiyi.v1.CreateAlertSilenceRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -523,7 +523,7 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 | `ends_at` | `endsAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `reason` | `reason` | `string` | singular | — |
 
-**Response** — `tiyi.v1.CreateAlertSilenceResponse`
+**Response** — <a id="createalertsilenceresponse"></a>`tiyi.v1.CreateAlertSilenceResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -535,13 +535,13 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.DeleteAlertSilenceRequest`
+**Request** — <a id="deletealertsilencerequest"></a>`tiyi.v1.DeleteAlertSilenceRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteAlertSilenceResponse`
+**Response** — <a id="deletealertsilenceresponse"></a>`tiyi.v1.DeleteAlertSilenceResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -553,13 +553,13 @@ Renders an unsaved rule for a saved destination and lifecycle event, without del
 - **Kind** unary
 - **Auth** (`alert:write`)
 
-**Request** — `tiyi.v1.PreviewAlertSilenceRequest`
+**Request** — <a id="previewalertsilencerequest"></a>`tiyi.v1.PreviewAlertSilenceRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `matchers` | `matchers` | map&lt;`string`, `string`&gt; | map | — |
 
-**Response** — `tiyi.v1.PreviewAlertSilenceResponse`
+**Response** — <a id="previewalertsilenceresponse"></a>`tiyi.v1.PreviewAlertSilenceResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|

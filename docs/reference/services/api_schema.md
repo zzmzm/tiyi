@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # api_schema.proto — api_schema
 
@@ -48,13 +48,13 @@ Saved request-validation modes and compiler capabilities for the current catalog
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetSchemaValidationRequest`
+**Request** — <a id="getschemavalidationrequest"></a>`tiyi.v1.GetSchemaValidationRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSchemaValidationResponse`
+**Response** — <a id="getschemavalidationresponse"></a>`tiyi.v1.GetSchemaValidationResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ Prepares adding/removing an observed endpoint in the current API catalog. No con
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageApiCatalogChangeRequest`
+**Request** — <a id="stageapicatalogchangerequest"></a>`tiyi.v1.StageApiCatalogChangeRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Prepares adding/removing an observed endpoint in the current API catalog. No con
 | `action` | `action` | `string` | singular | add or remove; endpoint identity is derived from the retained asset. |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StageApiCatalogChangeResponse`
+**Response** — <a id="stageapicatalogchangeresponse"></a>`tiyi.v1.StageApiCatalogChangeResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Prepares adding/removing an observed endpoint in the current API catalog. No con
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetSchemaLearningRequest`
+**Request** — <a id="getschemalearningrequest"></a>`tiyi.v1.GetSchemaLearningRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ Prepares adding/removing an observed endpoint in the current API catalog. No con
 | `asset_id` | `assetId` | `string` | singular | — |
 | `current_only` | `currentOnly` | `bool` | singular | Return the current field observations without loading saved drafts. |
 
-**Response** — `tiyi.v1.GetSchemaLearningResponse`
+**Response** — <a id="getschemalearningresponse"></a>`tiyi.v1.GetSchemaLearningResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.ChangeSchemaLearningRequest`
+**Request** — <a id="changeschemalearningrequest"></a>`tiyi.v1.ChangeSchemaLearningRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 | `expected_revision` | `expectedRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ChangeSchemaLearningResponse`
+**Response** — <a id="changeschemalearningresponse"></a>`tiyi.v1.ChangeSchemaLearningResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -139,14 +139,14 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.SnapshotSchemaLearningRequest`
+**Request** — <a id="snapshotschemalearningrequest"></a>`tiyi.v1.SnapshotSchemaLearningRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `asset_id` | `assetId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.SnapshotSchemaLearningResponse`
+**Response** — <a id="snapshotschemalearningresponse"></a>`tiyi.v1.SnapshotSchemaLearningResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageLearnedDocumentRequest`
+**Request** — <a id="stagelearneddocumentrequest"></a>`tiyi.v1.StageLearnedDocumentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -169,7 +169,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 | `request_schema_json` | `requestSchemaJson` | `bytes` | singular | Optional edited JSON body schema when establishing an unlisted operation. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.StageLearnedDocumentResponse`
+**Response** — <a id="stagelearneddocumentresponse"></a>`tiyi.v1.StageLearnedDocumentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ExportLearnedDocumentRequest`
+**Request** — <a id="exportlearneddocumentrequest"></a>`tiyi.v1.ExportLearnedDocumentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -189,7 +189,7 @@ Enabling authorizes bounded field-name collection. Purge also stops it.
 | `asset_id` | `assetId` | `string` | singular | — |
 | `revision_id` | `revisionId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ExportLearnedDocumentResponse`
+**Response** — <a id="exportlearneddocumentresponse"></a>`tiyi.v1.ExportLearnedDocumentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -203,7 +203,7 @@ Request previews remain available when detection is disabled.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetApiRequestDocumentRequest`
+**Request** — <a id="getapirequestdocumentrequest"></a>`tiyi.v1.GetApiRequestDocumentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -211,7 +211,7 @@ Request previews remain available when detection is disabled.
 | `contract_id` | `contractId` | `string` | singular | — |
 | `operation_key` | `operationKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetApiRequestDocumentResponse`
+**Response** — <a id="getapirequestdocumentresponse"></a>`tiyi.v1.GetApiRequestDocumentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageApiRequestDocumentRequest`
+**Request** — <a id="stageapirequestdocumentrequest"></a>`tiyi.v1.StageApiRequestDocumentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -240,7 +240,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `expected_draft_source_id` | `expectedDraftSourceId` | `string` | singular | — |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StageApiRequestDocumentResponse`
+**Response** — <a id="stageapirequestdocumentresponse"></a>`tiyi.v1.StageApiRequestDocumentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -252,7 +252,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageSchemaSourceRequest`
+**Request** — <a id="stageschemasourcerequest"></a>`tiyi.v1.StageSchemaSourceRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -262,7 +262,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `source` | `source` | `bytes` | singular | _base64-encoded JSON string._ |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StageSchemaSourceResponse`
+**Response** — <a id="stageschemasourceresponse"></a>`tiyi.v1.StageSchemaSourceResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -274,13 +274,13 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ListSchemaSourcesRequest`
+**Request** — <a id="listschemasourcesrequest"></a>`tiyi.v1.ListSchemaSourcesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListSchemaSourcesResponse`
+**Response** — <a id="listschemasourcesresponse"></a>`tiyi.v1.ListSchemaSourcesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -294,14 +294,14 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.GetSchemaSourceRequest`
+**Request** — <a id="getschemasourcerequest"></a>`tiyi.v1.GetSchemaSourceRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `source_id` | `sourceId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSchemaSourceResponse`
+**Response** — <a id="getschemasourceresponse"></a>`tiyi.v1.GetSchemaSourceResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -314,7 +314,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ListApiDocumentReportsRequest`
+**Request** — <a id="listapidocumentreportsrequest"></a>`tiyi.v1.ListApiDocumentReportsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -322,7 +322,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `source_id` | `sourceId` | `string` | singular | — |
 | `before_id` | `beforeId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListApiDocumentReportsResponse`
+**Response** — <a id="listapidocumentreportsresponse"></a>`tiyi.v1.ListApiDocumentReportsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -335,7 +335,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetApiDocumentReportRequest`
+**Request** — <a id="getapidocumentreportrequest"></a>`tiyi.v1.GetApiDocumentReportRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -345,7 +345,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `offset` | `offset` | `uint32` | singular | — |
 | `page_size` | `pageSize` | `uint32` | singular | 1..100; zero uses 100. |
 
-**Response** — `tiyi.v1.GetApiDocumentReportResponse`
+**Response** — <a id="getapidocumentreportresponse"></a>`tiyi.v1.GetApiDocumentReportResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -366,7 +366,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageSchemaProfileRequest`
+**Request** — <a id="stageschemaprofilerequest"></a>`tiyi.v1.StageSchemaProfileRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -375,7 +375,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `mappings` | `mappings` | [`SchemaMapping`](#schemamapping) | repeated | — |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StageSchemaProfileResponse`
+**Response** — <a id="stageschemaprofileresponse"></a>`tiyi.v1.StageSchemaProfileResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -390,7 +390,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ListSchemaProfilesRequest`
+**Request** — <a id="listschemaprofilesrequest"></a>`tiyi.v1.ListSchemaProfilesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -398,7 +398,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `source_id` | `sourceId` | `string` | singular | Optional source filter; zero before_revision starts at the newest row. |
 | `before_revision` | `beforeRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.ListSchemaProfilesResponse`
+**Response** — <a id="listschemaprofilesresponse"></a>`tiyi.v1.ListSchemaProfilesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -411,14 +411,14 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetSchemaProfileRequest`
+**Request** — <a id="getschemaprofilerequest"></a>`tiyi.v1.GetSchemaProfileRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `profile_id` | `profileId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSchemaProfileResponse`
+**Response** — <a id="getschemaprofileresponse"></a>`tiyi.v1.GetSchemaProfileResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -431,7 +431,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.PreviewApiDeclarationRequest`
+**Request** — <a id="previewapideclarationrequest"></a>`tiyi.v1.PreviewApiDeclarationRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -439,7 +439,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `source_id` | `sourceId` | `string` | singular | — |
 | `mappings` | `mappings` | [`SchemaMapping`](#schemamapping) | repeated | — |
 
-**Response** — `tiyi.v1.PreviewApiDeclarationResponse`
+**Response** — <a id="previewapideclarationresponse"></a>`tiyi.v1.PreviewApiDeclarationResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -456,7 +456,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageApiDeclarationRequest`
+**Request** — <a id="stageapideclarationrequest"></a>`tiyi.v1.StageApiDeclarationRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -469,7 +469,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `coverage` | `coverage` | [`SchemaCoverageDecision`](#schemacoveragedecision) | repeated | — |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StageApiDeclarationResponse`
+**Response** — <a id="stageapideclarationresponse"></a>`tiyi.v1.StageApiDeclarationResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -481,14 +481,14 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ListSchemaContractsRequest`
+**Request** — <a id="listschemacontractsrequest"></a>`tiyi.v1.ListSchemaContractsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `before_revision` | `beforeRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.ListSchemaContractsResponse`
+**Response** — <a id="listschemacontractsresponse"></a>`tiyi.v1.ListSchemaContractsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -501,14 +501,14 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetSchemaContractRequest`
+**Request** — <a id="getschemacontractrequest"></a>`tiyi.v1.GetSchemaContractRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `contract_id` | `contractId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSchemaContractResponse`
+**Response** — <a id="getschemacontractresponse"></a>`tiyi.v1.GetSchemaContractResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -522,7 +522,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.PreviewSchemaControlRequest`
+**Request** — <a id="previewschemacontrolrequest"></a>`tiyi.v1.PreviewSchemaControlRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -534,7 +534,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `source_config_revision_id` | `sourceConfigRevisionId` | `string` | singular | — |
 | `binding_id` | `bindingId` | `string` | singular | Empty explicitly selects declaration-only publication. |
 
-**Response** — `tiyi.v1.PreviewSchemaControlResponse`
+**Response** — <a id="previewschemacontrolresponse"></a>`tiyi.v1.PreviewSchemaControlResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -550,7 +550,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write` and `policy:write`
 
-**Request** — `tiyi.v1.ChangeSchemaControlRequest`
+**Request** — <a id="changeschemacontrolrequest"></a>`tiyi.v1.ChangeSchemaControlRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -562,7 +562,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `type_only_acknowledged` | `typeOnlyAcknowledged` | `bool` | singular | Phase 2 is type-only detection and cannot approve enforcement. |
 | `accept_partial` | `acceptPartial` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.ChangeSchemaControlResponse`
+**Response** — <a id="changeschemacontrolresponse"></a>`tiyi.v1.ChangeSchemaControlResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -575,7 +575,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `api_inventory:write` and `site:write`
 
-**Request** — `tiyi.v1.StageSchemaBindingsRequest`
+**Request** — <a id="stageschemabindingsrequest"></a>`tiyi.v1.StageSchemaBindingsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -587,7 +587,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `accept_partial` | `acceptPartial` | `bool` | singular | — |
 | `idempotency_key` | `idempotencyKey` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StageSchemaBindingsResponse`
+**Response** — <a id="stageschemabindingsresponse"></a>`tiyi.v1.StageSchemaBindingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -599,14 +599,14 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetSchemaBindingsRequest`
+**Request** — <a id="getschemabindingsrequest"></a>`tiyi.v1.GetSchemaBindingsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `binding_id` | `bindingId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSchemaBindingsResponse`
+**Response** — <a id="getschemabindingsresponse"></a>`tiyi.v1.GetSchemaBindingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -619,7 +619,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.ListSchemaBindingsRequest`
+**Request** — <a id="listschemabindingsrequest"></a>`tiyi.v1.ListSchemaBindingsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -627,7 +627,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `declaration_id` | `declarationId` | `string` | singular | — |
 | `before_id` | `beforeId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListSchemaBindingsResponse`
+**Response** — <a id="listschemabindingsresponse"></a>`tiyi.v1.ListSchemaBindingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -640,7 +640,7 @@ Saves an immutable document draft; never activates detection or routing.
 - **Kind** unary
 - **Auth** `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.GetSchemaDetectionRequest`
+**Request** — <a id="getschemadetectionrequest"></a>`tiyi.v1.GetSchemaDetectionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -657,7 +657,7 @@ Saves an immutable document draft; never activates detection or routing.
 | `binding_id` | `bindingId` | `string` | singular | Optional immutable binding selection; empty uses the current binding. |
 | `lookback_seconds` | `lookbackSeconds` | `uint32` | singular | Initial automatic query: 3600 (1h), 86400 (24h), or 604800 (7d). Mutually exclusive with window_start/window_end. The server aligns the end to the latest completed 10-second interval and clips the start to its retained UTC days. Offset must be zero and details are not allowed. Pagination and details use the returned query_start/query_end instead. |
 
-**Response** — `tiyi.v1.GetSchemaDetectionResponse`
+**Response** — <a id="getschemadetectionresponse"></a>`tiyi.v1.GetSchemaDetectionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -798,77 +798,3 @@ Immutable upload provenance. This resource is staged, never evidence that a prof
 | `learned_revision_id` | `learnedRevisionId` | `string` | singular | — |
 | `learned_sha256` | `learnedSha256` | `string` | singular | — |
 | `learned_mappings_json` | `learnedMappingsJson` | `bytes` | singular | _base64-encoded JSON string._ |
-
-<a id="apidocumentreportmetadata"></a>
-
-<a id="apischemaservicechangeschemacontrol"></a>
-
-<a id="apischemaservicechangeschemalearning"></a>
-
-<a id="apischemaserviceexportlearneddocument"></a>
-
-<a id="apischemaservicegetapidocumentreport"></a>
-
-<a id="apischemaservicegetapirequestdocument"></a>
-
-<a id="apischemaservicegetschemabindings"></a>
-
-<a id="apischemaservicegetschemacontract"></a>
-
-<a id="apischemaservicegetschemadetection"></a>
-
-<a id="apischemaservicegetschemalearning"></a>
-
-<a id="apischemaservicegetschemaprofile"></a>
-
-<a id="apischemaservicegetschemasource"></a>
-
-<a id="apischemaservicegetschemavalidation"></a>
-
-<a id="apischemaservicelistapidocumentreports"></a>
-
-<a id="apischemaservicelistschemabindings"></a>
-
-<a id="apischemaservicelistschemacontracts"></a>
-
-<a id="apischemaservicelistschemaprofiles"></a>
-
-<a id="apischemaservicelistschemasources"></a>
-
-<a id="apischemaservicepreviewapideclaration"></a>
-
-<a id="apischemaservicepreviewschemacontrol"></a>
-
-<a id="apischemaservicesnapshotschemalearning"></a>
-
-<a id="apischemaservicestageapicatalogchange"></a>
-
-<a id="apischemaservicestageapideclaration"></a>
-
-<a id="apischemaservicestageapirequestdocument"></a>
-
-<a id="apischemaservicestagelearneddocument"></a>
-
-<a id="apischemaservicestageschemabindings"></a>
-
-<a id="apischemaservicestageschemaprofile"></a>
-
-<a id="apischemaservicestageschemasource"></a>
-
-<a id="previewschemacontrolrequest"></a>
-
-<a id="schemabindings"></a>
-
-<a id="schemacontract"></a>
-
-<a id="schemacontrolapproval"></a>
-
-<a id="schemacoveragedecision"></a>
-
-<a id="schemamapping"></a>
-
-<a id="schemaprofile"></a>
-
-<a id="schemareconciliationdecision"></a>
-
-<a id="schemasource"></a>

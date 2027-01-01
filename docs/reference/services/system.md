@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # system.proto — System settings, health, dashboards, updates, and declarative apply
 
@@ -25,6 +25,7 @@ Schema: `tiyi.v1` · `system.proto` · [English guide](../../en/api.md) · [中�
 | [`ListBinaryReleases`](#systemservicelistbinaryreleases) | unary | (`system:update:read`) |
 | [`GetBinaryRelease`](#systemservicegetbinaryrelease) | unary | (`system:update:read`) |
 | [`ImportBinaryRelease`](#systemserviceimportbinaryrelease) | unary | (`system:update:write`) |
+| [`ImportBinaryReleaseStream`](#systemserviceimportbinaryreleasestream) | client stream | (`system:update:write`) |
 | [`DeleteBinaryRelease`](#systemservicedeletebinaryrelease) | unary | (`system:update:write`) |
 | [`ApplyBinaryRelease`](#systemserviceapplybinaryrelease) | unary | (`system:update:apply`) |
 | [`RollbackBinaryRelease`](#systemservicerollbackbinaryrelease) | unary | (`system:update:apply`) |
@@ -52,11 +53,11 @@ Schema: `tiyi.v1` · `system.proto` · [English guide](../../en/api.md) · [中�
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.HealthRequest`
+**Request** — <a id="healthrequest"></a>`tiyi.v1.HealthRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.HealthResponse`
+**Response** — <a id="healthresponse"></a>`tiyi.v1.HealthResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -76,11 +77,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.VersionRequest`
+**Request** — <a id="versionrequest"></a>`tiyi.v1.VersionRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.VersionResponse`
+**Response** — <a id="versionresponse"></a>`tiyi.v1.VersionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -93,11 +94,11 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.GetSystemSettingsRequest`
+**Request** — <a id="getsystemsettingsrequest"></a>`tiyi.v1.GetSystemSettingsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetSystemSettingsResponse`
+**Response** — <a id="getsystemsettingsresponse"></a>`tiyi.v1.GetSystemSettingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -109,13 +110,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.UpdateSystemSettingsRequest`
+**Request** — <a id="updatesystemsettingsrequest"></a>`tiyi.v1.UpdateSystemSettingsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `values` | `values` | `google.protobuf.Struct` | singular | _free-form JSON object._ |
 
-**Response** — `tiyi.v1.UpdateSystemSettingsResponse`
+**Response** — <a id="updatesystemsettingsresponse"></a>`tiyi.v1.UpdateSystemSettingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -131,13 +132,13 @@ LICENSE-GATE
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.ImportLicenseRequest`
+**Request** — <a id="importlicenserequest"></a>`tiyi.v1.ImportLicenseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `license` | `license` | `bytes` | singular | raw bytes of the signed license file. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.ImportLicenseResponse`
+**Response** — <a id="importlicenseresponse"></a>`tiyi.v1.ImportLicenseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -149,11 +150,11 @@ LICENSE-GATE
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetDashboardStatsRequest`
+**Request** — <a id="getdashboardstatsrequest"></a>`tiyi.v1.GetDashboardStatsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetDashboardStatsResponse`
+**Response** — <a id="getdashboardstatsresponse"></a>`tiyi.v1.GetDashboardStatsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -167,7 +168,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** `site:read` and `telemetry:read`
 
-**Request** — `tiyi.v1.GetDashboardOverviewRequest`
+**Request** — <a id="getdashboardoverviewrequest"></a>`tiyi.v1.GetDashboardOverviewRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -176,7 +177,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 | `site_id` | `siteId` | `string` | singular | — |
 | `top_k_limit` | `topKLimit` | `int32` | singular | Applies to every ranking. The server defaults to 10 and caps at 100. |
 
-**Response** — `tiyi.v1.GetDashboardOverviewResponse`
+**Response** — <a id="getdashboardoverviewresponse"></a>`tiyi.v1.GetDashboardOverviewResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -210,7 +211,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetTrafficTimeseriesRequest`
+**Request** — <a id="gettraffictimeseriesrequest"></a>`tiyi.v1.GetTrafficTimeseriesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -218,7 +219,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 | `bucket_size` | `bucketSize` | `string` | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetTrafficTimeseriesResponse`
+**Response** — <a id="gettraffictimeseriesresponse"></a>`tiyi.v1.GetTrafficTimeseriesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -230,7 +231,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetAttackDistributionRequest`
+**Request** — <a id="getattackdistributionrequest"></a>`tiyi.v1.GetAttackDistributionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -238,7 +239,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 | `limit` | `limit` | `int32` | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAttackDistributionResponse`
+**Response** — <a id="getattackdistributionresponse"></a>`tiyi.v1.GetAttackDistributionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -250,7 +251,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetTopAttackersRequest`
+**Request** — <a id="gettopattackersrequest"></a>`tiyi.v1.GetTopAttackersRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -258,7 +259,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 | `limit` | `limit` | `int32` | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetTopAttackersResponse`
+**Response** — <a id="gettopattackersresponse"></a>`tiyi.v1.GetTopAttackersResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -270,13 +271,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:apply`)
 
-**Request** — `tiyi.v1.PreviewApplyRequest`
+**Request** — <a id="previewapplyrequest"></a>`tiyi.v1.PreviewApplyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `manifest_yaml` | `manifestYaml` | `bytes` | singular | _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.PreviewApplyResponse`
+**Response** — <a id="previewapplyresponse"></a>`tiyi.v1.PreviewApplyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -289,7 +290,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:apply`)
 
-**Request** — `tiyi.v1.ApplyRequest`
+**Request** — <a id="applyrequest"></a>`tiyi.v1.ApplyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -297,12 +298,15 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 | `dry_run` | `dryRun` | `bool` | singular | — |
 | `review_token` | `reviewToken` | `string` | singular | Optional for older callers; the console sends its last preview token. |
 
-**Response** — `tiyi.v1.ApplyResponse`
+**Response** — <a id="applyresponse"></a>`tiyi.v1.ApplyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `plan` | `plan` | [`ApplyPlan`](#applyplan) | singular | — |
 | `results` | `results` | [`MutationResult`](common.md#mutationresult) | repeated | — |
+| `application_failed` | `applicationFailed` | `bool` | singular | Resources were saved. These fields describe the local apply attempt. |
+| `application_skipped` | `applicationSkipped` | `bool` | singular | — |
+| `application_error` | `applicationError` | `string` | singular | — |
 
 ### SystemService.ListBinaryReleases
 
@@ -310,18 +314,24 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.ListBinaryReleasesRequest`
+**Request** — <a id="listbinaryreleasesrequest"></a>`tiyi.v1.ListBinaryReleasesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
+| `agent_id` | `agentId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListBinaryReleasesResponse`
+**Response** — <a id="listbinaryreleasesresponse"></a>`tiyi.v1.ListBinaryReleasesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `items` | `items` | [`BinaryRelease`](#binaryrelease) | repeated | — |
 | `page` | `page` | [`PageResponse`](common.md#pageresponse) | singular | — |
+| `current_version` | `currentVersion` | `string` | singular | — |
+| `blocker` | `blocker` | `string` | singular | — |
+| `last_run` | `lastRun` | [`UpgradeRun`](#upgraderun) | singular | — |
+| `assigned_sites` | `assignedSites` | `string` | repeated | — |
+| `rollback_version` | `rollbackVersion` | `string` | singular | — |
 
 ### SystemService.GetBinaryRelease
 
@@ -329,13 +339,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.GetBinaryReleaseRequest`
+**Request** — <a id="getbinaryreleaserequest"></a>`tiyi.v1.GetBinaryReleaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetBinaryReleaseResponse`
+**Response** — <a id="getbinaryreleaseresponse"></a>`tiyi.v1.GetBinaryReleaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -347,14 +357,34 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.ImportBinaryReleaseRequest`
+**Request** — <a id="importbinaryreleaserequest"></a>`tiyi.v1.ImportBinaryReleaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `tarball` | `tarball` | `bytes` | singular | _base64-encoded JSON string._ |
 | `source_url` | `sourceUrl` | `string` | singular | — |
+| `agent_id` | `agentId` | `string` | singular | Fetch a pinned public release for this Agent from the configured mirror. |
+| `version` | `version` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ImportBinaryReleaseResponse`
+**Response** — <a id="importbinaryreleaseresponse"></a>`tiyi.v1.ImportBinaryReleaseResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `release` | `release` | [`BinaryRelease`](#binaryrelease) | singular | — |
+
+### SystemService.ImportBinaryReleaseStream
+
+- **Procedure** `POST /tiyi.v1.SystemService/ImportBinaryReleaseStream`
+- **Kind** client stream — client-streaming; the request is a stream of messages
+- **Auth** (`system:update:write`)
+
+**Request** — <a id="importbinaryreleasestreamrequest"></a>`tiyi.v1.ImportBinaryReleaseStreamRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `chunk` | `chunk` | `bytes` | singular | _base64-encoded JSON string._ |
+
+**Response** — <a id="importbinaryreleasestreamresponse"></a>`tiyi.v1.ImportBinaryReleaseStreamResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -366,13 +396,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.DeleteBinaryReleaseRequest`
+**Request** — <a id="deletebinaryreleaserequest"></a>`tiyi.v1.DeleteBinaryReleaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteBinaryReleaseResponse`
+**Response** — <a id="deletebinaryreleaseresponse"></a>`tiyi.v1.DeleteBinaryReleaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -384,14 +414,14 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:apply`)
 
-**Request** — `tiyi.v1.ApplyBinaryReleaseRequest`
+**Request** — <a id="applybinaryreleaserequest"></a>`tiyi.v1.ApplyBinaryReleaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `release_id` | `releaseId` | `string` | singular | — |
 | `agent_ids` | `agentIds` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.ApplyBinaryReleaseResponse`
+**Response** — <a id="applybinaryreleaseresponse"></a>`tiyi.v1.ApplyBinaryReleaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -403,13 +433,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:apply`)
 
-**Request** — `tiyi.v1.RollbackBinaryReleaseRequest`
+**Request** — <a id="rollbackbinaryreleaserequest"></a>`tiyi.v1.RollbackBinaryReleaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `agent_ids` | `agentIds` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.RollbackBinaryReleaseResponse`
+**Response** — <a id="rollbackbinaryreleaseresponse"></a>`tiyi.v1.RollbackBinaryReleaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -421,13 +451,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.ListSystemCrsRulesetsRequest`
+**Request** — <a id="listsystemcrsrulesetsrequest"></a>`tiyi.v1.ListSystemCrsRulesetsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListSystemCrsRulesetsResponse`
+**Response** — <a id="listsystemcrsrulesetsresponse"></a>`tiyi.v1.ListSystemCrsRulesetsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -440,13 +470,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.GetSystemCrsRulesetRequest`
+**Request** — <a id="getsystemcrsrulesetrequest"></a>`tiyi.v1.GetSystemCrsRulesetRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSystemCrsRulesetResponse`
+**Response** — <a id="getsystemcrsrulesetresponse"></a>`tiyi.v1.GetSystemCrsRulesetResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -458,7 +488,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.ImportCrsRulesetRequest`
+**Request** — <a id="importcrsrulesetrequest"></a>`tiyi.v1.ImportCrsRulesetRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -466,7 +496,7 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 | `source_url` | `sourceUrl` | `string` | singular | — |
 | `github_tag` | `githubTag` | `string` | singular | When set, the server fetches the CRS release tarball from GitHub (https://github.com/coreruleset/coreruleset/releases/tag/&lt;github_tag&gt;), extracts it to a local cache, and imports the rules from there. Takes precedence over source_url when both are set. |
 
-**Response** — `tiyi.v1.ImportCrsRulesetResponse`
+**Response** — <a id="importcrsrulesetresponse"></a>`tiyi.v1.ImportCrsRulesetResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -478,13 +508,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.DeleteCrsRulesetRequest`
+**Request** — <a id="deletecrsrulesetrequest"></a>`tiyi.v1.DeleteCrsRulesetRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteCrsRulesetResponse`
+**Response** — <a id="deletecrsrulesetresponse"></a>`tiyi.v1.DeleteCrsRulesetResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -496,13 +526,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.ListUpgradeRunsRequest`
+**Request** — <a id="listupgraderunsrequest"></a>`tiyi.v1.ListUpgradeRunsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 
-**Response** — `tiyi.v1.ListUpgradeRunsResponse`
+**Response** — <a id="listupgraderunsresponse"></a>`tiyi.v1.ListUpgradeRunsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -515,13 +545,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.GetUpgradeRunRequest`
+**Request** — <a id="getupgraderunrequest"></a>`tiyi.v1.GetUpgradeRunRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetUpgradeRunResponse`
+**Response** — <a id="getupgraderunresponse"></a>`tiyi.v1.GetUpgradeRunResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -533,13 +563,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.StreamUpgradeRunRequest`
+**Request** — <a id="streamupgraderunrequest"></a>`tiyi.v1.StreamUpgradeRunRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `run_id` | `runId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamUpgradeRunResponse`
+**Response** — <a id="streamupgraderunresponse"></a>`tiyi.v1.StreamUpgradeRunResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -551,13 +581,13 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:apply`)
 
-**Request** — `tiyi.v1.CancelUpgradeRunRequest`
+**Request** — <a id="cancelupgraderunrequest"></a>`tiyi.v1.CancelUpgradeRunRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `run_id` | `runId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.CancelUpgradeRunResponse`
+**Response** — <a id="cancelupgraderunresponse"></a>`tiyi.v1.CancelUpgradeRunResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -569,13 +599,14 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.CheckForUpdatesRequest`
+**Request** — <a id="checkforupdatesrequest"></a>`tiyi.v1.CheckForUpdatesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `channel` | `channel` | `string` | singular | — |
+| `agent_id` | `agentId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.CheckForUpdatesResponse`
+**Response** — <a id="checkforupdatesresponse"></a>`tiyi.v1.CheckForUpdatesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -591,14 +622,14 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.ListUpstreamCrsReleasesRequest`
+**Request** — <a id="listupstreamcrsreleasesrequest"></a>`tiyi.v1.ListUpstreamCrsReleasesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `limit` | `limit` | `int32` | singular | Maximum number of releases to return (default 20, max 100). |
 | `include_prerelease` | `includePrerelease` | `bool` | singular | If true, include pre-release and draft releases. |
 
-**Response** — `tiyi.v1.ListUpstreamCrsReleasesResponse`
+**Response** — <a id="listupstreamcrsreleasesresponse"></a>`tiyi.v1.ListUpstreamCrsReleasesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -610,11 +641,11 @@ Returns the complete dashboard read model in one bounded request. The richer tel
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.GetObservationPipelineStatsRequest`
+**Request** — <a id="getobservationpipelinestatsrequest"></a>`tiyi.v1.GetObservationPipelineStatsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetObservationPipelineStatsResponse`
+**Response** — <a id="getobservationpipelinestatsresponse"></a>`tiyi.v1.GetObservationPipelineStatsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -628,11 +659,11 @@ DB-IP Lite geo-IP datasets (country/city/asn). See internal/controlplane/geofetc
 - **Kind** unary
 - **Auth** (`system:update:read`)
 
-**Request** — `tiyi.v1.ListGeoDatabasesRequest`
+**Request** — <a id="listgeodatabasesrequest"></a>`tiyi.v1.ListGeoDatabasesRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListGeoDatabasesResponse`
+**Response** — <a id="listgeodatabasesresponse"></a>`tiyi.v1.ListGeoDatabasesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -644,14 +675,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.DownloadGeoDatabaseRequest`
+**Request** — <a id="downloadgeodatabaserequest"></a>`tiyi.v1.DownloadGeoDatabaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `kind` | `kind` | `string` | singular | country \| city \| asn |
 | `month` | `month` | `string` | singular | Optional YYYY-MM override. Empty → current month then previous. |
 
-**Response** — `tiyi.v1.DownloadGeoDatabaseResponse`
+**Response** — <a id="downloadgeodatabaseresponse"></a>`tiyi.v1.DownloadGeoDatabaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -663,7 +694,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.UploadGeoDatabaseRequest`
+**Request** — <a id="uploadgeodatabaserequest"></a>`tiyi.v1.UploadGeoDatabaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -671,7 +702,7 @@ _No fields — send `{}`._
 | `version` | `version` | `string` | singular | Operator-supplied label for the UI (e.g. "2026-05-custom"); if empty the server derives one from the MMDB build timestamp. |
 | `payload` | `payload` | `bytes` | singular | Raw .mmdb or .mmdb.gz bytes. The fetcher transparently handles either. _base64-encoded JSON string._ |
 
-**Response** — `tiyi.v1.UploadGeoDatabaseResponse`
+**Response** — <a id="uploadgeodatabaseresponse"></a>`tiyi.v1.UploadGeoDatabaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -683,13 +714,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:update:write`)
 
-**Request** — `tiyi.v1.DeleteGeoDatabaseRequest`
+**Request** — <a id="deletegeodatabaserequest"></a>`tiyi.v1.DeleteGeoDatabaseRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `kind` | `kind` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteGeoDatabaseResponse`
+**Response** — <a id="deletegeodatabaseresponse"></a>`tiyi.v1.DeleteGeoDatabaseResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -730,6 +761,9 @@ _No fields — send `{}`._
 | `sha256` | `sha256` | `string` | singular | — |
 | `signature` | `signature` | `string` | singular | — |
 | `imported_at` | `importedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `os` | `os` | `string` | singular | — |
+| `arch` | `arch` | `string` | singular | — |
+| `size_bytes` | `sizeBytes` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
 ### DashboardFreshness
 
@@ -968,6 +1002,11 @@ Independent current component observation. status is healthy, unhealthy or unkno
 | `status` | `status` | [`UpgradeRunStatus`](#upgraderunstatus) | singular | — |
 | `started_at` | `startedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `finished_at` | `finishedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `agent_id` | `agentId` | `string` | singular | — |
+| `phase` | `phase` | `string` | singular | — |
+| `previous_version` | `previousVersion` | `string` | singular | — |
+| `failure_reason` | `failureReason` | `string` | singular | — |
+| `release_id` | `releaseId` | `string` | singular | — |
 
 ### UpgradeRunEvent
 
@@ -1015,119 +1054,3 @@ Independent current component observation. status is healthy, unhealthy or unkno
 | `UPGRADE_RUN_STATUS_SUCCEEDED` | 3 | — |
 | `UPGRADE_RUN_STATUS_FAILED` | 4 | — |
 | `UPGRADE_RUN_STATUS_CANCELED` | 5 | — |
-
-<a id="applychange"></a>
-
-<a id="applyplan"></a>
-
-<a id="attackdistributionitem"></a>
-
-<a id="binaryrelease"></a>
-
-<a id="dashboardfreshness"></a>
-
-<a id="dashboardsecuritytopk"></a>
-
-<a id="dashboardsecuritytopkitem"></a>
-
-<a id="dashboardstats"></a>
-
-<a id="dashboardtopk"></a>
-
-<a id="dashboardtopkitem"></a>
-
-<a id="dashboardtopsite"></a>
-
-<a id="dashboardtrafficquality"></a>
-
-<a id="geodatabase"></a>
-
-<a id="licensestatus"></a>
-
-<a id="observationlanestats"></a>
-
-<a id="observationpipelinestats"></a>
-
-<a id="systemhealthcheck"></a>
-
-<a id="systemserviceapply"></a>
-
-<a id="systemserviceapplybinaryrelease"></a>
-
-<a id="systemservicecancelupgraderun"></a>
-
-<a id="systemservicecheckforupdates"></a>
-
-<a id="systemservicedeletebinaryrelease"></a>
-
-<a id="systemservicedeletecrsruleset"></a>
-
-<a id="systemservicedeletegeodatabase"></a>
-
-<a id="systemservicedownloadgeodatabase"></a>
-
-<a id="systemservicegetattackdistribution"></a>
-
-<a id="systemservicegetbinaryrelease"></a>
-
-<a id="systemservicegetdashboardoverview"></a>
-
-<a id="systemservicegetdashboardstats"></a>
-
-<a id="systemservicegetobservationpipelinestats"></a>
-
-<a id="systemservicegetsystemcrsruleset"></a>
-
-<a id="systemservicegetsystemsettings"></a>
-
-<a id="systemservicegettopattackers"></a>
-
-<a id="systemservicegettraffictimeseries"></a>
-
-<a id="systemservicegetupgraderun"></a>
-
-<a id="systemservicehealth"></a>
-
-<a id="systemserviceimportbinaryrelease"></a>
-
-<a id="systemserviceimportcrsruleset"></a>
-
-<a id="systemserviceimportlicense"></a>
-
-<a id="systemservicelistbinaryreleases"></a>
-
-<a id="systemservicelistgeodatabases"></a>
-
-<a id="systemservicelistsystemcrsrulesets"></a>
-
-<a id="systemservicelistupgraderuns"></a>
-
-<a id="systemservicelistupstreamcrsreleases"></a>
-
-<a id="systemservicepreviewapply"></a>
-
-<a id="systemservicerollbackbinaryrelease"></a>
-
-<a id="systemservicestreamupgraderun"></a>
-
-<a id="systemserviceupdatesystemsettings"></a>
-
-<a id="systemserviceuploadgeodatabase"></a>
-
-<a id="systemserviceversion"></a>
-
-<a id="systemsettings"></a>
-
-<a id="topattacker"></a>
-
-<a id="trafficpoint"></a>
-
-<a id="upgraderun"></a>
-
-<a id="upgraderunevent"></a>
-
-<a id="upgraderuneventkind"></a>
-
-<a id="upgraderunstatus"></a>
-
-<a id="upstreamcrsrelease"></a>

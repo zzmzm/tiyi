@@ -1,10 +1,10 @@
 # API 接入与完整参考
 
-适用版本：**v3.8.4**。要用脚本完成控制台操作，最容易的入口是 ConnectRPC 的 HTTP JSON 请求：
+适用版本：**v3.8.5**。要用脚本完成控制台操作，最容易的入口是 ConnectRPC 的 HTTP JSON 请求：
 `POST /tiyi.v1.服务名/方法名`，不需要 SDK。应用自身的 OpenAPI 文件用于[API 请求防护](api-protection.md)，
 本页讲的是**管理太一的 API**。
 
-完整目录：[367 个 RPC / 26 个服务](../reference/rpc-index.md) · [请求/响应字段](../reference/README.md) ·
+完整目录：[378 个 RPC / 26 个服务](../reference/rpc-index.md) · [请求/响应字段](../reference/README.md) ·
 [权限目录](../reference/permissions.md)。每个 RPC 页给出准确路径、请求、响应、枚举和权限，英文协议字段保持原名。
 
 <a id="authentication"></a>

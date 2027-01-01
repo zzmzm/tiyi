@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # user.proto — Users, roles, and permissions
 
@@ -40,7 +40,7 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:read`)
 
-**Request** — `tiyi.v1.ListUsersRequest`
+**Request** — <a id="listusersrequest"></a>`tiyi.v1.ListUsersRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 | `role_id` | `roleId` | `string` | singular | — |
 | `locked` | `locked` | `bool` | optional (explicit) | — |
 
-**Response** — `tiyi.v1.ListUsersResponse`
+**Response** — <a id="listusersresponse"></a>`tiyi.v1.ListUsersResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -62,13 +62,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:read`)
 
-**Request** — `tiyi.v1.GetUserRequest`
+**Request** — <a id="getuserrequest"></a>`tiyi.v1.GetUserRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetUserResponse`
+**Response** — <a id="getuserresponse"></a>`tiyi.v1.GetUserResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -80,14 +80,14 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.CreateUserRequest`
+**Request** — <a id="createuserrequest"></a>`tiyi.v1.CreateUserRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user` | `user` | [`User`](#user) | singular | — |
 | `password` | `password` | `string` | singular | — |
 
-**Response** — `tiyi.v1.CreateUserResponse`
+**Response** — <a id="createuserresponse"></a>`tiyi.v1.CreateUserResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -99,14 +99,14 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.UpdateUserRequest`
+**Request** — <a id="updateuserrequest"></a>`tiyi.v1.UpdateUserRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user` | `user` | [`User`](#user) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpdateUserResponse`
+**Response** — <a id="updateuserresponse"></a>`tiyi.v1.UpdateUserResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -118,13 +118,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:delete`)
 
-**Request** — `tiyi.v1.DeleteUserRequest`
+**Request** — <a id="deleteuserrequest"></a>`tiyi.v1.DeleteUserRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteUserResponse`
+**Response** — <a id="deleteuserresponse"></a>`tiyi.v1.DeleteUserResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -136,14 +136,14 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.AssignRolesRequest`
+**Request** — <a id="assignrolesrequest"></a>`tiyi.v1.AssignRolesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user_id` | `userId` | `string` | singular | — |
 | `role_ids` | `roleIds` | `string` | repeated | — |
 
-**Response** — `tiyi.v1.AssignRolesResponse`
+**Response** — <a id="assignrolesresponse"></a>`tiyi.v1.AssignRolesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -155,14 +155,14 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.ResetPasswordRequest`
+**Request** — <a id="resetpasswordrequest"></a>`tiyi.v1.ResetPasswordRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user_id` | `userId` | `string` | singular | — |
 | `password` | `password` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ResetPasswordResponse`
+**Response** — <a id="resetpasswordresponse"></a>`tiyi.v1.ResetPasswordResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -174,13 +174,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.LockUserRequest`
+**Request** — <a id="lockuserrequest"></a>`tiyi.v1.LockUserRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user_id` | `userId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.LockUserResponse`
+**Response** — <a id="lockuserresponse"></a>`tiyi.v1.LockUserResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -192,13 +192,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.UnlockUserRequest`
+**Request** — <a id="unlockuserrequest"></a>`tiyi.v1.UnlockUserRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user_id` | `userId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.UnlockUserResponse`
+**Response** — <a id="unlockuserresponse"></a>`tiyi.v1.UnlockUserResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -210,13 +210,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`user:write`)
 
-**Request** — `tiyi.v1.ResetUserMFARequest`
+**Request** — <a id="resetusermfarequest"></a>`tiyi.v1.ResetUserMFARequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `user_id` | `userId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ResetUserMFAResponse`
+**Response** — <a id="resetusermfaresponse"></a>`tiyi.v1.ResetUserMFAResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -228,14 +228,14 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`role:read`)
 
-**Request** — `tiyi.v1.ListRolesRequest`
+**Request** — <a id="listrolesrequest"></a>`tiyi.v1.ListRolesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `query` | `query` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListRolesResponse`
+**Response** — <a id="listrolesresponse"></a>`tiyi.v1.ListRolesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -248,13 +248,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`role:read`)
 
-**Request** — `tiyi.v1.GetRoleRequest`
+**Request** — <a id="getrolerequest"></a>`tiyi.v1.GetRoleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetRoleResponse`
+**Response** — <a id="getroleresponse"></a>`tiyi.v1.GetRoleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -266,13 +266,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`role:write`)
 
-**Request** — `tiyi.v1.CreateRoleRequest`
+**Request** — <a id="createrolerequest"></a>`tiyi.v1.CreateRoleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `role` | `role` | [`Role`](#role) | singular | — |
 
-**Response** — `tiyi.v1.CreateRoleResponse`
+**Response** — <a id="createroleresponse"></a>`tiyi.v1.CreateRoleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -284,14 +284,14 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`role:write`)
 
-**Request** — `tiyi.v1.UpdateRoleRequest`
+**Request** — <a id="updaterolerequest"></a>`tiyi.v1.UpdateRoleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `role` | `role` | [`Role`](#role) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpdateRoleResponse`
+**Response** — <a id="updateroleresponse"></a>`tiyi.v1.UpdateRoleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -303,13 +303,13 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`role:delete`)
 
-**Request** — `tiyi.v1.DeleteRoleRequest`
+**Request** — <a id="deleterolerequest"></a>`tiyi.v1.DeleteRoleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteRoleResponse`
+**Response** — <a id="deleteroleresponse"></a>`tiyi.v1.DeleteRoleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -321,11 +321,11 @@ Schema: `tiyi.v1` · `user.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`role:read`)
 
-**Request** — `tiyi.v1.ListPermissionsRequest`
+**Request** — <a id="listpermissionsrequest"></a>`tiyi.v1.ListPermissionsRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListPermissionsResponse`
+**Response** — <a id="listpermissionsresponse"></a>`tiyi.v1.ListPermissionsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -371,41 +371,3 @@ _No fields — send `{}`._
 | `deleted_at` | `deletedAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `totp_enabled` | `totpEnabled` | `bool` | singular | — |
 | `external_providers` | `externalProviders` | `string` | repeated | — |
-
-<a id="permission"></a>
-
-<a id="role"></a>
-
-<a id="roleservicecreaterole"></a>
-
-<a id="roleservicedeleterole"></a>
-
-<a id="roleservicegetrole"></a>
-
-<a id="roleservicelistpermissions"></a>
-
-<a id="roleservicelistroles"></a>
-
-<a id="roleserviceupdaterole"></a>
-
-<a id="user"></a>
-
-<a id="userserviceassignroles"></a>
-
-<a id="userservicecreateuser"></a>
-
-<a id="userservicedeleteuser"></a>
-
-<a id="userservicegetuser"></a>
-
-<a id="userservicelistusers"></a>
-
-<a id="userservicelockuser"></a>
-
-<a id="userserviceresetpassword"></a>
-
-<a id="userserviceresetusermfa"></a>
-
-<a id="userserviceunlockuser"></a>
-
-<a id="userserviceupdateuser"></a>

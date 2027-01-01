@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # agent.proto — Agents, groups, and the agent stream
 
@@ -60,7 +60,7 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.EnrollRequest`
+**Request** — <a id="enrollrequest"></a>`tiyi.v1.EnrollRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 | `arch` | `arch` | `string` | singular | — |
 | `version` | `version` | `string` | singular | — |
 
-**Response** — `tiyi.v1.EnrollResponse`
+**Response** — <a id="enrollresponse"></a>`tiyi.v1.EnrollResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -88,7 +88,7 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.ListNodesRequest`
+**Request** — <a id="listnodesrequest"></a>`tiyi.v1.ListNodesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -96,7 +96,7 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 | `status` | `status` | [`AgentStatus`](#agentstatus) | singular | — |
 | `local_only` | `localOnly` | `bool` | singular | Return only the synthesized built-in local node. Used by the local detail poll so it never enumerates every enrolled Agent. |
 
-**Response** — `tiyi.v1.ListNodesResponse`
+**Response** — <a id="listnodesresponse"></a>`tiyi.v1.ListNodesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.ListAgentsRequest`
+**Request** — <a id="listagentsrequest"></a>`tiyi.v1.ListAgentsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -117,7 +117,7 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 | `query` | `query` | `string` | singular | — |
 | `status` | `status` | [`AgentStatus`](#agentstatus) | singular | — |
 
-**Response** — `tiyi.v1.ListAgentsResponse`
+**Response** — <a id="listagentsresponse"></a>`tiyi.v1.ListAgentsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -130,13 +130,13 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.GetAgentRequest`
+**Request** — <a id="getagentrequest"></a>`tiyi.v1.GetAgentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAgentResponse`
+**Response** — <a id="getagentresponse"></a>`tiyi.v1.GetAgentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -148,13 +148,13 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.GetNodeCapabilitiesRequest`
+**Request** — <a id="getnodecapabilitiesrequest"></a>`tiyi.v1.GetNodeCapabilitiesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `node_id` | `nodeId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetNodeCapabilitiesResponse`
+**Response** — <a id="getnodecapabilitiesresponse"></a>`tiyi.v1.GetNodeCapabilitiesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -171,13 +171,13 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.GetNodeServingStateRequest`
+**Request** — <a id="getnodeservingstaterequest"></a>`tiyi.v1.GetNodeServingStateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `node_id` | `nodeId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetNodeServingStateResponse`
+**Response** — <a id="getnodeservingstateresponse"></a>`tiyi.v1.GetNodeServingStateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -200,14 +200,14 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:write`)
 
-**Request** — `tiyi.v1.UpdateAgentRequest`
+**Request** — <a id="updateagentrequest"></a>`tiyi.v1.UpdateAgentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `agent` | `agent` | [`Agent`](#agent) | singular | — |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpdateAgentResponse`
+**Response** — <a id="updateagentresponse"></a>`tiyi.v1.UpdateAgentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -219,13 +219,13 @@ EvidenceUploadService is deliberately separate from AgentStreamService so large 
 - **Kind** unary
 - **Auth** (`agent:delete`)
 
-**Request** — `tiyi.v1.DeleteAgentRequest`
+**Request** — <a id="deleteagentrequest"></a>`tiyi.v1.DeleteAgentRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteAgentResponse`
+**Response** — <a id="deleteagentresponse"></a>`tiyi.v1.DeleteAgentResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -239,13 +239,13 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 - **Kind** unary
 - **Auth** (`agent:write`)
 
-**Request** — `tiyi.v1.RetryNodeConfigRequest`
+**Request** — <a id="retrynodeconfigrequest"></a>`tiyi.v1.RetryNodeConfigRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `node_id` | `nodeId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.RetryNodeConfigResponse`
+**Response** — <a id="retrynodeconfigresponse"></a>`tiyi.v1.RetryNodeConfigResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -257,7 +257,7 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 - **Kind** unary
 - **Auth** (`agent:install`)
 
-**Request** — `tiyi.v1.IssueEnrollmentTokenRequest`
+**Request** — <a id="issueenrollmenttokenrequest"></a>`tiyi.v1.IssueEnrollmentTokenRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -265,7 +265,7 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 | `ttl_seconds` | `ttlSeconds` | `int32` | singular | — |
 | `max_nodes` | `maxNodes` | `int32` | singular | Maximum distinct nodes; zero defaults to one. Range: 1..1000. |
 
-**Response** — `tiyi.v1.IssueEnrollmentTokenResponse`
+**Response** — <a id="issueenrollmenttokenresponse"></a>`tiyi.v1.IssueEnrollmentTokenResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -280,7 +280,7 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 - **Kind** unary
 - **Auth** (`agent:install`)
 
-**Request** — `tiyi.v1.CreateNodeInstallationRequest`
+**Request** — <a id="createnodeinstallationrequest"></a>`tiyi.v1.CreateNodeInstallationRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -289,7 +289,7 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 | `ttl_seconds` | `ttlSeconds` | `int32` | singular | — |
 | `max_nodes` | `maxNodes` | `int32` | singular | Maximum distinct nodes; zero defaults to one. Range: 1..1000. |
 
-**Response** — `tiyi.v1.CreateNodeInstallationResponse`
+**Response** — <a id="createnodeinstallationresponse"></a>`tiyi.v1.CreateNodeInstallationResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -312,13 +312,13 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 - **Kind** unary
 - **Auth** (`agent:install`)
 
-**Request** — `tiyi.v1.GetNodeInstallStatusRequest`
+**Request** — <a id="getnodeinstallstatusrequest"></a>`tiyi.v1.GetNodeInstallStatusRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `token_id` | `tokenId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetNodeInstallStatusResponse`
+**Response** — <a id="getnodeinstallstatusresponse"></a>`tiyi.v1.GetNodeInstallStatusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -334,13 +334,13 @@ RetryNodeConfig is the only operator-triggered node action. The built-in node re
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.StreamAgentEventsRequest`
+**Request** — <a id="streamagenteventsrequest"></a>`tiyi.v1.StreamAgentEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `agent_id` | `agentId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamAgentEventsResponse`
+**Response** — <a id="streamagenteventsresponse"></a>`tiyi.v1.StreamAgentEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -355,7 +355,7 @@ Enrolled Agents and the built-in local node share one node-scoped metric history
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.ListNodeMetricSamplesRequest`
+**Request** — <a id="listnodemetricsamplesrequest"></a>`tiyi.v1.ListNodeMetricSamplesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -365,7 +365,7 @@ Enrolled Agents and the built-in local node share one node-scoped metric history
 | `max_points` | `maxPoints` | `int32` | singular | Desired response bound. Defaults to 400 and is capped at 2000. |
 | `bucket_seconds` | `bucketSeconds` | `int32` | singular | Optional aggregation width. The server may choose a wider bucket to keep the response within max_points. Values below one minute are rounded up. |
 
-**Response** — `tiyi.v1.ListNodeMetricSamplesResponse`
+**Response** — <a id="listnodemetricsamplesresponse"></a>`tiyi.v1.ListNodeMetricSamplesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -377,14 +377,14 @@ Enrolled Agents and the built-in local node share one node-scoped metric history
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.ListConfigBundlesRequest`
+**Request** — <a id="listconfigbundlesrequest"></a>`tiyi.v1.ListConfigBundlesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `node_id` | `nodeId` | `string` | singular | Built-in local node id or enrolled remote Agent id. |
 
-**Response** — `tiyi.v1.ListConfigBundlesResponse`
+**Response** — <a id="listconfigbundlesresponse"></a>`tiyi.v1.ListConfigBundlesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -399,13 +399,13 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent:read`)
 
-**Request** — `tiyi.v1.GetConfigBundleRequest`
+**Request** — <a id="getconfigbundlerequest"></a>`tiyi.v1.GetConfigBundleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetConfigBundleResponse`
+**Response** — <a id="getconfigbundleresponse"></a>`tiyi.v1.GetConfigBundleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -417,14 +417,14 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent_group:read`)
 
-**Request** — `tiyi.v1.ListAgentGroupsRequest`
+**Request** — <a id="listagentgroupsrequest"></a>`tiyi.v1.ListAgentGroupsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`PageRequest`](common.md#pagerequest) | singular | — |
 | `query` | `query` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListAgentGroupsResponse`
+**Response** — <a id="listagentgroupsresponse"></a>`tiyi.v1.ListAgentGroupsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -437,13 +437,13 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent_group:read`)
 
-**Request** — `tiyi.v1.GetAgentGroupRequest`
+**Request** — <a id="getagentgrouprequest"></a>`tiyi.v1.GetAgentGroupRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAgentGroupResponse`
+**Response** — <a id="getagentgroupresponse"></a>`tiyi.v1.GetAgentGroupResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -455,13 +455,13 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent_group:write`)
 
-**Request** — `tiyi.v1.CreateAgentGroupRequest`
+**Request** — <a id="createagentgrouprequest"></a>`tiyi.v1.CreateAgentGroupRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `group` | `group` | [`AgentGroup`](#agentgroup) | singular | — |
 
-**Response** — `tiyi.v1.CreateAgentGroupResponse`
+**Response** — <a id="createagentgroupresponse"></a>`tiyi.v1.CreateAgentGroupResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -473,13 +473,13 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent_group:write`)
 
-**Request** — `tiyi.v1.UpdateAgentGroupRequest`
+**Request** — <a id="updateagentgrouprequest"></a>`tiyi.v1.UpdateAgentGroupRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `group` | `group` | [`AgentGroup`](#agentgroup) | singular | Complete replacement: name and selector are required. |
 
-**Response** — `tiyi.v1.UpdateAgentGroupResponse`
+**Response** — <a id="updateagentgroupresponse"></a>`tiyi.v1.UpdateAgentGroupResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -491,13 +491,13 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent_group:delete`)
 
-**Request** — `tiyi.v1.DeleteAgentGroupRequest`
+**Request** — <a id="deleteagentgrouprequest"></a>`tiyi.v1.DeleteAgentGroupRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteAgentGroupResponse`
+**Response** — <a id="deleteagentgroupresponse"></a>`tiyi.v1.DeleteAgentGroupResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -509,14 +509,14 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** unary
 - **Auth** (`agent_group:read`)
 
-**Request** — `tiyi.v1.ResolveAgentGroupRequest`
+**Request** — <a id="resolveagentgrouprequest"></a>`tiyi.v1.ResolveAgentGroupRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | Resolve a saved group by id … |
 | `group` | `group` | [`AgentGroup`](#agentgroup) | singular | … or an ad-hoc spec when the editor is previewing unsaved edits. Exactly one of `id` or `group` must be set. |
 
-**Response** — `tiyi.v1.ResolveAgentGroupResponse`
+**Response** — <a id="resolveagentgroupresponse"></a>`tiyi.v1.ResolveAgentGroupResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -529,7 +529,7 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** bidi stream — bidirectional stream (gRPC or Connect streaming transport required)
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.AgentStreamServiceConnectRequest`
+**Request** — <a id="agentstreamserviceconnectrequest"></a>`tiyi.v1.AgentStreamServiceConnectRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -544,7 +544,7 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 | `gap_notice` | `gapNotice` | [`GapNotice`](#gapnotice) | singular | Part of oneof `message`. |
 | `serving_grant_ack` | `servingGrantAck` | [`AgentServingGrantAck`](#agentservinggrantack) | singular | Part of oneof `message`. |
 
-**Response** — `tiyi.v1.AgentStreamServiceConnectResponse`
+**Response** — <a id="agentstreamserviceconnectresponse"></a>`tiyi.v1.AgentStreamServiceConnectResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -564,7 +564,7 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 - **Kind** bidi stream — bidirectional stream (gRPC or Connect streaming transport required)
 - **Auth** **public** (no token)
 
-**Request** — `tiyi.v1.UploadRequest`
+**Request** — <a id="uploadrequest"></a>`tiyi.v1.UploadRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -573,7 +573,7 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 | `chunk` | `chunk` | [`EvidenceChunk`](#evidencechunk) | singular | Part of oneof `message`. |
 | `commit` | `commit` | [`EvidenceCommit`](#evidencecommit) | singular | Part of oneof `message`. |
 
-**Response** — `tiyi.v1.UploadResponse`
+**Response** — <a id="uploadresponse"></a>`tiyi.v1.UploadResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -689,6 +689,7 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 | `stream_token` | `streamToken` | `string` | singular | — |
 | `observation_protocol_version` | `observationProtocolVersion` | `uint32` | singular | observation_protocol_version is an exact, breaking protocol version. The server does not negotiate or downgrade observation batches. |
 | `capabilities` | `capabilities` | [`AgentCapabilities`](#agentcapabilities) | singular | Required exact executable contracts. Missing/unknown capabilities do not inherit a previous connection's report or a product-version assumption. |
+| `upgrade_boot` | `upgradeBoot` | [`AgentUpgradeBoot`](#agentupgradeboot) | singular | — |
 
 ### AgentMetrics
 
@@ -751,6 +752,18 @@ GetConfigBundle accepts either a remote config_bundle id or a built-in local con
 | `config_hash` | `configHash` | `string` | singular | — |
 | `status` | `status` | [`AgentStatus`](#agentstatus) | singular | — |
 | `metrics` | `metrics` | [`AgentMetrics`](#agentmetrics) | singular | — |
+
+### AgentUpgradeBoot
+
+Reported only by the supervised Agent. A fresh boot with the correct attempt and executable is required before accepting local health evidence.
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `boot_id` | `bootId` | `string` | singular | — |
+| `sha256` | `sha256` | `string` | singular | — |
+| `attempt_id` | `attemptId` | `string` | singular | — |
+| `restored` | `restored` | `bool` | singular | — |
+| `ready` | `ready` | `bool` | singular | — |
 
 ### AgentWelcome
 
@@ -1125,149 +1138,3 @@ Domain-separated, canonical tiyi.serving_grant.v1 JSON. Binds an authenticated n
 | `OBSERVATION_STREAM_KIND_SECURITY_SIEM` | 8 | — |
 | `OBSERVATION_STREAM_KIND_ERROR_DETAIL` | 9 | — |
 | `OBSERVATION_STREAM_KIND_ERROR_SIEM` | 10 | — |
-
-<a id="agent"></a>
-
-<a id="agentapplyresult"></a>
-
-<a id="agentcapabilities"></a>
-
-<a id="agentcommand"></a>
-
-<a id="agentcommandkind"></a>
-
-<a id="agentcommandresult"></a>
-
-<a id="agentcommandstatus"></a>
-
-<a id="agentevent"></a>
-
-<a id="agentgroup"></a>
-
-<a id="agentgroupselector"></a>
-
-<a id="agentgroupservicecreateagentgroup"></a>
-
-<a id="agentgroupservicedeleteagentgroup"></a>
-
-<a id="agentgroupservicegetagentgroup"></a>
-
-<a id="agentgroupservicelistagentgroups"></a>
-
-<a id="agentgroupserviceresolveagentgroup"></a>
-
-<a id="agentgroupserviceupdateagentgroup"></a>
-
-<a id="agenthello"></a>
-
-<a id="agentmetrics"></a>
-
-<a id="agentmetricspush"></a>
-
-<a id="agentobservationhealth"></a>
-
-<a id="agentservicecreatenodeinstallation"></a>
-
-<a id="agentservicedeleteagent"></a>
-
-<a id="agentserviceenroll"></a>
-
-<a id="agentservicegetagent"></a>
-
-<a id="agentservicegetconfigbundle"></a>
-
-<a id="agentservicegetnodecapabilities"></a>
-
-<a id="agentservicegetnodeinstallstatus"></a>
-
-<a id="agentservicegetnodeservingstate"></a>
-
-<a id="agentserviceissueenrollmenttoken"></a>
-
-<a id="agentservicelistagents"></a>
-
-<a id="agentservicelistconfigbundles"></a>
-
-<a id="agentservicelistnodemetricsamples"></a>
-
-<a id="agentservicelistnodes"></a>
-
-<a id="agentserviceretrynodeconfig"></a>
-
-<a id="agentservicestreamagentevents"></a>
-
-<a id="agentserviceupdateagent"></a>
-
-<a id="agentservinggrantack"></a>
-
-<a id="agentstatereport"></a>
-
-<a id="agentstatus"></a>
-
-<a id="agentstreamserviceconnect"></a>
-
-<a id="agentwelcome"></a>
-
-<a id="batchack"></a>
-
-<a id="challengedispatch"></a>
-
-<a id="challengeresponse"></a>
-
-<a id="configbundle"></a>
-
-<a id="configbundlesummary"></a>
-
-<a id="configupdate"></a>
-
-<a id="evidenceackstatus"></a>
-
-<a id="evidencechunk"></a>
-
-<a id="evidencecommit"></a>
-
-<a id="evidencedurableack"></a>
-
-<a id="evidencemanifest"></a>
-
-<a id="evidencereservoirreference"></a>
-
-<a id="evidenceretentioncontext"></a>
-
-<a id="evidenceuploadhello"></a>
-
-<a id="evidenceuploadserviceupload"></a>
-
-<a id="gapnotice"></a>
-
-<a id="gapnoticeack"></a>
-
-<a id="goaway"></a>
-
-<a id="node"></a>
-
-<a id="nodemetricsample"></a>
-
-<a id="observationackdurability"></a>
-
-<a id="observationackerrorcode"></a>
-
-<a id="observationbatch"></a>
-
-<a id="observationbatchackstatus"></a>
-
-<a id="observationbatchheader"></a>
-
-<a id="observationgapackstatus"></a>
-
-<a id="observationgapreason"></a>
-
-<a id="observationretentiontier"></a>
-
-<a id="observationstreamkind"></a>
-
-<a id="ping"></a>
-
-<a id="pingack"></a>
-
-<a id="signedservinggrant"></a>

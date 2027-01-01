@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # trust.proto — Client-IP trust profiles and resolved IP Lists
 
@@ -30,13 +30,13 @@ GetTrustProfile returns the deployment-wide profile. When site_id is set, return
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.GetTrustProfileRequest`
+**Request** — <a id="gettrustprofilerequest"></a>`tiyi.v1.GetTrustProfileRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | site_id selects a per-site override; empty returns the global default. |
 
-**Response** — `tiyi.v1.GetTrustProfileResponse`
+**Response** — <a id="gettrustprofileresponse"></a>`tiyi.v1.GetTrustProfileResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ SetTrustProfile replaces the operator-authored profile JSON. The handler runs Va
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.SetTrustProfileRequest`
+**Request** — <a id="settrustprofilerequest"></a>`tiyi.v1.SetTrustProfileRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ SetTrustProfile replaces the operator-authored profile JSON. The handler runs Va
 | `profile` | `profile` | [`TrustProfile`](#trustprofile) | singular | — |
 | `force` | `force` | `bool` | singular | force allows a non-safelisted forwarded header (audited). |
 
-**Response** — `tiyi.v1.SetTrustProfileResponse`
+**Response** — <a id="settrustprofileresponse"></a>`tiyi.v1.SetTrustProfileResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -74,13 +74,13 @@ ResetTrustProfile restores the safe default (empty profile — no proxies truste
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.ResetTrustProfileRequest`
+**Request** — <a id="resettrustprofilerequest"></a>`tiyi.v1.ResetTrustProfileRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ResetTrustProfileResponse`
+**Response** — <a id="resettrustprofileresponse"></a>`tiyi.v1.ResetTrustProfileResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ ExplainTrust replays a request shape against the active profile or an optional v
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.ExplainTrustRequest`
+**Request** — <a id="explaintrustrequest"></a>`tiyi.v1.ExplainTrustRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ ExplainTrust replays a request shape against the active profile or an optional v
 | `headers` | `headers` | map&lt;`string`, `string`&gt; | map | headers is the request shape the operator would like to explain. Empty value strings are skipped. |
 | `draft_profile` | `draftProfile` | [`TrustProfile`](#trustprofile) | singular | draft_profile, when present, is validated and explained instead of the saved effective profile. This lets the UI test unsaved edits without changing the live data-plane configuration. |
 
-**Response** — `tiyi.v1.ExplainTrustResponse`
+**Response** — <a id="explaintrustresponse"></a>`tiyi.v1.ExplainTrustResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -125,11 +125,11 @@ GetTrustStatus returns the high-level dashboard state: the global profile, per-s
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.GetTrustStatusRequest`
+**Request** — <a id="gettruststatusrequest"></a>`tiyi.v1.GetTrustStatusRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetTrustStatusResponse`
+**Response** — <a id="gettruststatusresponse"></a>`tiyi.v1.GetTrustStatusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -146,13 +146,13 @@ Client-IP analysis is always scoped to one site. It samples a bounded allow-list
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.StartClientIPAnalysisRequest`
+**Request** — <a id="startclientipanalysisrequest"></a>`tiyi.v1.StartClientIPAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StartClientIPAnalysisResponse`
+**Response** — <a id="startclientipanalysisresponse"></a>`tiyi.v1.StartClientIPAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -164,13 +164,13 @@ Client-IP analysis is always scoped to one site. It samples a bounded allow-list
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.GetClientIPAnalysisRequest`
+**Request** — <a id="getclientipanalysisrequest"></a>`tiyi.v1.GetClientIPAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `analysis_id` | `analysisId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetClientIPAnalysisResponse`
+**Response** — <a id="getclientipanalysisresponse"></a>`tiyi.v1.GetClientIPAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -182,13 +182,13 @@ Client-IP analysis is always scoped to one site. It samples a bounded allow-list
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.StopClientIPAnalysisRequest`
+**Request** — <a id="stopclientipanalysisrequest"></a>`tiyi.v1.StopClientIPAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `analysis_id` | `analysisId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StopClientIPAnalysisResponse`
+**Response** — <a id="stopclientipanalysisresponse"></a>`tiyi.v1.StopClientIPAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -200,7 +200,7 @@ Client-IP analysis is always scoped to one site. It samples a bounded allow-list
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.ApplyClientIPAnalysisRequest`
+**Request** — <a id="applyclientipanalysisrequest"></a>`tiyi.v1.ApplyClientIPAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -210,7 +210,7 @@ Client-IP analysis is always scoped to one site. It samples a bounded allow-list
 | `draft_profile` | `draftProfile` | [`TrustProfile`](#trustprofile) | singular | Optional operator-edited form of the server-generated candidate. When an unchanged suggested node has no IP List yet, the server materializes that node's analysed ranges before validating and applying the draft. |
 | `node_trust_drafts` | `nodeTrustDrafts` | [`ClientIPAnalysisNodeTrustDraft`](#clientipanalysisnodetrustdraft) | repeated | Optional per-node decisions for the server-held analysed ranges. New web clients send an explicit decision for every suggested node; absence keeps the legacy draft_profile behavior for backwards compatibility. |
 
-**Response** — `tiyi.v1.ApplyClientIPAnalysisResponse`
+**Response** — <a id="applyclientipanalysisresponse"></a>`tiyi.v1.ApplyClientIPAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -420,57 +420,3 @@ Controls whether one analysed node's server-held ranges are retained, replaced b
 | `CLIENT_IP_ANALYSIS_RANGES_MODE_KEEP_SUGGESTED` | 1 | — |
 | `CLIENT_IP_ANALYSIS_RANGES_MODE_REPLACE` | 2 | — |
 | `CLIENT_IP_ANALYSIS_RANGES_MODE_DROP` | 3 | — |
-
-<a id="clientipanalysis"></a>
-
-<a id="clientipanalysisapplyscope"></a>
-
-<a id="clientipanalysisnodetrustdraft"></a>
-
-<a id="clientipanalysisnodetrustpreview"></a>
-
-<a id="clientipanalysispath"></a>
-
-<a id="clientipanalysisrangesmode"></a>
-
-<a id="clientiprule"></a>
-
-<a id="clientipruletrace"></a>
-
-<a id="resolvedtrustnode"></a>
-
-<a id="resolvedtrustprofile"></a>
-
-<a id="resolvedtrustsource"></a>
-
-<a id="trustedge"></a>
-
-<a id="trustnode"></a>
-
-<a id="trustprofile"></a>
-
-<a id="trustprofilevalidationissue"></a>
-
-<a id="trustserviceapplyclientipanalysis"></a>
-
-<a id="trustserviceexplaintrust"></a>
-
-<a id="trustservicegetclientipanalysis"></a>
-
-<a id="trustservicegettrustprofile"></a>
-
-<a id="trustservicegettruststatus"></a>
-
-<a id="trustserviceresettrustprofile"></a>
-
-<a id="trustservicesettrustprofile"></a>
-
-<a id="trustservicestartclientipanalysis"></a>
-
-<a id="trustservicestopclientipanalysis"></a>
-
-<a id="trustsiteoverride"></a>
-
-<a id="trustsource"></a>
-
-<a id="trustspoofwarning"></a>

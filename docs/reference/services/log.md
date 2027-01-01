@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # log.proto — Observation v2: events, evidence, exports, log policy
 
@@ -27,6 +27,7 @@ Schema: `tiyi.v1` · `log.proto` · [English guide](../../en/api.md) · [中文�
 | [`ExportAccessEvents`](#logserviceexportaccessevents) | unary | (`log:export`) |
 | [`ExportErrorEvents`](#logserviceexporterrorevents) | unary | (`log:export`) |
 | [`GetAccessLogSummary`](#logservicegetaccesslogsummary) | unary | (`log:read`) |
+| [`GetAccessLogTrend`](#logservicegetaccesslogtrend) | unary | (`log:read`) |
 | [`GetAccessLogRankings`](#logservicegetaccesslogrankings) | unary | (`log:read`) |
 | [`GetSecurityLogSummary`](#logservicegetsecuritylogsummary) | unary | (`log:read`) |
 | [`GetRequestEvidenceMetadata`](#logservicegetrequestevidencemetadata) | unary | (`log:read`) |
@@ -42,14 +43,14 @@ Schema: `tiyi.v1` · `log.proto` · [English guide](../../en/api.md) · [中文�
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetLogQueryBoundsRequest`
+**Request** — <a id="getlogqueryboundsrequest"></a>`tiyi.v1.GetLogQueryBoundsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `kind` | `kind` | [`LogQueryKind`](#logquerykind) | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetLogQueryBoundsResponse`
+**Response** — <a id="getlogqueryboundsresponse"></a>`tiyi.v1.GetLogQueryBoundsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -63,11 +64,11 @@ Schema: `tiyi.v1` · `log.proto` · [English guide](../../en/api.md) · [中文�
 - **Kind** unary
 - **Auth** (`system:read`)
 
-**Request** — `tiyi.v1.GetGlobalLogPolicyRequest`
+**Request** — <a id="getgloballogpolicyrequest"></a>`tiyi.v1.GetGlobalLogPolicyRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetGlobalLogPolicyResponse`
+**Response** — <a id="getgloballogpolicyresponse"></a>`tiyi.v1.GetGlobalLogPolicyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -80,7 +81,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.UpdateGlobalLogPolicyRequest`
+**Request** — <a id="updategloballogpolicyrequest"></a>`tiyi.v1.UpdateGlobalLogPolicyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -88,7 +89,7 @@ _No fields — send `{}`._
 | `expected_revision` | `expectedRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `acknowledge_storage_risk` | `acknowledgeStorageRisk` | `bool` | singular | Required for storage-intensive combinations such as full request-body capture or retaining evidence for every Access row. |
 
-**Response** — `tiyi.v1.UpdateGlobalLogPolicyResponse`
+**Response** — <a id="updategloballogpolicyresponse"></a>`tiyi.v1.UpdateGlobalLogPolicyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -101,13 +102,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetSiteLogPolicyRequest`
+**Request** — <a id="getsitelogpolicyrequest"></a>`tiyi.v1.GetSiteLogPolicyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSiteLogPolicyResponse`
+**Response** — <a id="getsitelogpolicyresponse"></a>`tiyi.v1.GetSiteLogPolicyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -120,14 +121,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.UpsertSiteLogPolicyOverrideRequest`
+**Request** — <a id="upsertsitelogpolicyoverriderequest"></a>`tiyi.v1.UpsertSiteLogPolicyOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `override` | `override` | [`SiteLogPolicyOverride`](#sitelogpolicyoverride) | singular | — |
 | `expected_revision` | `expectedRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.UpsertSiteLogPolicyOverrideResponse`
+**Response** — <a id="upsertsitelogpolicyoverrideresponse"></a>`tiyi.v1.UpsertSiteLogPolicyOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -140,14 +141,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.DeleteSiteLogPolicyOverrideRequest`
+**Request** — <a id="deletesitelogpolicyoverriderequest"></a>`tiyi.v1.DeleteSiteLogPolicyOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `expected_revision` | `expectedRevision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.DeleteSiteLogPolicyOverrideResponse`
+**Response** — <a id="deletesitelogpolicyoverrideresponse"></a>`tiyi.v1.DeleteSiteLogPolicyOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -159,7 +160,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.QuerySecurityEventsRequest`
+**Request** — <a id="querysecurityeventsrequest"></a>`tiyi.v1.QuerySecurityEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -175,7 +176,7 @@ _No fields — send `{}`._
 | `outcome` | `outcome` | [`SecurityEventOutcome`](common.md#securityeventoutcome) | singular | — |
 | `minimum_severity` | `minimumSeverity` | `string` | singular | Include this severity and more severe facts. Empty means any severity; supported values: critical, error, warning, notice, info, debug. |
 
-**Response** — `tiyi.v1.QuerySecurityEventsResponse`
+**Response** — <a id="querysecurityeventsresponse"></a>`tiyi.v1.QuerySecurityEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -189,7 +190,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.QueryAccessEventsRequest`
+**Request** — <a id="queryaccesseventsrequest"></a>`tiyi.v1.QueryAccessEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -201,15 +202,21 @@ _No fields — send `{}`._
 | `client_ip_cidrs` | `clientIpCidrs` | `string` | repeated | — |
 | `statuses` | `statuses` | `int32` | repeated | — |
 | `method` | `method` | `string` | singular | — |
-| `path_prefix` | `pathPrefix` | `string` | singular | — |
+| `path_prefix` | `pathPrefix` | `string` | singular | Case-sensitive directory including descendants. One trailing slash is optional. Use at most one path filter. |
 | `route_id` | `routeId` | `string` | singular | — |
 | `upstream_id` | `upstreamId` | `string` | singular | — |
+| `request_path` | `requestPath` | `string` | singular | Case-sensitive escaped path, excluding query. |
+| `host` | `host` | `string` | singular | Incoming hostname. A supplied port is ignored. |
+| `path_template` | `pathTemplate` | `string` | singular | Each {parameter} matches one nonempty segment. Optional /** includes descendants. |
+| `min_duration_ms` | `minDurationMs` | `uint32` | singular | Optional payload filters. Zero disables the inclusive duration threshold. |
+| `terminal_action` | `terminalAction` | `string` | singular | Empty, confirmed, unconfirmed, block, ban, challenge or reject. |
 
-**Response** — `tiyi.v1.QueryAccessEventsResponse`
+**Response** — <a id="queryaccesseventsresponse"></a>`tiyi.v1.QueryAccessEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `items` | `items` | [`AccessEvent`](#accessevent) | repeated | — |
+| `path_semantics_version` | `pathSemanticsVersion` | `uint32` | singular | — |
 | `page` | `page` | [`CursorResponse`](common.md#cursorresponse) | singular | — |
 | `detail_policy_annotations` | `detailPolicyAnnotations` | [`DetailPolicyAnnotation`](#detailpolicyannotation) | repeated | — |
 | `observation_coverage` | `observationCoverage` | [`ObservationCoverage`](common.md#observationcoverage) | singular | — |
@@ -220,7 +227,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.QueryErrorEventsRequest`
+**Request** — <a id="queryerroreventsrequest"></a>`tiyi.v1.QueryErrorEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -233,7 +240,7 @@ _No fields — send `{}`._
 | `logger_contains` | `loggerContains` | `string` | singular | — |
 | `message_contains` | `messageContains` | `string` | singular | — |
 
-**Response** — `tiyi.v1.QueryErrorEventsResponse`
+**Response** — <a id="queryerroreventsresponse"></a>`tiyi.v1.QueryErrorEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -246,13 +253,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetSecurityEventRequest`
+**Request** — <a id="getsecurityeventrequest"></a>`tiyi.v1.GetSecurityEventRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSecurityEventResponse`
+**Response** — <a id="getsecurityeventresponse"></a>`tiyi.v1.GetSecurityEventResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -264,13 +271,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetAccessEventRequest`
+**Request** — <a id="getaccesseventrequest"></a>`tiyi.v1.GetAccessEventRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAccessEventResponse`
+**Response** — <a id="getaccesseventresponse"></a>`tiyi.v1.GetAccessEventResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -282,13 +289,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetErrorEventRequest`
+**Request** — <a id="geterroreventrequest"></a>`tiyi.v1.GetErrorEventRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetErrorEventResponse`
+**Response** — <a id="geterroreventresponse"></a>`tiyi.v1.GetErrorEventResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -300,14 +307,14 @@ _No fields — send `{}`._
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.TailSecurityEventsRequest`
+**Request** — <a id="tailsecurityeventsrequest"></a>`tiyi.v1.TailSecurityEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `agent_id` | `agentId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.TailSecurityEventsResponse`
+**Response** — <a id="tailsecurityeventsresponse"></a>`tiyi.v1.TailSecurityEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -321,13 +328,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:export`)
 
-**Request** — `tiyi.v1.ExportSecurityEventsRequest`
+**Request** — <a id="exportsecurityeventsrequest"></a>`tiyi.v1.ExportSecurityEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `query` | `query` | [`QuerySecurityEventsRequest`](#querysecurityeventsrequest) | singular | Complete list query; pagination is owned by the exporter. |
 
-**Response** — `tiyi.v1.ExportSecurityEventsResponse`
+**Response** — <a id="exportsecurityeventsresponse"></a>`tiyi.v1.ExportSecurityEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -341,18 +348,19 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:export`)
 
-**Request** — `tiyi.v1.ExportAccessEventsRequest`
+**Request** — <a id="exportaccesseventsrequest"></a>`tiyi.v1.ExportAccessEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `query` | `query` | [`QueryAccessEventsRequest`](#queryaccesseventsrequest) | singular | Complete list query; pagination is owned by the exporter. |
 
-**Response** — `tiyi.v1.ExportAccessEventsResponse`
+**Response** — <a id="exportaccesseventsresponse"></a>`tiyi.v1.ExportAccessEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `ndjson` | `ndjson` | `bytes` | singular | _base64-encoded JSON string._ |
 | `filename` | `filename` | `string` | singular | — |
+| `path_semantics_version` | `pathSemanticsVersion` | `uint32` | singular | — |
 
 ### LogService.ExportErrorEvents
 
@@ -360,13 +368,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:export`)
 
-**Request** — `tiyi.v1.ExportErrorEventsRequest`
+**Request** — <a id="exporterroreventsrequest"></a>`tiyi.v1.ExportErrorEventsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `query` | `query` | [`QueryErrorEventsRequest`](#queryerroreventsrequest) | singular | — |
 
-**Response** — `tiyi.v1.ExportErrorEventsResponse`
+**Response** — <a id="exporterroreventsresponse"></a>`tiyi.v1.ExportErrorEventsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -379,14 +387,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetAccessLogSummaryRequest`
+**Request** — <a id="getaccesslogsummaryrequest"></a>`tiyi.v1.GetAccessLogSummaryRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `time_range` | `timeRange` | [`TimeRange`](common.md#timerange) | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAccessLogSummaryResponse`
+**Response** — <a id="getaccesslogsummaryresponse"></a>`tiyi.v1.GetAccessLogSummaryResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -399,21 +407,53 @@ _No fields — send `{}`._
 | `top_statuses` | `topStatuses` | [`LogTopEntry`](#logtopentry) | repeated | — |
 | `top_methods` | `topMethods` | [`LogTopEntry`](#logtopentry) | repeated | — |
 
+### LogService.GetAccessLogTrend
+
+On-demand counts across every retained match for the submitted access filters.
+
+- **Procedure** `POST /tiyi.v1.LogService/GetAccessLogTrend`
+- **Kind** unary
+- **Auth** (`log:read`)
+
+**Request** — <a id="getaccesslogtrendrequest"></a>`tiyi.v1.GetAccessLogTrendRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `query` | `query` | [`QueryAccessEventsRequest`](#queryaccesseventsrequest) | singular | The list's applied filters and fixed time range. Pagination is ignored. |
+| `include_details` | `includeDetails` | `bool` | singular | Also compute duration and confirmed terminal actions under the decode budget. |
+
+**Response** — <a id="getaccesslogtrendresponse"></a>`tiyi.v1.GetAccessLogTrendResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `buckets` | `buckets` | [`AccessLogTrendBucket`](#accesslogtrendbucket) | repeated | Contiguous intervals covering only the retained overlap, including empty buckets. |
+| `retained_detail_count` | `retainedDetailCount` | `uint32` | singular | — |
+| `scan_complete` | `scanComplete` | `bool` | singular | The scan finished across retained records. Capture and delivery may still be incomplete. |
+| `retention` | `retention` | [`LogQueryRetention`](#logqueryretention) | singular | — |
+| `observation_coverage` | `observationCoverage` | [`ObservationCoverage`](common.md#observationcoverage) | singular | — |
+| `path_semantics_version` | `pathSemanticsVersion` | `uint32` | singular | — |
+| `server_errors` | `serverErrors` | `uint32` | singular | — |
+| `top_statuses` | `topStatuses` | [`LogTopEntry`](#logtopentry) | repeated | — |
+| `top_methods` | `topMethods` | [`LogTopEntry`](#logtopentry) | repeated | — |
+| `avg_duration_ms` | `avgDurationMs` | `double` | optional (explicit) | Both fields are present only for a nonempty completed detail scan. |
+| `confirmed_actions` | `confirmedActions` | `uint32` | optional (explicit) | — |
+
 ### LogService.GetAccessLogRankings
 
 - **Procedure** `POST /tiyi.v1.LogService/GetAccessLogRankings`
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetAccessLogRankingsRequest`
+**Request** — <a id="getaccesslogrankingsrequest"></a>`tiyi.v1.GetAccessLogRankingsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `time_range` | `timeRange` | [`TimeRange`](common.md#timerange) | singular | — |
 | `site_id` | `siteId` | `string` | singular | — |
 | `dimension` | `dimension` | [`AccessLogRankingDimension`](#accesslogrankingdimension) | singular | — |
+| `query` | `query` | [`QueryAccessEventsRequest`](#queryaccesseventsrequest) | singular | Full applied search, exclusive with top-level site_id and time_range. Pagination is ignored. Supply the effective retained interval. |
 
-**Response** — `tiyi.v1.GetAccessLogRankingsResponse`
+**Response** — <a id="getaccesslogrankingsresponse"></a>`tiyi.v1.GetAccessLogRankingsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -426,7 +466,7 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetSecurityLogSummaryRequest`
+**Request** — <a id="getsecuritylogsummaryrequest"></a>`tiyi.v1.GetSecurityLogSummaryRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -435,7 +475,7 @@ _No fields — send `{}`._
 | `dimensions` | `dimensions` | [`SecuritySummaryDimension`](#securitysummarydimension) | repeated | Only these rankings are calculated. Empty means totals only. |
 | `include_trend` | `includeTrend` | `bool` | singular | Trends are calculated only when explicitly requested. |
 
-**Response** — `tiyi.v1.GetSecurityLogSummaryResponse`
+**Response** — <a id="getsecuritylogsummaryresponse"></a>`tiyi.v1.GetSecurityLogSummaryResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -458,14 +498,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetRequestEvidenceMetadataRequest`
+**Request** — <a id="getrequestevidencemetadatarequest"></a>`tiyi.v1.GetRequestEvidenceMetadataRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `evidence_id` | `evidenceId` | `string` | singular | — |
 | `request_id` | `requestId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetRequestEvidenceMetadataResponse`
+**Response** — <a id="getrequestevidencemetadataresponse"></a>`tiyi.v1.GetRequestEvidenceMetadataResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -477,13 +517,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.GetRequestEvidenceHeadersRequest`
+**Request** — <a id="getrequestevidenceheadersrequest"></a>`tiyi.v1.GetRequestEvidenceHeadersRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `evidence_id` | `evidenceId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetRequestEvidenceHeadersResponse`
+**Response** — <a id="getrequestevidenceheadersresponse"></a>`tiyi.v1.GetRequestEvidenceHeadersResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -495,7 +535,7 @@ _No fields — send `{}`._
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.StreamRequestEvidenceBodyRequest`
+**Request** — <a id="streamrequestevidencebodyrequest"></a>`tiyi.v1.StreamRequestEvidenceBodyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -503,7 +543,7 @@ _No fields — send `{}`._
 | `offset` | `offset` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `limit` | `limit` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.StreamRequestEvidenceBodyResponse`
+**Response** — <a id="streamrequestevidencebodyresponse"></a>`tiyi.v1.StreamRequestEvidenceBodyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -517,7 +557,7 @@ _No fields — send `{}`._
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** (`log:read`)
 
-**Request** — `tiyi.v1.DownloadRequestEvidenceBodyRequest`
+**Request** — <a id="downloadrequestevidencebodyrequest"></a>`tiyi.v1.DownloadRequestEvidenceBodyRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -525,7 +565,7 @@ _No fields — send `{}`._
 | `offset` | `offset` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `limit` | `limit` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.DownloadRequestEvidenceBodyResponse`
+**Response** — <a id="downloadrequestevidencebodyresponse"></a>`tiyi.v1.DownloadRequestEvidenceBodyResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -547,8 +587,8 @@ _No fields — send `{}`._
 | `occurred_at` | `occurredAt` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
 | `client_ip` | `clientIp` | `string` | singular | — |
 | `method` | `method` | `string` | singular | — |
-| `host` | `host` | `string` | singular | — |
-| `path` | `path` | `string` | singular | — |
+| `host` | `host` | `string` | singular | Stored host. New access records use the incoming hostname without port. |
+| `path` | `path` | `string` | singular | Stored path. New records preserve case and escaping, excluding the query. |
 | `status` | `status` | `int32` | singular | — |
 | `duration_ms` | `durationMs` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `bytes_read` | `bytesRead` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
@@ -562,6 +602,16 @@ _No fields — send `{}`._
 | `user_agent` | `userAgent` | `string` | singular | Raw, bounded self-reported value retained only on selected access detail and SIEM records. Exact UA Top uses a separate fixed classifier. |
 | `http_version` | `httpVersion` | `string` | singular | Client-to-Tiyi application protocol negotiated for this request. |
 | `transport_version` | `transportVersion` | `string` | singular | Client-to-Tiyi transport security version, or PLAINTEXT. |
+
+### AccessLogTrendBucket
+
+Each interval includes start and excludes end. The last interval may be shorter.
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `start` | `start` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `end` | `end` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
+| `count` | `count` | `uint32` | singular | — |
 
 ### DetailPolicyAnnotation
 
@@ -666,12 +716,12 @@ Current policy snapshot for the selected site or sites represented on this page.
 
 ### LogQueryRetention
 
-Present when requested security history crosses the current retention cutoff. This policy boundary does not guarantee complete capture after retained_from.
+Present when requested history crosses the current retention cutoff. This policy boundary does not guarantee complete capture after retained_from.
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `retained_from` | `retainedFrom` | `google.protobuf.Timestamp` | singular | _RFC 3339 string, e.g. `2026-07-26T09:00:00Z`._ |
-| `fully_expired` | `fullyExpired` | `bool` | singular | The entire requested interval precedes retained_from; an empty result does not establish that no security events occurred in that interval. |
+| `fully_expired` | `fullyExpired` | `bool` | singular | The entire requested interval precedes retained_from. An empty result cannot establish that no events occurred in that interval. |
 
 ### LogStorageHealth
 
@@ -973,9 +1023,3 @@ Present when requested security history crosses the current retention cutoff. Th
 | `SECURITY_SUMMARY_DIMENSION_PATH` | 5 | — |
 | `SECURITY_SUMMARY_DIMENSION_RULE` | 6 | — |
 | `SECURITY_SUMMARY_DIMENSION_METHOD` | 7 | — |
-
-<a id="queryaccesseventsrequest"></a>
-
-<a id="queryerroreventsrequest"></a>
-
-<a id="querysecurityeventsrequest"></a>

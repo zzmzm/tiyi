@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # ai.proto — AI copilot and advisory proposals
 
@@ -42,6 +42,8 @@ Schema: `tiyi.v1` · `ai.proto` · [English guide](../../en/api.md) · [中文�
 | [`TestAIProposal`](#aiservicetestaiproposal) | unary | `ai:read` and `policy:preview` and `policy:read` |
 | [`PrepareAITuning`](#aiserviceprepareaituning) | unary | `ai:propose` and `policy:read` and `site:read` and `log:read` |
 | [`GetAITuningReview`](#aiservicegetaituningreview) | unary | `ai:read` and `policy:read` and `site:read` and `log:read` |
+| [`GetAITuningImpact`](#aiservicegetaituningimpact) | unary | `ai:read` and `policy:read` and `site:read` and `log:read` |
+| [`RollbackAITuning`](#aiservicerollbackaituning) | unary | `ai:read` and `ai:apply` and `policy:rule:override` and `policy:read` and `site:read` and `log:read` |
 | [`ReplayAITuning`](#aiservicereplayaituning) | unary | `ai:read` and `policy:preview` and `policy:read` and `site:read` and `log:read` |
 | [`StreamAITuningAnalysis`](#aiservicestreamaituninganalysis) | server stream | `ai:read` and `policy:read` and `site:read` and `log:read` |
 | [`TranslateLogQuery`](#aiservicetranslatelogquery) | unary | (`ai:read`) |
@@ -72,7 +74,7 @@ A decision is an authenticated operator event, never a model tool. Applies only 
 - **Kind** unary
 - **Auth** `ai:read` and `ai:apply`
 
-**Request** — `tiyi.v1.DecideChatOperationRequest`
+**Request** — <a id="decidechatoperationrequest"></a>`tiyi.v1.DecideChatOperationRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -80,7 +82,7 @@ A decision is an authenticated operator event, never a model tool. Applies only 
 | `approval_token` | `approvalToken` | `string` | singular | — |
 | `approve` | `approve` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.DecideChatOperationResponse`
+**Response** — <a id="decidechatoperationresponse"></a>`tiyi.v1.DecideChatOperationResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -93,13 +95,13 @@ A decision is an authenticated operator event, never a model tool. Applies only 
 - **Kind** unary
 - **Auth** `ai:read`
 
-**Request** — `tiyi.v1.GetChatOperationStatusRequest`
+**Request** — <a id="getchatoperationstatusrequest"></a>`tiyi.v1.GetChatOperationStatusRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `operation_id` | `operationId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetChatOperationStatusResponse`
+**Response** — <a id="getchatoperationstatusresponse"></a>`tiyi.v1.GetChatOperationStatusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -114,11 +116,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.GetAIScheduleCapabilitiesRequest`
+**Request** — <a id="getaischedulecapabilitiesrequest"></a>`tiyi.v1.GetAIScheduleCapabilitiesRequest`
 
 [`GetAIScheduleCapabilitiesRequest`](ai_schedule.md#getaischedulecapabilitiesrequest)
 
-**Response** — `tiyi.v1.GetAIScheduleCapabilitiesResponse`
+**Response** — <a id="getaischedulecapabilitiesresponse"></a>`tiyi.v1.GetAIScheduleCapabilitiesResponse`
 
 [`GetAIScheduleCapabilitiesResponse`](ai_schedule.md#getaischedulecapabilitiesresponse)
 
@@ -128,11 +130,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.PrepareAIScheduleRequest`
+**Request** — <a id="prepareaischedulerequest"></a>`tiyi.v1.PrepareAIScheduleRequest`
 
 [`PrepareAIScheduleRequest`](ai_schedule.md#prepareaischedulerequest)
 
-**Response** — `tiyi.v1.PrepareAIScheduleResponse`
+**Response** — <a id="prepareaischeduleresponse"></a>`tiyi.v1.PrepareAIScheduleResponse`
 
 [`PrepareAIScheduleResponse`](ai_schedule.md#prepareaischeduleresponse)
 
@@ -142,11 +144,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.CreateAIScheduleRequest`
+**Request** — <a id="createaischedulerequest"></a>`tiyi.v1.CreateAIScheduleRequest`
 
 [`CreateAIScheduleRequest`](ai_schedule.md#createaischedulerequest)
 
-**Response** — `tiyi.v1.CreateAIScheduleResponse`
+**Response** — <a id="createaischeduleresponse"></a>`tiyi.v1.CreateAIScheduleResponse`
 
 [`CreateAIScheduleResponse`](ai_schedule.md#createaischeduleresponse)
 
@@ -156,11 +158,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.UpdateAIScheduleRequest`
+**Request** — <a id="updateaischedulerequest"></a>`tiyi.v1.UpdateAIScheduleRequest`
 
 [`UpdateAIScheduleRequest`](ai_schedule.md#updateaischedulerequest)
 
-**Response** — `tiyi.v1.UpdateAIScheduleResponse`
+**Response** — <a id="updateaischeduleresponse"></a>`tiyi.v1.UpdateAIScheduleResponse`
 
 [`UpdateAIScheduleResponse`](ai_schedule.md#updateaischeduleresponse)
 
@@ -170,11 +172,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.ListAISchedulesRequest`
+**Request** — <a id="listaischedulesrequest"></a>`tiyi.v1.ListAISchedulesRequest`
 
 [`ListAISchedulesRequest`](ai_schedule.md#listaischedulesrequest)
 
-**Response** — `tiyi.v1.ListAISchedulesResponse`
+**Response** — <a id="listaischedulesresponse"></a>`tiyi.v1.ListAISchedulesResponse`
 
 [`ListAISchedulesResponse`](ai_schedule.md#listaischedulesresponse)
 
@@ -184,11 +186,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.GetAIScheduleRequest`
+**Request** — <a id="getaischedulerequest"></a>`tiyi.v1.GetAIScheduleRequest`
 
 [`GetAIScheduleRequest`](ai_schedule.md#getaischedulerequest)
 
-**Response** — `tiyi.v1.GetAIScheduleResponse`
+**Response** — <a id="getaischeduleresponse"></a>`tiyi.v1.GetAIScheduleResponse`
 
 [`GetAIScheduleResponse`](ai_schedule.md#getaischeduleresponse)
 
@@ -198,11 +200,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.SetAIScheduleStateRequest`
+**Request** — <a id="setaischedulestaterequest"></a>`tiyi.v1.SetAIScheduleStateRequest`
 
 [`SetAIScheduleStateRequest`](ai_schedule.md#setaischedulestaterequest)
 
-**Response** — `tiyi.v1.SetAIScheduleStateResponse`
+**Response** — <a id="setaischedulestateresponse"></a>`tiyi.v1.SetAIScheduleStateResponse`
 
 [`SetAIScheduleStateResponse`](ai_schedule.md#setaischedulestateresponse)
 
@@ -212,11 +214,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.RunAIScheduleNowRequest`
+**Request** — <a id="runaischedulenowrequest"></a>`tiyi.v1.RunAIScheduleNowRequest`
 
 [`RunAIScheduleNowRequest`](ai_schedule.md#runaischedulenowrequest)
 
-**Response** — `tiyi.v1.RunAIScheduleNowResponse`
+**Response** — <a id="runaischedulenowresponse"></a>`tiyi.v1.RunAIScheduleNowResponse`
 
 [`RunAIScheduleNowResponse`](ai_schedule.md#runaischedulenowresponse)
 
@@ -226,11 +228,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.PreviewAIScheduleRunRequest`
+**Request** — <a id="previewaischedulerunrequest"></a>`tiyi.v1.PreviewAIScheduleRunRequest`
 
 [`PreviewAIScheduleRunRequest`](ai_schedule.md#previewaischedulerunrequest)
 
-**Response** — `tiyi.v1.PreviewAIScheduleRunResponse`
+**Response** — <a id="previewaischedulerunresponse"></a>`tiyi.v1.PreviewAIScheduleRunResponse`
 
 [`PreviewAIScheduleRunResponse`](ai_schedule.md#previewaischedulerunresponse)
 
@@ -240,11 +242,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.RetryAIScheduleRunRequest`
+**Request** — <a id="retryaischedulerunrequest"></a>`tiyi.v1.RetryAIScheduleRunRequest`
 
 [`RetryAIScheduleRunRequest`](ai_schedule.md#retryaischedulerunrequest)
 
-**Response** — `tiyi.v1.RetryAIScheduleRunResponse`
+**Response** — <a id="retryaischedulerunresponse"></a>`tiyi.v1.RetryAIScheduleRunResponse`
 
 [`RetryAIScheduleRunResponse`](ai_schedule.md#retryaischedulerunresponse)
 
@@ -254,11 +256,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.CancelAIScheduleRunRequest`
+**Request** — <a id="cancelaischedulerunrequest"></a>`tiyi.v1.CancelAIScheduleRunRequest`
 
 [`CancelAIScheduleRunRequest`](ai_schedule.md#cancelaischedulerunrequest)
 
-**Response** — `tiyi.v1.CancelAIScheduleRunResponse`
+**Response** — <a id="cancelaischedulerunresponse"></a>`tiyi.v1.CancelAIScheduleRunResponse`
 
 [`CancelAIScheduleRunResponse`](ai_schedule.md#cancelaischedulerunresponse)
 
@@ -268,11 +270,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.ListAIScheduleRunsRequest`
+**Request** — <a id="listaischedulerunsrequest"></a>`tiyi.v1.ListAIScheduleRunsRequest`
 
 [`ListAIScheduleRunsRequest`](ai_schedule.md#listaischedulerunsrequest)
 
-**Response** — `tiyi.v1.ListAIScheduleRunsResponse`
+**Response** — <a id="listaischedulerunsresponse"></a>`tiyi.v1.ListAIScheduleRunsResponse`
 
 [`ListAIScheduleRunsResponse`](ai_schedule.md#listaischedulerunsresponse)
 
@@ -282,11 +284,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.GetAIScheduleRunRequest`
+**Request** — <a id="getaischedulerunrequest"></a>`tiyi.v1.GetAIScheduleRunRequest`
 
 [`GetAIScheduleRunRequest`](ai_schedule.md#getaischedulerunrequest)
 
-**Response** — `tiyi.v1.GetAIScheduleRunResponse`
+**Response** — <a id="getaischedulerunresponse"></a>`tiyi.v1.GetAIScheduleRunResponse`
 
 [`GetAIScheduleRunResponse`](ai_schedule.md#getaischedulerunresponse)
 
@@ -296,11 +298,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.SetAIScheduleRunReadRequest`
+**Request** — <a id="setaischedulerunreadrequest"></a>`tiyi.v1.SetAIScheduleRunReadRequest`
 
 [`SetAIScheduleRunReadRequest`](ai_schedule.md#setaischedulerunreadrequest)
 
-**Response** — `tiyi.v1.SetAIScheduleRunReadResponse`
+**Response** — <a id="setaischedulerunreadresponse"></a>`tiyi.v1.SetAIScheduleRunReadResponse`
 
 [`SetAIScheduleRunReadResponse`](ai_schedule.md#setaischedulerunreadresponse)
 
@@ -310,11 +312,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read`
 
-**Request** — `tiyi.v1.ContinueAIScheduleRunRequest`
+**Request** — <a id="continueaischedulerunrequest"></a>`tiyi.v1.ContinueAIScheduleRunRequest`
 
 [`ContinueAIScheduleRunRequest`](ai_schedule.md#continueaischedulerunrequest)
 
-**Response** — `tiyi.v1.ContinueAIScheduleRunResponse`
+**Response** — <a id="continueaischedulerunresponse"></a>`tiyi.v1.ContinueAIScheduleRunResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -329,11 +331,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:manage`
 
-**Request** — `tiyi.v1.ManageAIScheduleRequest`
+**Request** — <a id="manageaischedulerequest"></a>`tiyi.v1.ManageAIScheduleRequest`
 
 [`ManageAIScheduleRequest`](ai_schedule.md#manageaischedulerequest)
 
-**Response** — `tiyi.v1.ManageAIScheduleResponse`
+**Response** — <a id="manageaischeduleresponse"></a>`tiyi.v1.ManageAIScheduleResponse`
 
 [`ManageAIScheduleResponse`](ai_schedule.md#manageaischeduleresponse)
 
@@ -343,11 +345,11 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** `ai:read` and `ai:schedule:read` and `ai:schedule:write`
 
-**Request** — `tiyi.v1.RetryAIScheduleEffectRequest`
+**Request** — <a id="retryaischeduleeffectrequest"></a>`tiyi.v1.RetryAIScheduleEffectRequest`
 
 [`RetryAIScheduleEffectRequest`](ai_schedule.md#retryaischeduleeffectrequest)
 
-**Response** — `tiyi.v1.RetryAIScheduleEffectResponse`
+**Response** — <a id="retryaischeduleeffectresponse"></a>`tiyi.v1.RetryAIScheduleEffectResponse`
 
 [`RetryAIScheduleEffectResponse`](ai_schedule.md#retryaischeduleeffectresponse)
 
@@ -357,14 +359,14 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.ListAIProposalsRequest`
+**Request** — <a id="listaiproposalsrequest"></a>`tiyi.v1.ListAIProposalsRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `page` | `page` | [`CursorRequest`](common.md#cursorrequest) | singular | — |
 | `status` | `status` | [`AIProposalStatus`](#aiproposalstatus) | singular | optional filter; UNSPECIFIED = any |
 
-**Response** — `tiyi.v1.ListAIProposalsResponse`
+**Response** — <a id="listaiproposalsresponse"></a>`tiyi.v1.ListAIProposalsResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -377,13 +379,13 @@ Durable owner-bound analysis plans. Each source and effect is reauthorized.
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.GetAIProposalRequest`
+**Request** — <a id="getaiproposalrequest"></a>`tiyi.v1.GetAIProposalRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAIProposalResponse`
+**Response** — <a id="getaiproposalresponse"></a>`tiyi.v1.GetAIProposalResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -397,11 +399,11 @@ GetAIStatus reports whether the layer is enabled/configured and the provider set
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.GetAIStatusRequest`
+**Request** — <a id="getaistatusrequest"></a>`tiyi.v1.GetAIStatusRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.GetAIStatusResponse`
+**Response** — <a id="getaistatusresponse"></a>`tiyi.v1.GetAIStatusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -418,13 +420,13 @@ Resolve an owner-bound short-lived evidence reference, rechecking every source p
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.GetAIConversationContextRequest`
+**Request** — <a id="getaiconversationcontextrequest"></a>`tiyi.v1.GetAIConversationContextRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAIConversationContextResponse`
+**Response** — <a id="getaiconversationcontextresponse"></a>`tiyi.v1.GetAIConversationContextResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -438,7 +440,7 @@ Explicit feedback saves a bounded redacted copy of a completed answer and its ev
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.SubmitAIAnalysisFeedbackRequest`
+**Request** — <a id="submitaianalysisfeedbackrequest"></a>`tiyi.v1.SubmitAIAnalysisFeedbackRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -446,7 +448,7 @@ Explicit feedback saves a bounded redacted copy of a completed answer and its ev
 | `issue` | `issue` | `string` | singular | — |
 | `comment` | `comment` | `string` | singular | — |
 
-**Response** — `tiyi.v1.SubmitAIAnalysisFeedbackResponse`
+**Response** — <a id="submitaianalysisfeedbackresponse"></a>`tiyi.v1.SubmitAIAnalysisFeedbackResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -460,14 +462,14 @@ Feedback administration also rechecks the original source permissions.
 - **Kind** unary
 - **Auth** `ai:read` and `system:write`
 
-**Request** — `tiyi.v1.ListAIAnalysisFeedbackRequest`
+**Request** — <a id="listaianalysisfeedbackrequest"></a>`tiyi.v1.ListAIAnalysisFeedbackRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `status` | `status` | `string` | singular | — |
 | `before_id` | `beforeId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ListAIAnalysisFeedbackResponse`
+**Response** — <a id="listaianalysisfeedbackresponse"></a>`tiyi.v1.ListAIAnalysisFeedbackResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -480,13 +482,13 @@ Feedback administration also rechecks the original source permissions.
 - **Kind** unary
 - **Auth** `ai:read` and `system:write`
 
-**Request** — `tiyi.v1.GetAIAnalysisFeedbackRequest`
+**Request** — <a id="getaianalysisfeedbackrequest"></a>`tiyi.v1.GetAIAnalysisFeedbackRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAIAnalysisFeedbackResponse`
+**Response** — <a id="getaianalysisfeedbackresponse"></a>`tiyi.v1.GetAIAnalysisFeedbackResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -498,7 +500,7 @@ Feedback administration also rechecks the original source permissions.
 - **Kind** unary
 - **Auth** `ai:read` and `system:write`
 
-**Request** — `tiyi.v1.ReviewAIAnalysisFeedbackRequest`
+**Request** — <a id="reviewaianalysisfeedbackrequest"></a>`tiyi.v1.ReviewAIAnalysisFeedbackRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -506,7 +508,7 @@ Feedback administration also rechecks the original source permissions.
 | `status` | `status` | `string` | singular | — |
 | `note` | `note` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ReviewAIAnalysisFeedbackResponse`
+**Response** — <a id="reviewaianalysisfeedbackresponse"></a>`tiyi.v1.ReviewAIAnalysisFeedbackResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -520,14 +522,14 @@ Proposal generation (require ai:propose). Returns drafts; mutates no policy. The
 - **Kind** unary
 - **Auth** `ai:read` and `ai:propose` and `policy:read`
 
-**Request** — `tiyi.v1.DraftCustomRuleRequest`
+**Request** — <a id="draftcustomrulerequest"></a>`tiyi.v1.DraftCustomRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `intent` | `intent` | `string` | singular | intent is the operator's natural-language description / CVE / threat intel ("block requests with X-Debug header to /admin"). |
 | `policy_id` | `policyId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DraftCustomRuleResponse`
+**Response** — <a id="draftcustomruleresponse"></a>`tiyi.v1.DraftCustomRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -543,7 +545,7 @@ Explicit UI preview: refresh the selected IP investigation and save a concrete d
 - **Kind** unary
 - **Auth** `ai:read` and `ai:propose` and `policy:read` and `site:read` and `log:read` and `telemetry:read`
 
-**Request** — `tiyi.v1.PrepareAIIPDispositionRequest`
+**Request** — <a id="prepareaiipdispositionrequest"></a>`tiyi.v1.PrepareAIIPDispositionRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -560,7 +562,7 @@ Explicit UI preview: refresh the selected IP investigation and save a concrete d
 | `new_list_name` | `newListName` | `string` | singular | Revision only: explicit new compatible group. |
 | `reason` | `reason` | `string` | singular | Revision only: operator's disposition rationale. |
 
-**Response** — `tiyi.v1.PrepareAIIPDispositionResponse`
+**Response** — <a id="prepareaiipdispositionresponse"></a>`tiyi.v1.PrepareAIIPDispositionResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -574,14 +576,14 @@ Replay one operator-supplied request against the current policy and an in-memory
 - **Kind** unary
 - **Auth** `ai:read` and `policy:preview` and `policy:read`
 
-**Request** — `tiyi.v1.TestAIProposalRequest`
+**Request** — <a id="testaiproposalrequest"></a>`tiyi.v1.TestAIProposalRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `sample` | `sample` | [`TestPolicyRequest`](policy.md#testpolicyrequest) | singular | policy_id must be empty or match the proposal |
 
-**Response** — `tiyi.v1.TestAIProposalResponse`
+**Response** — <a id="testaiproposalresponse"></a>`tiyi.v1.TestAIProposalResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -598,7 +600,7 @@ Prepare a literal field-exclusion candidate from retained match evidence and an 
 - **Kind** unary
 - **Auth** `ai:propose` and `policy:read` and `site:read` and `log:read`
 
-**Request** — `tiyi.v1.PrepareAITuningRequest`
+**Request** — <a id="prepareaituningrequest"></a>`tiyi.v1.PrepareAITuningRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -606,8 +608,10 @@ Prepare a literal field-exclusion candidate from retained match evidence and an 
 | `rule_id` | `ruleId` | `string` | singular | — |
 | `target` | `target` | `string` | singular | — |
 | `business_reason` | `businessReason` | `string` | singular | Operator explanation of the field's legitimate business use. |
+| `exception` | `exception` | [`RuleOverride`](rule.md#ruleoverride) | singular | One new site-scoped field exclusion, as submitted for batch preview. Its non-root path, methods and host must cover the retained event. Omit both fields to use the exact event path, method and known host. |
+| `expected_plan_token` | `expectedPlanToken` | `string` | singular | — |
 
-**Response** — `tiyi.v1.PrepareAITuningResponse`
+**Response** — <a id="prepareaituningresponse"></a>`tiyi.v1.PrepareAITuningResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -619,13 +623,13 @@ Prepare a literal field-exclusion candidate from retained match evidence and an 
 - **Kind** unary
 - **Auth** `ai:read` and `policy:read` and `site:read` and `log:read`
 
-**Request** — `tiyi.v1.GetAITuningReviewRequest`
+**Request** — <a id="getaituningreviewrequest"></a>`tiyi.v1.GetAITuningReviewRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetAITuningReviewResponse`
+**Response** — <a id="getaituningreviewresponse"></a>`tiyi.v1.GetAITuningReviewResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -638,7 +642,78 @@ Prepare a literal field-exclusion candidate from retained match evidence and an 
 | `before` | `before` | [`AITuningTrafficWindow`](#aituningtrafficwindow) | singular | — |
 | `after` | `after` | [`AITuningTrafficWindow`](#aituningtrafficwindow) | singular | — |
 | `deployments` | `deployments` | [`AITuningDeployment`](#aituningdeployment) | repeated | — |
-| `deployment_state` | `deploymentState` | `string` | singular | available \| unavailable \| permission_required |
+| `deployment_state` | `deploymentState` | `string` | singular | available \| truncated \| unavailable \| permission_required |
+| `rollout_state` | `rolloutState` | `string` | singular | pending \| confirmed \| failed \| superseded \| no_targets \| unavailable \| permission_required |
+| `targets_total` | `targetsTotal` | `uint32` | singular | — |
+| `targets_confirmed` | `targetsConfirmed` | `uint32` | singular | — |
+| `targets_failed` | `targetsFailed` | `uint32` | singular | — |
+| `confirmed_at` | `confirmedAt` | `string` | singular | Last required receipt for the current change. |
+| `traffic_basis` | `trafficBasis` | `string` | singular | confirmed \| saved \| permission_required |
+| `rollback_state` | `rollbackState` | `string` | singular | ready \| changed \| removed \| unavailable \| permission_required \| rolled_back |
+| `rollback_token` | `rollbackToken` | `string` | singular | Bound to the approved exception and current configuration. |
+| `rolled_back_at` | `rolledBackAt` | `string` | singular | When present, rollout and traffic describe removal. |
+| `rollback_audit_id` | `rollbackAuditId` | `string` | singular | — |
+| `rollback_publish_failed` | `rollbackPublishFailed` | `bool` | singular | — |
+
+### AIService.GetAITuningImpact
+
+Sample retained detector events for a draft or recheck the same field after confirmed deployment. The latter also requires agent:read.
+
+- **Procedure** `POST /tiyi.v1.AIService/GetAITuningImpact`
+- **Kind** unary
+- **Auth** `ai:read` and `policy:read` and `site:read` and `log:read`
+
+**Request** — <a id="getaituningimpactrequest"></a>`tiyi.v1.GetAITuningImpactRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `id` | `id` | `string` | singular | Scope and tenant are determined by the server. |
+| `lookback_hours` | `lookbackHours` | `uint32` | singular | Draft only. 1, 24 (default) or 168. |
+| `post_deployment` | `postDeployment` | `bool` | singular | First complete minutes after confirmation, up to one hour. |
+
+**Response** — <a id="getaituningimpactresponse"></a>`tiyi.v1.GetAITuningImpactResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `start` | `start` | `string` | singular | Inclusive UTC time. |
+| `end` | `end` | `string` | singular | Exclusive UTC time. |
+| `retained_from` | `retainedFrom` | `string` | singular | Present if retention cuts into the requested window. |
+| `fully_expired` | `fullyExpired` | `bool` | singular | — |
+| `has_more` | `hasMore` | `bool` | singular | Older events exist beyond the most recent 200. |
+| `events_reviewed` | `eventsReviewed` | `uint32` | singular | — |
+| `requests_reviewed` | `requestsReviewed` | `uint32` | singular | Distinct requests in the reviewed events. The following categories are disjoint. The blocked count is a subset of matched. |
+| `matched` | `matched` | `uint32` | singular | Selected detector and field observed in scope. |
+| `blocked` | `blocked` | `uint32` | singular | — |
+| `outside_scope` | `outsideScope` | `uint32` | singular | — |
+| `other_field` | `otherField` | `uint32` | singular | Only other fields recorded for this detector. |
+| `missing_scope` | `missingScope` | `uint32` | singular | Insufficient path or method evidence. |
+| `missing_host` | `missingHost` | `uint32` | singular | — |
+| `missing_field` | `missingField` | `uint32` | singular | — |
+| `endpoints` | `endpoints` | [`AITuningImpactEndpoint`](#aituningimpactendpoint) | repeated | Most frequent method and target pairs among matches, up to five. |
+| `endpoint_count` | `endpointCount` | `uint32` | singular | — |
+
+### AIService.RollbackAITuning
+
+Remove only the unchanged exception created by this approval. The original approval and the audited removal remain in the review.
+
+- **Procedure** `POST /tiyi.v1.AIService/RollbackAITuning`
+- **Kind** unary
+- **Auth** `ai:read` and `ai:apply` and `policy:rule:override` and `policy:read` and `site:read` and `log:read`
+
+**Request** — <a id="rollbackaituningrequest"></a>`tiyi.v1.RollbackAITuningRequest`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `id` | `id` | `string` | singular | — |
+| `rollback_token` | `rollbackToken` | `string` | singular | — |
+
+**Response** — <a id="rollbackaituningresponse"></a>`tiyi.v1.RollbackAITuningResponse`
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `rolled_back_at` | `rolledBackAt` | `string` | singular | — |
+| `rollback_audit_id` | `rollbackAuditId` | `string` | singular | — |
+| `publish_failed` | `publishFailed` | `bool` | singular | — |
 
 ### AIService.ReplayAITuning
 
@@ -648,14 +723,14 @@ Labelled requests remain transient. Stores only hashes and replay results. Accep
 - **Kind** unary
 - **Auth** `ai:read` and `policy:preview` and `policy:read` and `site:read` and `log:read`
 
-**Request** — `tiyi.v1.ReplayAITuningRequest`
+**Request** — <a id="replayaituningrequest"></a>`tiyi.v1.ReplayAITuningRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `samples` | `samples` | [`AITuningSample`](#aituningsample) | repeated | — |
 
-**Response** — `tiyi.v1.ReplayAITuningResponse`
+**Response** — <a id="replayaituningresponse"></a>`tiyi.v1.ReplayAITuningResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -667,13 +742,13 @@ Labelled requests remain transient. Stores only hashes and replay results. Accep
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `policy:read` and `site:read` and `log:read`
 
-**Request** — `tiyi.v1.StreamAITuningAnalysisRequest`
+**Request** — <a id="streamaituninganalysisrequest"></a>`tiyi.v1.StreamAITuningAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamAITuningAnalysisResponse`
+**Response** — <a id="streamaituninganalysisresponse"></a>`tiyi.v1.StreamAITuningAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -690,13 +765,13 @@ Read/advisory (require ai:read). NL->typed query never emits raw SQL.
 - **Kind** unary
 - **Auth** (`ai:read`)
 
-**Request** — `tiyi.v1.TranslateLogQueryRequest`
+**Request** — <a id="translatelogqueryrequest"></a>`tiyi.v1.TranslateLogQueryRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `query` | `query` | `string` | singular | e.g. "SQLi from CN in the last 6h that weren't blocked" |
 
-**Response** — `tiyi.v1.TranslateLogQueryResponse`
+**Response** — <a id="translatelogqueryresponse"></a>`tiyi.v1.TranslateLogQueryResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -713,14 +788,14 @@ StreamAnalysis streams a plain-text (markdown) explanation for one subject: a si
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `log:read`
 
-**Request** — `tiyi.v1.StreamAnalysisRequest`
+**Request** — <a id="streamanalysisrequest"></a>`tiyi.v1.StreamAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `log_event` | `logEvent` | [`LogEventRef`](#logeventref) | singular | Part of oneof `subject`. |
 | `log_table` | `logTable` | [`LogTable`](#logtable) | singular | Part of oneof `subject`. |
 
-**Response** — `tiyi.v1.StreamAnalysisResponse`
+**Response** — <a id="streamanalysisresponse"></a>`tiyi.v1.StreamAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -737,14 +812,14 @@ Analyze the selected API's current saved request definition and value-free learn
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `site:read` and `telemetry:read`
 
-**Request** — `tiyi.v1.StreamAPIContractAnalysisRequest`
+**Request** — <a id="streamapicontractanalysisrequest"></a>`tiyi.v1.StreamAPIContractAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 | `api_asset_id` | `apiAssetId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamAPIContractAnalysisResponse`
+**Response** — <a id="streamapicontractanalysisresponse"></a>`tiyi.v1.StreamAPIContractAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -761,7 +836,7 @@ Review a saved custom rule against bounded historical findings and independent r
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `policy:read` and `log:read` and `telemetry:read`
 
-**Request** — `tiyi.v1.StreamRuleImpactAnalysisRequest`
+**Request** — <a id="streamruleimpactanalysisrequest"></a>`tiyi.v1.StreamRuleImpactAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -769,7 +844,7 @@ Review a saved custom rule against bounded historical findings and independent r
 | `custom_rule_id` | `customRuleId` | `string` | singular | — |
 | `lookback_seconds` | `lookbackSeconds` | `int64` | singular | default 3600, maximum 604800 (7 days) _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.StreamRuleImpactAnalysisResponse`
+**Response** — <a id="streamruleimpactanalysisresponse"></a>`tiyi.v1.StreamRuleImpactAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -786,11 +861,11 @@ Diagnose the Controller's current health and local observation queues. No raw er
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `system:read`
 
-**Request** — `tiyi.v1.StreamOperationsAnalysisRequest`
+**Request** — <a id="streamoperationsanalysisrequest"></a>`tiyi.v1.StreamOperationsAnalysisRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.StreamOperationsAnalysisResponse`
+**Response** — <a id="streamoperationsanalysisresponse"></a>`tiyi.v1.StreamOperationsAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -807,13 +882,13 @@ Explain a saved alert's frozen matching evidence and current lifecycle.
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `alert:read`
 
-**Request** — `tiyi.v1.StreamAlertAnalysisRequest`
+**Request** — <a id="streamalertanalysisrequest"></a>`tiyi.v1.StreamAlertAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `alert_id` | `alertId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamAlertAnalysisResponse`
+**Response** — <a id="streamalertanalysisresponse"></a>`tiyi.v1.StreamAlertAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -830,14 +905,14 @@ Compare saved and unsaved security thresholds on the same received series. No pr
 - **Kind** unary
 - **Auth** `ai:read` and `alert:write` and `alert:read`
 
-**Request** — `tiyi.v1.CompareAIAlertRuleRequest`
+**Request** — <a id="compareaialertrulerequest"></a>`tiyi.v1.CompareAIAlertRuleRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `rule_id` | `ruleId` | `string` | singular | — |
 | `candidate_expression` | `candidateExpression` | `string` | singular | bounded unsaved editor condition |
 
-**Response** — `tiyi.v1.CompareAIAlertRuleResponse`
+**Response** — <a id="compareaialertruleresponse"></a>`tiyi.v1.CompareAIAlertRuleResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -857,13 +932,13 @@ Explain an owned, still-current comparison. Does not generate or apply a rule.
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `alert:write` and `alert:read`
 
-**Request** — `tiyi.v1.StreamAlertTuningAnalysisRequest`
+**Request** — <a id="streamalerttuninganalysisrequest"></a>`tiyi.v1.StreamAlertTuningAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `context_id` | `contextId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamAlertTuningAnalysisResponse`
+**Response** — <a id="streamalerttuninganalysisresponse"></a>`tiyi.v1.StreamAlertTuningAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -880,14 +955,14 @@ Freeze a bounded investigation: received counters and retained examples. Require
 - **Kind** unary
 - **Auth** `ai:read` and `log:read` and `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.PrepareAISecurityReportRequest`
+**Request** — <a id="prepareaisecurityreportrequest"></a>`tiyi.v1.PrepareAISecurityReportRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `query` | `query` | [`QuerySecurityEventsRequest`](log.md#querysecurityeventsrequest) | singular | — |
 | `timezone` | `timezone` | `string` | singular | IANA timezone used to display the absolute bounds |
 
-**Response** — `tiyi.v1.PrepareAISecurityReportResponse`
+**Response** — <a id="prepareaisecurityreportresponse"></a>`tiyi.v1.PrepareAISecurityReportResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -902,13 +977,13 @@ Explain an owner-bound report snapshot without repeating its source reads.
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `log:read` and `telemetry:read` and `site:read`
 
-**Request** — `tiyi.v1.StreamSecurityReportAnalysisRequest`
+**Request** — <a id="streamsecurityreportanalysisrequest"></a>`tiyi.v1.StreamSecurityReportAnalysisRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `context_id` | `contextId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamSecurityReportAnalysisResponse`
+**Response** — <a id="streamsecurityreportanalysisresponse"></a>`tiyi.v1.StreamSecurityReportAnalysisResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -925,14 +1000,14 @@ Recompute a previewed manifest against the same desired configuration. Raw manif
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `system:apply` and `site:read` and `policy:read`
 
-**Request** — `tiyi.v1.StreamConfigurationReviewRequest`
+**Request** — <a id="streamconfigurationreviewrequest"></a>`tiyi.v1.StreamConfigurationReviewRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `manifest_yaml` | `manifestYaml` | `bytes` | singular | _base64-encoded JSON string._ |
 | `review_token` | `reviewToken` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamConfigurationReviewResponse`
+**Response** — <a id="streamconfigurationreviewresponse"></a>`tiyi.v1.StreamConfigurationReviewResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -949,7 +1024,7 @@ Explain the server's CRS catalog diff and policy compile result. Read-only.
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read` and `policy:preview` and `policy:read` and `site:read`
 
-**Request** — `tiyi.v1.StreamCrsUpgradeReviewRequest`
+**Request** — <a id="streamcrsupgradereviewrequest"></a>`tiyi.v1.StreamCrsUpgradeReviewRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -957,7 +1032,7 @@ Explain the server's CRS catalog diff and policy compile result. Read-only.
 | `crs_ruleset_id` | `crsRulesetId` | `string` | singular | — |
 | `review_token` | `reviewToken` | `string` | singular | — |
 
-**Response** — `tiyi.v1.StreamCrsUpgradeReviewResponse`
+**Response** — <a id="streamcrsupgradereviewresponse"></a>`tiyi.v1.StreamCrsUpgradeReviewResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -974,7 +1049,7 @@ StreamChat is the conversational Copilot ability: a free-talk, multi-turn assist
 - **Kind** server stream — server-streaming; the response is a stream of messages
 - **Auth** `ai:read`
 
-**Request** — `tiyi.v1.StreamChatRequest`
+**Request** — <a id="streamchatrequest"></a>`tiyi.v1.StreamChatRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -993,7 +1068,7 @@ StreamChat is the conversational Copilot ability: a free-talk, multi-turn assist
 | `page_context` | `pageContext` | `string` | singular | Raw, user-visible page state supplied by the enabled Tiya companion. It is kept separate from the operator's question so the UI can explain exactly what is shared. The server treats it as untrusted page data and does not redact it; callers must obtain the operator's consent before enabling it. |
 | `operation_session_id` | `operationSessionId` | `string` | singular | Opaque per-task key. Empty preserves advisory-only clients. |
 
-**Response** — `tiyi.v1.StreamChatResponse`
+**Response** — <a id="streamchatresponse"></a>`tiyi.v1.StreamChatResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1020,14 +1095,14 @@ Apply (require ai:apply). Validates the typed patch, then calls an AUDITED typed
 - **Kind** unary
 - **Auth** (`ai:apply`)
 
-**Request** — `tiyi.v1.ApplyAIProposalRequest`
+**Request** — <a id="applyaiproposalrequest"></a>`tiyi.v1.ApplyAIProposalRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `review_id` | `reviewId` | `string` | singular | Required for false-positive tuning: the exact passing report reviewed. For IP disposition: the review_id of the concrete plan shown in the UI. |
 
-**Response** — `tiyi.v1.ApplyAIProposalResponse`
+**Response** — <a id="applyaiproposalresponse"></a>`tiyi.v1.ApplyAIProposalResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1042,7 +1117,7 @@ Save operator adjustments as a new immutable draft and supersede the old draft a
 - **Kind** unary
 - **Auth** `ai:read` and `ai:propose` and `policy:read`
 
-**Request** — `tiyi.v1.ReviseAIProposalRequest`
+**Request** — <a id="reviseaiproposalrequest"></a>`tiyi.v1.ReviseAIProposalRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1051,7 +1126,7 @@ Save operator adjustments as a new immutable draft and supersede the old draft a
 | `custom_rule` | `customRule` | [`AICustomRuleRevision`](#aicustomrulerevision) | singular | Part of oneof `revision`. |
 | `tuning` | `tuning` | [`AITuningRevision`](#aituningrevision) | singular | Part of oneof `revision`. |
 
-**Response** — `tiyi.v1.ReviseAIProposalResponse`
+**Response** — <a id="reviseaiproposalresponse"></a>`tiyi.v1.ReviseAIProposalResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1065,13 +1140,13 @@ RejectAIProposal marks a draft proposal rejected (operator dismissal).
 - **Kind** unary
 - **Auth** (`ai:propose`)
 
-**Request** — `tiyi.v1.RejectAIProposalRequest`
+**Request** — <a id="rejectaiproposalrequest"></a>`tiyi.v1.RejectAIProposalRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.RejectAIProposalResponse`
+**Response** — <a id="rejectaiproposalresponse"></a>`tiyi.v1.RejectAIProposalResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1085,13 +1160,13 @@ SetAIProviderSecret stores the provider API key under the shared KEK/DEK envelop
 - **Kind** unary
 - **Auth** (`system:write`)
 
-**Request** — `tiyi.v1.SetAIProviderSecretRequest`
+**Request** — <a id="setaiprovidersecretrequest"></a>`tiyi.v1.SetAIProviderSecretRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `api_key` | `apiKey` | `string` | singular | write-only; empty = no-op (preserve stored key) |
 
-**Response** — `tiyi.v1.SetAIProviderSecretResponse`
+**Response** — <a id="setaiprovidersecretresponse"></a>`tiyi.v1.SetAIProviderSecretResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -1357,6 +1432,27 @@ Model-authored presentation with server-resolved, immutable evidence sources. No
 | `baseline_rule_matched` | `baselineRuleMatched` | `bool` | singular | — |
 | `candidate_rule_matched` | `candidateRuleMatched` | `bool` | singular | — |
 | `result` | `result` | `string` | singular | pass \| fail \| unlabelled |
+| `in_scope` | `inScope` | `bool` | optional (explicit) | Computed from the candidate conditions. Absent on historical reports. |
+| `baseline_decision` | `baselineDecision` | [`AITuningDecision`](#aituningdecision) | singular | — |
+| `candidate_decision` | `candidateDecision` | [`AITuningDecision`](#aituningdecision) | singular | — |
+| `matches_tested_decision` | `matchesTestedDecision` | `bool` | optional (explicit) | Verification only, when the original replay recorded both decisions. |
+| `counts_toward_gate` | `countsTowardGate` | `bool` | singular | A passing expectation may be insufficient to demonstrate a correction, an in-scope request-stage WAF block or an unchanged outside control. |
+
+### AITuningDecision
+
+Value-free observations from one local policy replay. No messages, variable names, request/response values or raw transaction data are retained.
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `status` | `status` | `int32` | singular | Simulated HTTP status. |
+| `source` | `source` | `string` | singular | passed \| bypass \| ip \| country \| inbound_threshold \| request_rule \| response_rule \| unknown. A match alone does not establish a block. |
+| `blocking_rule_id` | `blockingRuleId` | `int32` | singular | — |
+| `inbound_score` | `inboundScore` | `int32` | optional (explicit) | — |
+| `inbound_threshold` | `inboundThreshold` | `int32` | optional (explicit) | — |
+| `target_matched` | `targetMatched` | `bool` | singular | The selected detector matched the actual field being excluded. |
+| `other_detector_ids` | `otherDetectorIds` | `int32` | repeated | Other CRS detectors observed on this sample, sorted and capped at 32. |
+| `other_detector_count` | `otherDetectorCount` | `uint32` | singular | — |
+| `other_detector_hash` | `otherDetectorHash` | `string` | singular | Covers the full detector set only when the visible list is truncated. |
 
 ### AITuningDeployment
 
@@ -1365,6 +1461,19 @@ Model-authored presentation with server-resolved, immutable evidence sources. No
 | `target` | `target` | `string` | singular | — |
 | `status` | `status` | `string` | singular | — |
 | `applied_at` | `appliedAt` | `string` | singular | — |
+| `name` | `name` | `string` | singular | — |
+| `local` | `local` | `bool` | singular | — |
+| `confirmed_at` | `confirmedAt` | `string` | singular | Remote nodes also require a serving grant acknowledgment. |
+
+### AITuningImpactEndpoint
+
+| Field | JSON key | Type | Cardinality | Description |
+|---|---|---|---|---|
+| `method` | `method` | `string` | singular | — |
+| `target` | `target` | `string` | singular | Normalized target identity, with dynamic segments grouped. |
+| `matched` | `matched` | `uint32` | singular | — |
+| `blocked` | `blocked` | `uint32` | singular | Observed historical block, regardless of cause. |
+| `example_finding_id` | `exampleFindingId` | `string` | singular | — |
 
 ### AITuningReport
 
@@ -1387,7 +1496,7 @@ Model-authored presentation with server-resolved, immutable evidence sources. No
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
-| `scope` | `scope` | `string` | singular | Original path prefix or a narrower child path. |
+| `scope` | `scope` | `string` | singular | Keep exact paths unchanged. Trees may narrow within the original scope. |
 | `business_reason` | `businessReason` | `string` | singular | — |
 
 ### AITuningSample
@@ -1407,6 +1516,9 @@ Model-authored presentation with server-resolved, immutable evidence sources. No
 | `available` | `available` | `bool` | singular | — |
 | `matches` | `matches` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `ranking_complete` | `rankingComplete` | `bool` | singular | — |
+| `blocked` | `blocked` | `int64` | singular | Detector matches on blocked events, regardless of cause. _JSON string (64-bit ints are quoted)._ |
+| `passed` | `passed` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
+| `site_requests` | `siteRequests` | `int64` | optional (explicit) | Independent received request counter. _JSON string (64-bit ints are quoted)._ |
 
 ### AIViewScope
 

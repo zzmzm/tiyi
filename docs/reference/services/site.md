@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # site.proto — Sites, routing, and per-site policy overrides
 
@@ -38,7 +38,7 @@ Schema: `tiyi.v1` · `site.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.ListSitesRequest`
+**Request** — <a id="listsitesrequest"></a>`tiyi.v1.ListSitesRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ Schema: `tiyi.v1` · `site.proto` · [English guide](../../en/api.md) · [中文
 | `include_waf_mode_receipts` | `includeWafModeReceipts` | `bool` | singular | — |
 | `include_update_receipts` | `includeUpdateReceipts` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.ListSitesResponse`
+**Response** — <a id="listsitesresponse"></a>`tiyi.v1.ListSitesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -61,13 +61,13 @@ Schema: `tiyi.v1` · `site.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetSiteRequest`
+**Request** — <a id="getsiterequest"></a>`tiyi.v1.GetSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSiteResponse`
+**Response** — <a id="getsiteresponse"></a>`tiyi.v1.GetSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -79,19 +79,17 @@ Schema: `tiyi.v1` · `site.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.CreateSiteRequest`
+**Request** — <a id="createsiterequest"></a>`tiyi.v1.CreateSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site` | `site` | [`Site`](#site) | singular | — |
 
-**Response** — `tiyi.v1.CreateSiteResponse`
+**Response** — <a id="createsiteresponse"></a>`tiyi.v1.CreateSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site` | `site` | [`Site`](#site) | singular | — |
-
-<a id="updatesiterequest"></a>
 
 ### SiteService.UpdateSite
 
@@ -99,7 +97,7 @@ Schema: `tiyi.v1` · `site.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.UpdateSiteRequest`
+**Request** — <a id="updatesiterequest"></a>`tiyi.v1.UpdateSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -107,7 +105,7 @@ Schema: `tiyi.v1` · `site.proto` · [English guide](../../en/api.md) · [中文
 | `revision` | `revision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `update_mask` | `updateMask` | `google.protobuf.FieldMask` | singular | _comma-joined field paths, e.g. `"name,status"`._ |
 
-**Response** — `tiyi.v1.UpdateSiteResponse`
+**Response** — <a id="updatesiteresponse"></a>`tiyi.v1.UpdateSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -121,14 +119,14 @@ Saves the desired site edit before publishing it to the data plane. Use GetSite 
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.SubmitSiteUpdateRequest`
+**Request** — <a id="submitsiteupdaterequest"></a>`tiyi.v1.SubmitSiteUpdateRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `update` | `update` | [`UpdateSiteRequest`](#updatesiterequest) | singular | The nested revision is required. The field mask follows UpdateSite semantics. |
 | `request_id` | `requestId` | `string` | singular | Client-generated UUID. Reuse it with the same edit when the send outcome is unknown. |
 
-**Response** — `tiyi.v1.SubmitSiteUpdateResponse`
+**Response** — <a id="submitsiteupdateresponse"></a>`tiyi.v1.SubmitSiteUpdateResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -143,7 +141,7 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.SubmitSiteWafModeRequest`
+**Request** — <a id="submitsitewafmoderequest"></a>`tiyi.v1.SubmitSiteWafModeRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -152,7 +150,7 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 | `mode` | `mode` | [`WafMode`](common.md#wafmode) | singular | — |
 | `request_id` | `requestId` | `string` | singular | Client-generated UUID. Reuse the same UUID when the result of a send is unknown. |
 
-**Response** — `tiyi.v1.SubmitSiteWafModeResponse`
+**Response** — <a id="submitsitewafmoderesponse"></a>`tiyi.v1.SubmitSiteWafModeResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -165,13 +163,13 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** (`site:delete`)
 
-**Request** — `tiyi.v1.DeleteSiteRequest`
+**Request** — <a id="deletesiterequest"></a>`tiyi.v1.DeleteSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteSiteResponse`
+**Response** — <a id="deletesiteresponse"></a>`tiyi.v1.DeleteSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -183,7 +181,7 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.EnableSiteRequest`
+**Request** — <a id="enablesiterequest"></a>`tiyi.v1.EnableSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -191,7 +189,7 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 | `revision` | `revision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 | `force` | `force` | `bool` | singular | — |
 
-**Response** — `tiyi.v1.EnableSiteResponse`
+**Response** — <a id="enablesiteresponse"></a>`tiyi.v1.EnableSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -203,14 +201,14 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.DisableSiteRequest`
+**Request** — <a id="disablesiterequest"></a>`tiyi.v1.DisableSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 | `revision` | `revision` | `int64` | singular | _JSON string (64-bit ints are quoted)._ |
 
-**Response** — `tiyi.v1.DisableSiteResponse`
+**Response** — <a id="disablesiteresponse"></a>`tiyi.v1.DisableSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -222,13 +220,13 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** (`site:preview`)
 
-**Request** — `tiyi.v1.PreviewCompiledConfigRequest`
+**Request** — <a id="previewcompiledconfigrequest"></a>`tiyi.v1.PreviewCompiledConfigRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site` | `site` | [`Site`](#site) | singular | — |
 
-**Response** — `tiyi.v1.PreviewCompiledConfigResponse`
+**Response** — <a id="previewcompiledconfigresponse"></a>`tiyi.v1.PreviewCompiledConfigResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -241,13 +239,13 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** `site:read` and `upstream:read` and `cert:export`
 
-**Request** — `tiyi.v1.ExportSiteRequest`
+**Request** — <a id="exportsiterequest"></a>`tiyi.v1.ExportSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `id` | `id` | `string` | singular | — |
 
-**Response** — `tiyi.v1.ExportSiteResponse`
+**Response** — <a id="exportsiteresponse"></a>`tiyi.v1.ExportSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -260,11 +258,11 @@ Saves a mode change for an active WAF-enabled site and returns a durable receipt
 - **Kind** unary
 - **Auth** `site:read` and `upstream:read` and `cert:export`
 
-**Request** — `tiyi.v1.ExportSitesRequest`
+**Request** — <a id="exportsitesrequest"></a>`tiyi.v1.ExportSitesRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ExportSitesResponse`
+**Response** — <a id="exportsitesresponse"></a>`tiyi.v1.ExportSitesResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -277,13 +275,13 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** `site:write` and `upstream:write` and `cert:write`
 
-**Request** — `tiyi.v1.ImportSiteRequest`
+**Request** — <a id="importsiterequest"></a>`tiyi.v1.ImportSiteRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `configuration` | `configuration` | [`SiteConfiguration`](#siteconfiguration) | singular | — |
 
-**Response** — `tiyi.v1.ImportSiteResponse`
+**Response** — <a id="importsiteresponse"></a>`tiyi.v1.ImportSiteResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -298,14 +296,14 @@ _No fields — send `{}`._
 - **Kind** unary
 - **Auth** `site:write` and `upstream:write` and `cert:write`
 
-**Request** — `tiyi.v1.ImportSiteArchiveBatchRequest`
+**Request** — <a id="importsitearchivebatchrequest"></a>`tiyi.v1.ImportSiteArchiveBatchRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `configurations` | `configurations` | [`SiteConfiguration`](#siteconfiguration) | repeated | Up to 50 entries from the original archive. Exact entries already saved in this tenant can be submitted again after a lost response or restart. |
 | `publish` | `publish` | `bool` | singular | Request publication after all batches are saved. An empty publish request retries the tenant's current configuration without reimporting. |
 
-**Response** — `tiyi.v1.ImportSiteArchiveBatchResponse`
+**Response** — <a id="importsitearchivebatchresponse"></a>`tiyi.v1.ImportSiteArchiveBatchResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -325,13 +323,13 @@ Path routing — see PATH_ROUTING_DESIGN.md § 6. Routing is managed through its
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetSiteRoutingRequest`
+**Request** — <a id="getsiteroutingrequest"></a>`tiyi.v1.GetSiteRoutingRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSiteRoutingResponse`
+**Response** — <a id="getsiteroutingresponse"></a>`tiyi.v1.GetSiteRoutingResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -344,7 +342,7 @@ Path routing — see PATH_ROUTING_DESIGN.md § 6. Routing is managed through its
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.UpdateSiteRoutingRequest`
+**Request** — <a id="updatesiteroutingrequest"></a>`tiyi.v1.UpdateSiteRoutingRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -352,7 +350,7 @@ Path routing — see PATH_ROUTING_DESIGN.md § 6. Routing is managed through its
 | `revision` | `revision` | `int64` | singular | expected site revision (0 = unchecked) _JSON string (64-bit ints are quoted)._ |
 | `routing` | `routing` | [`SiteRouting`](#siterouting) | singular | the COMPLETE desired route set |
 
-**Response** — `tiyi.v1.UpdateSiteRoutingResponse`
+**Response** — <a id="updatesiteroutingresponse"></a>`tiyi.v1.UpdateSiteRoutingResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -367,13 +365,13 @@ Per-site policy overrides — see WAF_POLICY_DESIGN.md § 3.2.
 - **Kind** unary
 - **Auth** (`site:read`)
 
-**Request** — `tiyi.v1.GetSitePolicyOverrideRequest`
+**Request** — <a id="getsitepolicyoverriderequest"></a>`tiyi.v1.GetSitePolicyOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.GetSitePolicyOverrideResponse`
+**Response** — <a id="getsitepolicyoverrideresponse"></a>`tiyi.v1.GetSitePolicyOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -385,13 +383,13 @@ Per-site policy overrides — see WAF_POLICY_DESIGN.md § 3.2.
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.UpsertSitePolicyOverrideRequest`
+**Request** — <a id="upsertsitepolicyoverriderequest"></a>`tiyi.v1.UpsertSitePolicyOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `override` | `override` | [`SitePolicyOverride`](#sitepolicyoverride) | singular | — |
 
-**Response** — `tiyi.v1.UpsertSitePolicyOverrideResponse`
+**Response** — <a id="upsertsitepolicyoverrideresponse"></a>`tiyi.v1.UpsertSitePolicyOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -403,13 +401,13 @@ Per-site policy overrides — see WAF_POLICY_DESIGN.md § 3.2.
 - **Kind** unary
 - **Auth** (`site:write`)
 
-**Request** — `tiyi.v1.DeleteSitePolicyOverrideRequest`
+**Request** — <a id="deletesitepolicyoverriderequest"></a>`tiyi.v1.DeleteSitePolicyOverrideRequest`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
 | `site_id` | `siteId` | `string` | singular | — |
 
-**Response** — `tiyi.v1.DeleteSitePolicyOverrideResponse`
+**Response** — <a id="deletesitepolicyoverrideresponse"></a>`tiyi.v1.DeleteSitePolicyOverrideResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -613,59 +611,3 @@ BotProtectionMode is a site-wide admission contract. It is deliberately independ
 | `UNMATCHED_PATH_ACTION_UNSPECIFIED` | 0 | treated as DEFAULT_UPSTREAM |
 | `UNMATCHED_PATH_ACTION_DEFAULT_UPSTREAM` | 1 | fall through to the site default pool |
 | `UNMATCHED_PATH_ACTION_RETURN_404` | 2 | strict allowlist: 404 unmatched paths |
-
-<a id="botprotectionconfig"></a>
-
-<a id="botprotectionmode"></a>
-
-<a id="pathrewritemode"></a>
-
-<a id="site"></a>
-
-<a id="sitecertificatematerial"></a>
-
-<a id="siteconfiguration"></a>
-
-<a id="siteconfigurationarchive"></a>
-
-<a id="sitepolicyoverride"></a>
-
-<a id="siteroute"></a>
-
-<a id="siterouting"></a>
-
-<a id="siteservicecreatesite"></a>
-
-<a id="siteservicedeletesite"></a>
-
-<a id="siteservicedeletesitepolicyoverride"></a>
-
-<a id="siteservicedisablesite"></a>
-
-<a id="siteserviceenablesite"></a>
-
-<a id="siteserviceexportsite"></a>
-
-<a id="siteserviceexportsites"></a>
-
-<a id="siteservicegetsite"></a>
-
-<a id="siteservicegetsitepolicyoverride"></a>
-
-<a id="siteservicegetsiterouting"></a>
-
-<a id="siteserviceimportsite"></a>
-
-<a id="siteservicelistsites"></a>
-
-<a id="siteservicepreviewcompiledconfig"></a>
-
-<a id="siteserviceupdatesite"></a>
-
-<a id="siteserviceupdatesiterouting"></a>
-
-<a id="siteserviceupsertsitepolicyoverride"></a>
-
-<a id="siteupstream"></a>
-
-<a id="unmatchedpathaction"></a>

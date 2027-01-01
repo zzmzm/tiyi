@@ -6,7 +6,7 @@ description: Operate an installed Tiyi WAF through its supported CLI, Web UI, an
 # Tiyi operator
 
 Help the user complete their task on an installed Tiyi environment. Respond in
-their language. This skill targets v3.8.4; first read `tiyi --version` and the
+their language. This skill targets v3.8.5; first read `tiyi --version` and the
 relevant command's `--help` when constructing commands for another release.
 
 ## Work from the user's task
@@ -158,6 +158,14 @@ supported structural/file requirements. File validation is not antivirus,
 Schema is not business authorization, and browser challenges are unsuitable
 for noninteractive API clients without deliberate exemptions.
 
+## v3.8.5 traffic and policy review
+
+Apply access filters before comparing periods or exporting. Preserve path case
+and trailing slashes. Review replay results for proposed exceptions and AI
+tuning changes. Compare policy versions before restoring selected fields.
+Check delivery on every serving node and test traffic. If the site limit was
+saved but local application failed, retry application of the saved rule.
+
 ## v3.8.4 messaging and reviewed operations
 
 In AI Copilot → AI settings configure the AI service and connect a trusted
@@ -230,7 +238,17 @@ no central administration or new configuration. There is no built-in control-pla
 
 ## Back up, upgrade, and recover
 
-Read current-to-target release notes. For v3.8.3 → v3.8.4, back up state
+Read current-to-target release notes. For v3.8.4 → v3.8.5, back up Controller
+and Agent state, keys, units and binaries. Restart the updated Controller for
+schema 163 → 170. Keep enrollments. Check any unfinished legacy upgrades.
+Manually install the first supervisor-capable release on each remote host,
+preserving the existing environment and state. Later console upgrades require
+a supervised Linux Agent with HTTPS access to the Controller. Drain one node
+at a time, verify its worker and test traffic before returning it to service.
+After v11 bundle publication, restore the matching backups and binaries to
+downgrade to v3.8.4.
+
+For v3.8.3 → v3.8.4, back up state
 and the binary, apply the signed update and restart for the database migration.
 Retain Agent enrollment. Restore the matching backup and binary for rollback.
 Leave disk space for both GeoIP datasets and the write-ahead log on import.

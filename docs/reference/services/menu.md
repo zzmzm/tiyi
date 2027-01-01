@@ -1,4 +1,4 @@
-<!-- v3.8.4 public API reference, derived from the protobuf contract. -->
+<!-- v3.8.5 public API reference, derived from the protobuf contract. -->
 
 # menu.proto — Navigation menus for the admin UI
 
@@ -20,11 +20,11 @@ Schema: `tiyi.v1` · `menu.proto` · [English guide](../../en/api.md) · [中文
 - **Kind** unary
 - **Auth** authenticated
 
-**Request** — `tiyi.v1.ListMenusRequest`
+**Request** — <a id="listmenusrequest"></a>`tiyi.v1.ListMenusRequest`
 
 _No fields — send `{}`._
 
-**Response** — `tiyi.v1.ListMenusResponse`
+**Response** — <a id="listmenusresponse"></a>`tiyi.v1.ListMenusResponse`
 
 | Field | JSON key | Type | Cardinality | Description |
 |---|---|---|---|---|
@@ -53,9 +53,3 @@ _No fields — send `{}`._
 | `redirect` | `redirect` | `string` | singular | — |
 | `meta` | `meta` | [`MenuMeta`](#menumeta) | singular | — |
 | `children` | `children` | [`MenuRecord`](#menurecord) | repeated | — |
-
-<a id="menumeta"></a>
-
-<a id="menurecord"></a>
-
-<a id="menuservicelistmenus"></a>

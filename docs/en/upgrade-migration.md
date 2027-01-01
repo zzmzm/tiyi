@@ -1,5 +1,20 @@
 # Upgrade and migrate Tiyi
 
+**v3.8.4 → v3.8.5.** Back up the Controller and Agent state, keys, service definitions and binaries. Use the signed update and restart the Controller. The database migrates from schema 163 to 170 and keeps Agent enrollments. Review the versions on hosts with unfinished legacy upgrades. Check node delivery and real requests. Restore the matching pre-upgrade state and binaries together for a downgrade. [v3.8.5 notes](release-3.8.5.md)
+
+### Upgrade a remote Agent
+
+Drain one node at a time. For the first upgrade from v3.8.4, install the verified v3.8.5 binary manually. Keep the existing enrollment, environment and state directory. On a standard Linux systemd installation with the binary at `/usr/local/bin/tiyi`, enable the supervisor on that host and restart the service. Reapply any custom unit options.
+
+```sh
+sudo /usr/local/bin/tiyi install --mode agent --unit-name tiyi-agent --binary-path /usr/local/bin/tiyi
+sudo systemctl restart tiyi-agent.service
+```
+
+For later updates, open **Nodes → All Nodes → Upgrade Agent**. The supervised Agent needs HTTPS access to the Controller, including `/api/agent/upgrades/`. Review the affected sites, select a signed release and authorize the restart. Verify the worker version, node configuration and live traffic before returning the node to the pool. For a worker rollback retain the signed archive of the previous healthy release. Foreground and unsupervised Agents require manual updates.
+
+The Controller publishes inline v10 bundles while any enrolled Agent lacks shared policy support. Once all support it, v11 bundles can be published. A downgrade to v3.8.4 after v11 publication requires the corresponding pre-upgrade backups.
+
 **v3.8.3 → v3.8.4.** Back up the complete installation and its binary before the signed update. Restart to migrate the Controller database in place. Keep Agent enrollments. Verify health, node results and traffic. Restore the matching backup and binary together for rollback. Leave room for both GeoIP datasets and the write-ahead log during large imports. [v3.8.4 notes](release-3.8.4.md)
 
 Back up the complete installation and matching binary, then follow the signed update guide. Retain the existing Controller state and Agent enrollments. Restart and verify service health, configuration publication, and normal site traffic.

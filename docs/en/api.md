@@ -1,10 +1,10 @@
 # API integration and complete reference
 
-For **v3.8.4**. Automate administration with ordinary ConnectRPC HTTP JSON:
+For **v3.8.5**. Automate administration with ordinary ConnectRPC HTTP JSON:
 `POST /tiyi.v1.Service/Method`. No SDK is needed. Your application's OpenAPI file belongs to [request protection](api-protection.md);
 this page covers the **API that manages Tiyi**.
 
-Complete reference: [367 RPCs / 26 services](../reference/rpc-index.md) · [request/response fields](../reference/README.md) ·
+Complete reference: [378 RPCs / 26 services](../reference/rpc-index.md) · [request/response fields](../reference/README.md) ·
 [permissions](../reference/permissions.md). Each RPC includes its path, request, response, enums, and required permissions.
 
 <a id="authentication"></a>
